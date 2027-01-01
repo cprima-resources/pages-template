@@ -1,0 +1,24 @@
+/* This website's own theme. Rename "own" here and in index.html, and change the values; leave no name out. */
+[data-theme="own"] {
+  color-scheme: light;
+  --theme-ground: #ffffff;
+  --theme-surface: #f0f2f4;
+  --theme-border: #9aa5ae;
+  --theme-text: #1b2227;
+  --theme-quiet: #55616a;
+  --theme-accent: #7a2e8f;
+  --theme-success: #256b34;
+  --theme-warning: #7a5600;
+  --theme-danger: #a92a22;
+  --theme-brand: #7a2e8f;
+  --theme-on-brand: #ffffff;
+}
+
+/* The page itself. */
+header { padding: .75rem 1.25rem; background: var(--theme-brand); color: var(--theme-on-brand); }
+main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1rem 0; }
+#checks { padding: 0; list-style: none; }
+#checks li { padding: .4rem 0; border-bottom: 1px solid var(--theme-border); }
+#checks [data-state="good"] strong { color: var(--theme-success); }
+#checks [data-state="bad"] strong { color: var(--theme-danger); }
