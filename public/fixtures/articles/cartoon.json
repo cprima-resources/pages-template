@@ -1,0 +1,25 @@
+{
+ "title": "The meeting",
+ "summary": "One drawing and one sentence.",
+ "source": "drawn for this example",
+ "frames": [
+  {
+   "alt": "A circle, a triangle and a square stand in a row; only the triangle looks glad.",
+   "caption": "“Before we begin: who has brought the agenda?”",
+   "figures": [
+    {
+     "shape": "circle",
+     "mood": "flat"
+    },
+    {
+     "shape": "triangle",
+     "mood": "glad"
+    },
+    {
+     "shape": "square",
+     "mood": "surprised"
+    }
+   ]
+  }
+ ]
+}

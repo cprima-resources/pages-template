@@ -1,0 +1,345 @@
+<!-- Each <page-content> is one page. What is shown here comes from web-assets; this file only uses it. -->
+
+<page-content id="navigation-tree">
+<p class="ui-lead">Links in groups that fold, over any number of levels. The sidebar of this website is one.</p>
+<live-example title="Groups and numbers" text="The current entry is marked, and the groups around it are open." layout="stack">
+<ui-tree id="tree-example" style="max-width: 18rem"></ui-tree>
+<script type="module">
+  import "ui";
+  const tree = document.getElementById("tree-example");
+  tree.items = [
+    { title: "All orders", href: "#/navigation-tree", count: 12 },
+    { title: "By state", items: [
+      { title: "Open", href: "#/navigation-tree/open", count: 7 },
+      { title: "Done", href: "#/navigation-tree/done", count: 5 },
+    ] },
+  ];
+  tree.current = "#/navigation-tree/open";
+</script>
+</live-example>
+<live-example title="Folded at the start" text="A group with the setting closed." layout="stack">
+<ui-tree id="tree-closed" style="max-width: 18rem"></ui-tree>
+<script type="module">
+  import "ui";
+  document.getElementById("tree-closed").items = [
+    { title: "Archive", closed: true, items: [
+      { title: "2026", items: [{ title: "December", href: "#/navigation-tree" }] },
+    ] },
+    { title: "Settings", href: "#/navigation-tree" },
+  ];
+</script>
+</live-example>
+</page-content>
+
+<page-content id="search">
+<p class="ui-lead">Filters a navigation tree while typing. Enter opens the first entry that is left.</p>
+<live-example title="Search in a tree" text="Try “oak”. Every word must occur, in any order." layout="stack">
+<div style="max-width: 18rem">
+  <ui-search for="search-tree" label="Find wood"></ui-search>
+  <ui-tree id="search-tree"></ui-tree>
+</div>
+<script type="module">
+  import "ui";
+  document.getElementById("search-tree").items = [
+    { title: "Hard", items: [{ title: "Oak", href: "#/search" }, { title: "Ash", href: "#/search" }] },
+    { title: "Soft", items: [{ title: "Spruce", href: "#/search" }, { title: "Pine", href: "#/search" }] },
+  ];
+</script>
+</live-example>
+<live-example title="A search of its own" text="Without a tree it only tells what was typed; the page does the rest." layout="stack">
+<div style="max-width: 18rem"><ui-search id="search-own" label="Find a word"></ui-search></div>
+<script type="module">
+  import "ui";
+  const search = document.getElementById("search-own");
+  const words = ["chair", "table", "shelf", "frame"];
+  search.addEventListener("ui-search", ({ detail }) => {
+    const found = words.filter((word) => word.includes(detail.query.toLowerCase()));
+    search.say(found.length ? `Fits: ${found.join(", ")}` : "No word fits");
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="filter-checkboxes">
+<p class="ui-lead">Groups of values to tick, with the number of entries for each.</p>
+<live-example title="Filter a list" text="Inside a group one value is enough; every group with ticks must fit." layout="stack">
+<div class="filter-example">
+  <ui-filters id="filter-orders"></ui-filters>
+  <ul id="filter-list"></ul>
+</div>
+<style>.filter-example { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 1.5rem; }</style>
+<script type="module">
+  import { matches } from "ui";
+  const orders = [
+    { title: "Chair, new seat", state: "Open", wood: "Oak" }, { title: "Table, new varnish", state: "Late", wood: "Oak" },
+    { title: "Bookshelf, 2 m", state: "Open", wood: "Ash" }, { title: "Picture frame", state: "Done", wood: "Ash" },
+  ];
+  const filters = document.getElementById("filter-orders");
+  const list = document.getElementById("filter-list");
+  const values = (key) => [...new Set(orders.map((order) => order[key]))].map((value) =>
+    ({ value, title: value, count: orders.filter((order) => order[key] === value).length }));
+  const show = () => list.replaceChildren(...orders.filter((order) => matches(order.title, order, "", filters.chosen))
+    .map((order) => Object.assign(document.createElement("li"), { textContent: order.title })));
+  filters.facets = [{ key: "state", title: "State", values: values("state") }, { key: "wood", title: "Wood", values: values("wood") }];
+  filters.addEventListener("ui-filter", show);
+  show();
+</script>
+</live-example>
+<live-example title="With a tick at the start" text="The button to clear the filters appears as soon as there is one." layout="stack">
+<ui-filters id="filter-set"></ui-filters>
+<script type="module">
+  import "ui";
+  const filters = document.getElementById("filter-set");
+  filters.facets = [{ key: "size", title: "Size", values: [{ value: "s", title: "Small", count: 4 }, { value: "l", title: "Large", count: 2 }] }];
+  filters.querySelector("input").click();
+</script>
+</live-example>
+</page-content>
+
+<page-content id="table-of-contents">
+<p class="ui-lead">Lists the sections of a page and marks the one being read. On a wide screen it stands at the right of this page.</p>
+<live-example title="For one article" text="It reads the sections that have a name and a heading." layout="stack">
+<div class="toc-example">
+  <article id="toc-article">
+    <section id="toc-plan"><h3>Plan</h3><p>Measure twice.</p></section>
+    <section id="toc-cut"><h3>Cut</h3><p>Cut once.</p></section>
+  </article>
+  <ui-toc for="toc-article" label="In this article" id="toc-example"></ui-toc>
+</div>
+<style>.toc-example { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }</style>
+<script type="module">
+  import "ui";
+  const toc = document.getElementById("toc-example");
+  toc.link = (id) => `#/table-of-contents/for-one-article`; // in an ordinary page this line is not needed
+  toc.refresh();
+</script>
+</live-example>
+<live-example title="After a change" text="Call refresh when sections are added." layout="stack">
+<button type="button" class="ui-button" id="toc-add">Add a section</button>
+<div class="toc-example">
+  <article id="toc-growing"><section id="toc-one"><h3>First</h3></section><section id="toc-two"><h3>Second</h3></section></article>
+  <ui-toc for="toc-growing" label="Growing" id="toc-grows"></ui-toc>
+</div>
+<script type="module">
+  import "ui";
+  const toc = document.getElementById("toc-grows");
+  toc.link = () => "#/table-of-contents/after-a-change";
+  toc.refresh();
+  let count = 2;
+  document.getElementById("toc-add").addEventListener("click", () => {
+    document.getElementById("toc-growing").insertAdjacentHTML("beforeend", `<section id="toc-${++count}"><h3>Section ${count}</h3></section>`);
+    toc.refresh();
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="breadcrumb-trail">
+<p class="ui-lead">The way to this page. The last entry is the page itself.</p>
+<live-example title="Three steps" layout="stack">
+<ui-breadcrumbs id="crumbs-three"></ui-breadcrumbs>
+<script type="module">
+  import "ui";
+  document.getElementById("crumbs-three").items = [
+    { title: "Workshop", href: "#/breadcrumb-trail" }, { title: "Orders", href: "#/breadcrumb-trail" }, { title: "Order 1042" },
+  ];
+</script>
+</live-example>
+<live-example title="A step without a page" text="Leave out the address." layout="stack">
+<ui-breadcrumbs id="crumbs-plain" label="Place of this chapter"></ui-breadcrumbs>
+<script type="module">
+  import "ui";
+  document.getElementById("crumbs-plain").items = [{ title: "Manual", href: "#/breadcrumb-trail" }, { title: "Wood" }, { title: "Cleaning" }];
+</script>
+</live-example>
+</page-content>
+
+<page-content id="code-viewer">
+<p class="ui-lead">Code in colours, with a button that copies it. All code on this website is shown with it.</p>
+<live-example title="Code written in the page" text="Inside a script of the type text/plain nothing has to be escaped." layout="stack">
+<ui-code label="A button"><script type="text/plain">
+  <!-- The main action -->
+  <wa-button variant="brand">Save</wa-button>
+</script></ui-code>
+</live-example>
+<live-example title="Code from a script" layout="stack">
+<ui-code id="code-set" label="A colour name"></ui-code>
+<script type="module">
+  import "ui";
+  document.getElementById("code-set").code = "/* The name, not the value */\ncolor: var(--theme-text);";
+</script>
+</live-example>
+</page-content>
+
+<page-content id="resizable-panels">
+<p class="ui-lead">Areas whose border can be dragged, also with the arrow keys. The explorer is built from three of them.</p>
+<live-example title="Two areas" layout="stack">
+<div style="height: 14rem; border: 1px solid var(--theme-border)">
+  <wa-split-panel class="ui-split" position="35" style="--min: 6rem; --max: 70%">
+    <div slot="start" style="padding: 1rem">List</div>
+    <div slot="end" style="padding: 1rem">Content</div>
+  </wa-split-panel>
+</div>
+</live-example>
+<live-example title="Above each other" text="The lower area keeps its height when the window grows." layout="stack">
+<div style="height: 16rem; border: 1px solid var(--theme-border)">
+  <wa-split-panel class="ui-split" orientation="vertical" primary="end" position-in-pixels="90" style="--min: 3rem; --max: 60%">
+    <div slot="start" style="padding: 1rem">Content</div>
+    <div slot="end" style="padding: 1rem">Messages</div>
+  </wa-split-panel>
+</div>
+</live-example>
+</page-content>
+
+<page-content id="command-palette">
+<p class="ui-lead">Finds a page or a command by typing. Ctrl+K opens it, on this website too.</p>
+<live-example title="Open it" text="Every button with data-ui-palette opens the palette of the page.">
+<button type="button" class="ui-button" data-ui-palette><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
+</live-example>
+<live-example title="Pages and commands" text="An entry leads to an address or runs something. This one sets the commands of a palette that is not shown." layout="stack">
+<p id="palette-said">Two entries are ready.</p>
+<script type="module">
+  import "ui";
+  const palette = document.createElement("ui-palette");
+  palette.commands = [
+    { title: "Orders", group: "Page", href: "#/command-palette" },
+    { title: "Print", group: "Command", run: () => print() },
+  ];
+  document.getElementById("palette-said").textContent = `${palette.commands.length} entries: ${palette.commands.map((entry) => entry.title).join(", ")}`;
+</script>
+</live-example>
+</page-content>
+
+<page-content id="toolbar">
+<p class="ui-lead">Joins actions: one stop for the Tab key, and the arrow keys move inside.</p>
+<live-example title="Buttons" layout="stack">
+<ui-toolbar label="Text" id="toolbar-example">
+  <button type="button" class="ui-button"><i class="fa-solid fa-bold" aria-hidden="true"></i> Bold</button>
+  <button type="button" class="ui-button"><i class="fa-solid fa-italic" aria-hidden="true"></i> Italic</button>
+  <button type="button" class="ui-button" disabled>Paste</button>
+  <button type="button" class="ui-button" aria-label="Print"><i class="fa-solid fa-print" aria-hidden="true"></i></button>
+</ui-toolbar>
+</live-example>
+<live-example title="With a choice and a gap" text="The choice keeps a stop of its own, because it needs the arrow keys." layout="stack">
+<ui-toolbar label="Orders">
+  <label>Sort by <select><option>Date</option><option>Name</option></select></label>
+  <span class="ui-gap"></span>
+  <button type="button" class="ui-button">New order</button>
+</ui-toolbar>
+</live-example>
+</page-content>
+
+<page-content id="status-bar">
+<p class="ui-lead">A line of short facts about what is on screen.</p>
+<live-example title="Facts with names" layout="stack">
+<ui-status id="status-example"></ui-status>
+<script type="module">
+  import "ui";
+  const status = document.getElementById("status-example");
+  status.set("records", "12 of 40 orders");
+  status.set("state", "Saved");
+</script>
+</live-example>
+<live-example title="Change one" text="A fact is replaced by its name; an empty text removes it." layout="stack">
+<button type="button" class="ui-button" id="status-count">Count</button>
+<ui-status id="status-changing" live></ui-status>
+<script type="module">
+  import "ui";
+  let count = 0;
+  const status = document.getElementById("status-changing");
+  status.set("count", "Not counted yet");
+  document.getElementById("status-count").addEventListener("click", () => status.set("count", `Counted to ${++count}`));
+</script>
+</live-example>
+</page-content>
+
+<page-content id="console">
+<p class="ui-lead">Collects messages with time and kind. They can be filtered and emptied.</p>
+<live-example title="Four kinds" layout="stack">
+<div style="height: 12rem; border: 1px solid var(--theme-border)"><ui-console id="console-example"></ui-console></div>
+<script type="module">
+  import "ui";
+  const log = document.getElementById("console-example");
+  log.write("output", "3 files read");
+  log.write("info", "The newest is from today");
+  log.write("warning", "One file is empty");
+  log.write("error", "One file could not be read");
+</script>
+</live-example>
+<live-example title="Write while it runs" layout="stack">
+<button type="button" class="ui-button" id="console-step">Next step</button>
+<div style="height: 10rem; border: 1px solid var(--theme-border)"><ui-console id="console-steps" label="Steps"></ui-console></div>
+<script type="module">
+  import "ui";
+  let step = 0;
+  document.getElementById("console-step").addEventListener("click", () =>
+    document.getElementById("console-steps").write("output", `Step ${++step} is done`));
+</script>
+</live-example>
+</page-content>
+
+<page-content id="notifications">
+<p class="ui-lead">A short message in the corner. Errors stay until they are closed.</p>
+<live-example title="Kinds">
+<button type="button" class="ui-button" data-kind="info">Note</button>
+<button type="button" class="ui-button" data-kind="success">It worked</button>
+<button type="button" class="ui-button" data-kind="warning">Take care</button>
+<button type="button" class="ui-button" data-kind="error">It failed</button>
+<script type="module">
+  import { notify } from "ui";
+  const texts = { info: "A new version is ready.", success: "The order was saved.", warning: "The disk is nearly full.", error: "The order was not saved." };
+  for (const button of document.querySelectorAll("[data-kind]")) {
+    button.addEventListener("click", () => notify(texts[button.dataset.kind], { kind: button.dataset.kind }));
+  }
+</script>
+</live-example>
+<live-example title="A time of its own" text="In milliseconds; 0 keeps the message until it is closed.">
+<button type="button" class="ui-button" id="notify-long">Ten seconds</button>
+<script type="module">
+  import { notify } from "ui";
+  document.getElementById("notify-long").addEventListener("click", () => notify("This stays for ten seconds.", { duration: 10000 }));
+</script>
+</live-example>
+</page-content>
+
+<page-content id="loading-and-error-states">
+<p class="ui-lead">Stands where content is loading, missing or failed, and says what to do next.</p>
+<live-example title="Loading" layout="stack">
+<ui-state kind="loading" heading="Loading the orders"></ui-state>
+</live-example>
+<live-example title="Empty" layout="stack">
+<ui-state kind="empty" heading="There are no orders yet"><p>The first one appears here.</p><button type="button" class="ui-button">New order</button></ui-state>
+</live-example>
+<live-example title="Error" layout="stack">
+<ui-state kind="error" heading="The orders could not be loaded"><p>Check the connection, then try again.</p><button type="button" class="ui-button">Try again</button></ui-state>
+</live-example>
+</page-content>
+
+<page-content id="own-files-or-kit">
+<p class="ui-lead">A website with a paid edition of the icons or components names its own address. What does not load is replaced by the free files.</p>
+<section id="section-now">
+  <h2>In this page</h2>
+  <p>Loaded now: <code id="sources-now"></code></p>
+</section>
+<section id="section-own-files">
+  <h2>Own files</h2>
+  <p>The folder of the icons contains <code>css</code> and <code>svgs</code>; the folder of the components is the one named <code>dist-cdn</code>.</p>
+<code-block label="Own files">
+<html data-ui-icons="/own/icons" data-ui-components="/own/components">
+</code-block>
+</section>
+<section id="section-own-kit">
+  <h2>Own kit</h2>
+<code-block label="Own kit">
+<html data-ui-icons-kit="https://example.com/icons.js" data-ui-components-kit="https://example.com/components.js">
+</code-block>
+  <p>For icons inside components there is also <code>data-fa-kit-code</code>.</p>
+  <wa-callout variant="warning"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon>Paid files and kit codes do not belong in a public repository. This was tested with stand-ins only, not with a paid edition.</wa-callout>
+</section>
+<script type="module">
+  import { sources } from "ui";
+  await sources;
+  document.getElementById("sources-now").textContent = document.documentElement.dataset.uiSources;
+</script>
+</page-content>
+

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="landing-profile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile page – cprima styleguide</title>
+<meta name="description" content="The layout landing-profile: says who somebody is and what they do, and leads to their work. The person is invented.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+<section class="ui-hero">
+  <div>
+    <h1>Linnet Marsh makes instructions that work</h1>
+    <p>Writes and draws manuals for machines with moving parts. For companies whose customers call because the manual did not help.</p>
+    <div class="ui-hero-actions"><wa-button variant="brand" size="l" href="#work">Look at the work</wa-button><a href="#way">How the work goes</a></div>
+  </div>
+  <img src="../images/person.svg" width="800" height="450" alt="A drawing of a person; a placeholder for a portrait" style="object-fit: contain">
+</section>
+<section aria-labelledby="work">
+<h2 id="work">Work</h2>
+<ul class="ui-resources">
+  <li><h3><a href="newspaper.html#/article/lead">Manual for a plane</a></h3><p>Sixteen pages became four. Every step has a picture.</p><p class="ui-quiet">Manual, 2026</p></li>
+  <li><h3><a href="pricing.html">The form nobody finished</a></h3><p>From thirty questions to nine, and a reason for each.</p><p class="ui-quiet">Form, 2025</p></li>
+  <li><h3><a href="../index.html#/loading-and-error-states">What a fault message should say</a></h3><p>Three sentences: what, why, and what now.</p><p class="ui-quiet">Article, 2025</p></li>
+</ul>
+</section>
+<section aria-labelledby="way">
+<h2 id="way">How the work goes</h2>
+<ol>
+  <li>Watch three people who use the machine for the first time.</li>
+  <li>Write down where they stop.</li>
+  <li>Change the machine if that is possible, and the manual if it is not.</li>
+</ol>
+</section>
+<section aria-labelledby="said">
+<h2 id="said">What others say</h2>
+<figure class="ui-quote">
+  <blockquote>“Placeholder: one or two sentences a real customer has said.”</blockquote>
+  <figcaption>Placeholder for name and company</figcaption>
+</figure>
+</section>
+</main>
+
+<footer data-region="footer">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "An example page. The person and the work are made up; the quote is a placeholder."
+}
+</script></site-footer>
+</footer>
+</body>
+</html>

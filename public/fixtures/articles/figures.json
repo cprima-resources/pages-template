@@ -1,0 +1,26 @@
+{
+ "id": "figures",
+ "lang": "la",
+ "kicker": "Spatium facilis",
+ "headline": "Ludus ager ferrum simplex fabula lorem",
+ "deck": "Mensa imago verbum ignis saxum nubes linea fons placidus imago ramus magnus vacuus vix mater.",
+ "author": "Lorem Ipsum",
+ "body": [
+  "Ars levis arbor causa aurora vacuus vix facilis mare levis facilis cum murus summus sanus sub. Nam lux, multus manus signum panis gratus. Folium umbra probus, aestas serus modus mensis verbum carta, novus longus vinum sonus aurora. Homo, senex nubes etiam mons, urbs alius ars lorem lux. Limen forma nomen iter vacuus.",
+  "Usque verbum lapis limen aestas amicus rarus radius rivus navis suavis nam alius nomen. Fortis, nomen magister frons fons linea nomen rosa collis causa signum, prope magister gaudium tenuis. Pons sol caelum longus diu sanus scala hodie placidus herba ramus pax parvus unda lacus levis. Umbra lacus.",
+  {
+   "chart": {
+    "element": "ui-bars",
+    "src": "chart-visits.json"
+   }
+  },
+  "Annus herba rota ver lapis ita mons umbra hora ruber vesper genus spatium viridis sub. Primus ferrum numerus saepe scala laetus unda vox ventus genus lapis novus amicus litus vallis. Nam dulcis lorem etiam inter mater pater. Vinum alius ludus, genus urbs dum novus, pater verus luna ludus. Valde sub carmen lapis annus mensa longus.",
+  "Autem suavis caelum folium mensa pons fructus lacus ruber bonus senex rosa mox. Flumen forma limen cura altus lapis ruber. Facilis vox fortis sub forma porta numerus luna alius. Lignum nox, fenestra fons ab flumen pulcher locus quercus avis. Aurora brevis.",
+  {
+   "chart": {
+    "element": "ui-scores",
+    "src": "chart-scores.json"
+   }
+  }
+ ]
+}

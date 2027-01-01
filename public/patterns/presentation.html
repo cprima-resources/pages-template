@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="presentation">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides – cprima styleguide</title>
+<meta name="description" content="The layout presentation: a deck of fifteen slides about making slides.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<main id="main" data-region="main" class="reveal">
+  <div class="slides">
+    <section id="title" class="ui-slide-title">
+      <h1>Slides that can be read</h1>
+      <p>Fifteen slides about making slides</p>
+      <aside class="notes">Press S for these notes, Escape for the overview, and the arrow keys to move on.</aside>
+    </section>
+
+    <section id="thought">
+      <h2>One thought per slide</h2>
+      <p>A slide supports what is said. It does not repeat it.</p>
+      <p>If the heading needs the word “and”, there are two slides in it.</p>
+      <aside class="notes">Let the heading stand alone for a moment before going on.</aside>
+    </section>
+
+    <section id="steps">
+      <h2>Step by step</h2>
+      <ol>
+        <li class="fragment">Write down what people should remember.</li>
+        <li class="fragment">Leave out everything else.</li>
+        <li class="fragment">Only then choose a form for it.</li>
+      </ol>
+    </section>
+
+    <section id="part-form" class="ui-slide-section">
+      <h2>Form</h2>
+      <p>What a slide can look like</p>
+    </section>
+
+    <section id="columns">
+      <h2>Two columns</h2>
+      <div class="ui-slide-columns">
+        <div><h3>Good for</h3><ul><li>Before and after</li><li>For and against</li></ul></div>
+        <div><h3>Not good for</h3><ul><li>Two long texts</li><li>Three things</li></ul></div>
+      </div>
+    </section>
+
+    <section id="quote">
+      <h2>A quotation</h2>
+      <blockquote>What is said in one sentence is remembered as one sentence.</blockquote>
+      <p><small>Written for this deck. A real quotation names the person and the source.</small></p>
+    </section>
+
+    <section id="code">
+      <h2>Code, a few lines at a time</h2>
+      <pre><code class="language-css" data-trim data-line-numbers="1|2-3|4">.bar {
+  background: var(--theme-brand);
+  color: var(--theme-on-brand);
+  font-size: 1.4rem;
+}</code></pre>
+      <p>The lines that matter are marked, one step after the other.</p>
+    </section>
+
+    <section id="table">
+      <h2>A small table</h2>
+      <table>
+        <thead><tr><th scope="col">Text on solarized-orange</th><th scope="col">Contrast</th><th scope="col">Allowed for</th></tr></thead>
+        <tbody>
+          <tr><td>White (#ffffff)</td><td>4.608</td><td>any text</td></tr>
+          <tr><td>solarized-base3 (#fdf6e3)</td><td>4.272</td><td>large or bold text</td></tr>
+          <tr><td>solarized-base02 (#073642)</td><td>2.821</td><td>no text</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="picture">
+      <h2>A picture with a reason</h2>
+      <img src="../images/sea.svg" width="720" height="405" alt="The sea in the evening">
+    </section>
+
+    <section id="diagram">
+      <h2>A simple diagram</h2>
+      <ul class="ui-slide-flow"><li>Thought</li><li>Slide</li><li>Talk</li><li>Question</li></ul>
+      <p>Boxes and arrows, drawn by the page itself.</p>
+    </section>
+
+    <section id="words">
+      <h2>Words by their weight</h2>
+      <ui-word-cloud src="../fixtures/data/word-cloud.json" height="410" words="60" colour-by="group" data-steps="group"></ui-word-cloud>
+      <aside class="notes">Four steps, one for each group. Let people read before the next one comes.</aside>
+    </section>
+
+    <section id="notes">
+      <h2>Notes for the speaker</h2>
+      <p>Press <code>S</code>: a second window shows the notes, the next slide and the time.</p>
+      <aside class="notes">This is such a note. The audience does not see it.</aside>
+    </section>
+
+    <section id="two-pictures">
+      <h2>Before and after</h2>
+      <ui-two-pictures before="In the evening" after="At night" data-steps>
+        <img src="../images/sea.svg" width="800" height="450" alt="The sea in the evening">
+        <img src="../images/night.svg" width="800" height="450" alt="Mountains at night">
+      </ui-two-pictures>
+      <aside class="notes">First one picture, then both, then the other. The border can also be moved by hand.</aside>
+    </section>
+
+    <section id="marks">
+      <h2>A picture that explains itself</h2>
+      <ui-marked-picture src="../fixtures/screenshots/form-1.0.0.png" schema="../fixtures/screenshots/artifact-metadata-0.1.1-draft.schema.json" alt="Made-up form with three fields" data-steps></ui-marked-picture>
+      <aside class="notes">The marks are stored in the picture. Nothing about them is written in this slide.</aside>
+    </section>
+
+    <section id="end" class="ui-slide-section">
+      <h2>That is all</h2>
+      <p><a href="../index.html#/slide-deck">How to make such a deck</a></p>
+    </section>
+  </div>
+</main>
+<footer data-region="footer" class="ui-slide-bar">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "Slides that can be read"
+}
+</script></site-footer>
+<theme-switcher></theme-switcher></footer>
+<script type="module">
+  import { startSlides } from "ui";
+  window.deck = await startSlides();
+</script>
+</body>
+</html>

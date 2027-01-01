@@ -1,0 +1,96 @@
+<page-content id="word-cloud">
+<p class="ui-lead">What a text or a talk is about, at one glance: the more often a word is there, the larger it stands. For exact values it is the wrong form.</p>
+<live-example title="Words of a workshop" text="Words stand horizontally and upwards, and small ones stand inside the letters of large ones. Two of them are links. Change the arrangement with the controls." layout="stack">
+<ui-word-cloud src="fixtures/data/word-cloud.json" id="cloud"></ui-word-cloud>
+<form id="cloud-controls" class="ui-cloud-controls">
+  <label>Power of the weight <output>0.7</output><input name="power" type="range" min="0" max="1.5" step="0.1" value="0.7"></label>
+  <label>Written upwards <output>0.35</output><input name="vertical" type="range" min="0" max="1" step="0.05" value="0.35"></label>
+  <label>Words <output>120</output><input name="words" type="range" min="10" max="120" step="10" value="120"></label>
+  <label>Colour by <select name="colour-by"><option value="word">word, without a meaning</option><option value="group">group</option><option value="weight">weight</option></select></label>
+  <label>Colours <select name="colours"><option value="">of the theme</option><option value="var(--theme-text)">one colour</option><option value="#19608f #b3211f">two of my own</option><option value="#eee8d5 #b3211f">one that cannot be read</option></select></label>
+  <label>Shape <select name="shape"><option>rectangle</option><option>ellipse</option></select></label>
+  <button type="button" name="seed" value="1">Arrange anew</button>
+</form>
+<script type="module">
+  import "ui";
+  const [form, cloud] = [document.getElementById("cloud-controls"), document.getElementById("cloud")];
+  form.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("change", ({ target }) => {
+    cloud.setAttribute(target.name, target.value);
+    const said = target.parentElement.querySelector("output");
+    if (said) said.textContent = target.value;
+  });
+  form.elements.seed.addEventListener("click", ({ target }) => { cloud.setAttribute("seed", target.value = Number(target.value) + 1); });
+</script>
+</live-example>
+<live-example title="Words of your own text" text="Counted in this page, from the text in the field. Write or paste another one; it stays here." layout="stack">
+<form id="count-form" class="ui-cloud-form">
+  <label for="count-text">Text</label>
+  <textarea id="count-text" rows="6">A workshop has a drawer for every thing, and every drawer has a label. The label says what belongs in the drawer, not what lies in it. Whoever takes a plane out of its drawer leaves a card there, and the card says who has the plane. In the evening somebody walks along the shelf and reads the cards. A drawer with a card is a question, and an empty drawer without a card is a mistake.
+
+The list is another matter. A list says how many planes, saws and chisels there are, and somebody has to count them for it. When the list is written by hand, it is wrong after a week: a saw was lent, a chisel was broken, a hammer came back to another shelf. So the workshop counts again, and the new list disagrees with the old list, and nobody knows which list is right.
+
+One workshop stopped writing lists. Every tool got a number, and the number stands on the tool, on the drawer and on the card. Now the list is made from the cards, every night, by a machine. Nobody writes the list, so nobody forgets the list. When the list is wrong, a card is wrong, and a card can be found in its drawer. The teacher says it to every learner on the first morning: keep the card, and the list will keep itself.</textarea>
+  <label for="count-language">Language</label>
+  <select id="count-language"><option value="en">English</option><option value="de">German</option></select>
+  <p><button type="submit">Count the words</button></p>
+</form>
+<ui-word-cloud id="counted"></ui-word-cloud>
+<script type="module">
+  import { countWords } from "ui";
+  const [form, cloud] = [document.getElementById("count-form"), document.getElementById("counted")];
+  const show = () => {
+    const words = countWords(document.getElementById("count-text").value, { language: document.getElementById("count-language").value });
+    cloud.data = { title: "Counted words", summary: words.length ? `${words.length} different words, without the small ones.` : "There is no word that could be counted.", unit: "Times in the text", words };
+  };
+  form.addEventListener("submit", (event) => { event.preventDefault(); show(); });
+  show();
+</script>
+</live-example>
+<h2>What can be set</h2>
+<div class="ui-table" tabindex="0" role="region" aria-label="Attributes of the word cloud"><table>
+<thead><tr><th scope="col">Attribute</th><th scope="col">Without it</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>power</code></th><td>0.7</td><td>How the size follows from the weight: 1 in proportion, 0.5 the square root, 0 all words equal</td></tr>
+<tr><th scope="row"><code>vertical</code></th><td>0.35</td><td>The share of words that are written upwards; 0 switches them off. The heaviest word never is</td></tr>
+<tr><th scope="row"><code>seed</code></th><td>1</td><td>Another number arranges the same words in another way</td></tr>
+<tr><th scope="row"><code>words</code></th><td>120</td><td>So many words at most, the heaviest</td></tr>
+<tr><th scope="row"><code>least</code>, <code>most</code></th><td>12, none</td><td>The smallest and the largest size of a letter, in pixels</td></tr>
+<tr><th scope="row"><code>spacing</code></th><td>2</td><td>Pixels between two words</td></tr>
+<tr><th scope="row"><code>shape</code></th><td>rectangle</td><td>rectangle or ellipse</td></tr>
+<tr><th scope="row"><code>font-weight</code></th><td>700</td><td>How bold the letters are</td></tr>
+<tr><th scope="row"><code>colour-by</code></th><td>word</td><td>word: neighbours differ, and the colour means nothing; group; weight: from heavy to light</td></tr>
+<tr><th scope="row"><code>colours</code></th><td>of the theme</td><td>Your own colours, separated by spaces. One that cannot be read on the background is named below the picture</td></tr>
+<tr><th scope="row"><code>height</code></th><td>from the width</td><td>Pixels</td></tr>
+</tbody></table></div>
+<h2>How the words are counted</h2>
+<ul>
+<li>A word begins with a letter. Numbers and single letters are not counted; “mill-plane” and “don’t” are one word each.</li>
+<li>Capital and small letters count together, and the most frequent way of writing is shown.</li>
+<li>Small words such as “the” and “and” are left out. There is a list for English and one for German, and <code>leaveOut</code> adds your own.</li>
+<li>“house” and “houses” stay two words. Nothing guesses what belongs together.</li>
+</ul>
+<h2>What can be read, and what cannot</h2>
+<ul>
+<li>For comparing exact values, use a <a href="#/ranked-table">ranked table</a> or <a href="#/stacked-bars">bars</a>: long words look heavier than short ones with the same weight.</li>
+<li>The place and the direction of a word mean nothing. Heavy words stand near the middle, and that is all.</li>
+<li>The size does not repeat the weight exactly: with the power 0.7 a word of twice the weight is about 1.6 times as large.</li>
+<li>No letter is smaller than 12 pixels. Words raised to that size, and words for which there was no room, are counted below the picture. The table has all of them.</li>
+<li>The same words with the same seed give the same picture, every time.</li>
+</ul>
+<h2>The data</h2>
+<ui-code id="cloud-json" label="word-cloud.json"></ui-code>
+<script type="module">
+  import "ui";
+  document.getElementById("cloud-json").code = await (await fetch("fixtures/data/word-cloud.json")).text();
+</script>
+<h2>On a slide</h2>
+<p>In a deck the same element is enough; <code>startSlides()</code> connects it. With <code>data-steps="word"</code> the words appear one by one, with <code>data-steps="group"</code> group by group. In the view for printing, and for people who want less movement, everything is there at once. See the <a href="patterns/presentation.html#/words">slide in the example deck</a>.</p>
+<code-block label="A word cloud on a slide">
+<section id="words">
+  <h2>What we talk about</h2>
+  <ui-word-cloud src="word-cloud.json" height="410" words="60" colour-by="group" data-steps="group"></ui-word-cloud>
+</section>
+</code-block>
+<p>Without <code>startSlides()</code>, give the plugin to Reveal.js yourself: <code>plugins: [slideParts()]</code>.</p>
+</page-content>

@@ -1,0 +1,29 @@
+{
+ "title": "The morning the lights went out",
+ "summary": "It took 48 minutes until all lamps were on again, and half of that time was spent looking for the key.",
+ "source": "an invented event",
+ "events": [
+  {
+   "time": "08:12",
+   "title": "The lights go out",
+   "text": "On the ground floor only."
+  },
+  {
+   "time": "08:15",
+   "title": "Somebody asks who has the key"
+  },
+  {
+   "time": "08:39",
+   "title": "The key is found",
+   "text": "It hung beside the door."
+  },
+  {
+   "time": "08:44",
+   "title": "The fuse is replaced"
+  },
+  {
+   "time": "09:00",
+   "title": "All lamps are on"
+  }
+ ]
+}

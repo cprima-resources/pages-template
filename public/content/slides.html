@@ -1,0 +1,53 @@
+<!-- Slides. -->
+
+<page-content id="slide-deck">
+<p class="ui-lead">A deck with the themes of the website, an address for every slide, speaker notes and printing. It uses a copy of Reveal.js that web-assets serves itself.</p>
+<live-example title="A whole deck" text="Click into it, then use the arrow keys." layout="stack">
+<iframe src="patterns/presentation.html" title="Example deck" style="width: 100%; aspect-ratio: 16 / 9.8; border: 1px solid var(--theme-border)"></iframe>
+</live-example>
+<live-example title="One slide of it" text="The address names the slide." layout="stack">
+<iframe src="patterns/presentation.html#/table" title="One slide" style="width: 100%; aspect-ratio: 16 / 9.8; border: 1px solid var(--theme-border)"></iframe>
+</live-example>
+<code-block label="A deck">
+<html data-layout="presentation">
+<body>
+  <main data-region="main" class="reveal"><div class="slides">
+    <section id="title" class="ui-slide-title"><h1>Title</h1></section>
+    <section id="first"><h2>One thought</h2><p>...</p><aside class="notes">For the speaker</aside></section>
+  </div></main>
+  <footer data-region="footer" class="ui-slide-bar"><span>Title</span><theme-switcher></theme-switcher></footer>
+  <script type="module">
+    import { startSlides } from "https://assets.cprima.net/ui/0.1.0-alpha.1/ui.js";
+    startSlides();
+  </script>
+</body>
+</html>
+</code-block>
+<p>Keys: arrows move, <kbd>S</kbd> opens the notes, <kbd>Esc</kbd> the overview. To print or save as PDF, add <code>?print-pdf</code> before the <code>#</code> of the address and print the page.</p>
+</page-content>
+
+<page-content id="definition-slide">
+<p class="ui-lead">One term, what it means, and who said so. For a talk in which everybody has to mean the same thing.</p>
+<p>A whole deck of them is <a href="patterns/ci-cd.html">CI/CD</a>, with quotations and their sources. The examples below are our own words, and the slides say so.</p>
+<ui-frames embedded>
+<section class="ui-frame" id="definition-plain"><ui-definition src="fixtures/data/definitions.json" term="wip"></ui-definition></section>
+<section class="ui-frame" id="definition-half"><ui-definition src="fixtures/data/definitions.json" term="stock"></ui-definition></section>
+<section class="ui-frame" id="definition-background"><ui-definition src="fixtures/data/definitions.json" term="flow"></ui-definition></section>
+<section class="ui-frame" id="definition-comparison"><ui-definition src="fixtures/data/definitions.json" comparison="wip-or-stock"></ui-definition></section>
+</ui-frames>
+<h2>What the data has to say</h2>
+<ul>
+<li>A quotation has an author, a title, an address, the day it was read, and a licence. When the source has no date, the slide says “without a date”.</li>
+<li>Whatever has no source is called “own wording”, in the data and on the slide.</li>
+<li>A picture has a description, a credit and a licence. “focus” says which place of it stays visible.</li>
+</ul>
+<live-example title="A quotation without a source" text="It is refused, and the message names what is missing." layout="stack">
+<ui-definition id="definition-refused" term="x"></ui-definition>
+<script type="module">
+  import "ui";
+  document.getElementById("definition-refused").data = {
+    contract: "definitions/1", title: "Example", terms: [{ id: "x", term: "Quality", kind: "quotation", text: "Somebody must have said this." }],
+  };
+</script>
+</live-example>
+</page-content>

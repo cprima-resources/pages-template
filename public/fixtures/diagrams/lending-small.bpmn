@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="definitions" targetNamespace="urn:example:workshop">
+  <bpmn:process id="lending" name="Lend a machine" isExecutable="false">
+    <bpmn:startEvent id="asked" name="Somebody asks"/>
+    <bpmn:userTask id="look" name="Look for the machine"/>
+    <bpmn:exclusiveGateway id="free" name="Is it free?" default="free_to_note"/>
+    <bpmn:userTask id="hand" name="Hand it over"/>
+    <bpmn:task id="note" name="Write down the wish"/>
+    <bpmn:endEvent id="lent" name="Lent"/>
+    <bpmn:endEvent id="waiting" name="On the list"/>
+    <bpmn:sequenceFlow id="asked_to_look" sourceRef="asked" targetRef="look"/>
+    <bpmn:sequenceFlow id="look_to_free" sourceRef="look" targetRef="free"/>
+    <bpmn:sequenceFlow id="free_to_hand" name="yes" sourceRef="free" targetRef="hand">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">free = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="free_to_note" name="no" sourceRef="free" targetRef="note"/>
+    <bpmn:sequenceFlow id="hand_to_lent" sourceRef="hand" targetRef="lent"/>
+    <bpmn:sequenceFlow id="note_to_waiting" sourceRef="note" targetRef="waiting"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="picture" name="Lend a machine">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="lending">
+      <bpmndi:BPMNShape id="asked_shape" bpmnElement="asked">
+        <dc:Bounds x="60" y="142" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="look_shape" bpmnElement="look">
+        <dc:Bounds x="150" y="120" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="free_shape" bpmnElement="free">
+        <dc:Bounds x="310" y="135" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="366" y="152" width="70" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hand_shape" bpmnElement="hand">
+        <dc:Bounds x="430" y="40" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="note_shape" bpmnElement="note">
+        <dc:Bounds x="430" y="200" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lent_shape" bpmnElement="lent">
+        <dc:Bounds x="600" y="62" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="waiting_shape" bpmnElement="waiting">
+        <dc:Bounds x="600" y="222" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="asked_to_look_edge" bpmnElement="asked_to_look">
+        <di:waypoint x="96" y="160"/>
+        <di:waypoint x="150" y="160"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="look_to_free_edge" bpmnElement="look_to_free">
+        <di:waypoint x="250" y="160"/>
+        <di:waypoint x="310" y="160"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="free_to_hand_edge" bpmnElement="free_to_hand">
+        <di:waypoint x="335" y="135"/>
+        <di:waypoint x="335" y="80"/>
+        <di:waypoint x="430" y="80"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="free_to_note_edge" bpmnElement="free_to_note">
+        <di:waypoint x="335" y="185"/>
+        <di:waypoint x="335" y="240"/>
+        <di:waypoint x="430" y="240"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="hand_to_lent_edge" bpmnElement="hand_to_lent">
+        <di:waypoint x="530" y="80"/>
+        <di:waypoint x="600" y="80"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="note_to_waiting_edge" bpmnElement="note_to_waiting">
+        <di:waypoint x="530" y="240"/>
+        <di:waypoint x="600" y="240"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made up. No coordinates, a type that is a list, and a table that has results but no conditions. -->
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" id="definitions" name="Weight of a parcel" namespace="urn:example:workshop">
+  <itemDefinition name="Weights" isCollection="true">
+    <typeRef>number</typeRef>
+  </itemDefinition>
+  <inputData id="boards" name="Weights of the boards">
+    <variable name="Weights of the boards" typeRef="Weights"/>
+  </inputData>
+  <decision id="box" name="Weight of the box">
+    <variable name="Weight of the box" typeRef="number"/>
+    <decisionTable hitPolicy="COLLECT">
+      <output id="box_out" typeRef="number"/>
+      <rule id="box_rule">
+        <outputEntry id="box_entry"><text>2</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

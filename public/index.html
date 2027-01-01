@@ -1,33 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-layout="documentation">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website template</title>
-<script src="https://assets.cprima.net/theme/0.1.0/theme.js"></script>
-<script>themes.add({ id: "own", label: "This website's own theme", scheme: "light" });</script>
-<link rel="stylesheet" href="https://assets.cprima.net/webawesome/3.16.0/styles/webawesome.css">
-<!-- crossorigin: otherwise the browser hides from checks.js where the icon font came from -->
-<link rel="stylesheet" href="https://assets.cprima.net/fontawesome/7.3.1/css/all.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="https://assets.cprima.net/theme/0.1.0/theme.css">
-<link rel="stylesheet" href="https://assets.cprima.net/theme/0.1.0/fontawesome.css">
-<link rel="stylesheet" href="https://assets.cprima.net/theme/0.1.0/webawesome.css">
+<title>cprima styleguide</title>
+<meta name="description" content="The brand styleguide: colours, layouts, patterns and elements, shown live, for people and for language models.">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Index for language models">
+<link rel="alternate" type="text/markdown" href="brand.md" title="Brand guide as text">
+<link rel="alternate" type="application/json" href="tokens.json" title="Design tokens">
+<script src="assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
 <link rel="stylesheet" href="theme.css">
-<script type="module" src="https://assets.cprima.net/theme/0.1.0/components.js"></script>
-<script type="module" src="checks.js"></script>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
 </head>
 <body>
-<header><i class="fa-solid fa-house" aria-hidden="true"></i> Website template</header>
-<main>
-  <h1>Website template</h1>
-  <p>A small website with the shared themes, icons and components of web-assets, and one theme of its own.</p>
-  <theme-switcher></theme-switcher>
-  <div class="row">
-    <wa-button variant="brand">Main</wa-button>
-    <wa-button variant="neutral" appearance="outlined"><wa-icon slot="start" name="gear"></wa-icon>Settings</wa-button>
-  </div>
-  <h2>Checks</h2>
-  <ul id="checks" aria-live="polite"></ul>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="index.html">cprima styleguide</a></noscript>
+
+<nav data-region="sidebar" aria-label="All pages">
+  <ui-search for="pages" label="Find a page"></ui-search>
+  <ui-tree id="pages"></ui-tree>
+</nav>
+
+<main id="main" data-region="main">
+  <noscript>
+    <h1>cprima styleguide</h1>
+    <p>The live examples need JavaScript. Without it, read the <a href="brand.md">brand guide as text</a>, the <a href="tokens.json">design tokens</a> and the <a href="llms.txt">index of everything</a>.</p>
+  </noscript>
 </main>
+
+<aside data-region="aside" aria-label="Outline">
+  <ui-toc for="main" label="On this page"></ui-toc>
+</aside>
+
+<footer data-region="footer">
+<site-footer></site-footer>
+</footer>
+<ui-palette></ui-palette>
 </body>
 </html>

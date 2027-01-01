@@ -1,0 +1,26 @@
+{
+ "title": "The year in four numbers",
+ "summary": "Most visitors find what they look for in less than half a minute.",
+ "source": "invented figures, made for this example",
+ "scores": [
+  {
+   "value": 249,
+   "unit": "thousand",
+   "label": "visits from a phone"
+  },
+  {
+   "value": 26,
+   "unit": "s",
+   "label": "until the page is found"
+  },
+  {
+   "value": 0,
+   "label": "complaints about the typeface"
+  },
+  {
+   "value": null,
+   "label": "visits on paper",
+   "note": "nobody counts them"
+  }
+ ]
+}

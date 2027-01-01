@@ -1,0 +1,23 @@
+{
+ "title": "When a lamp does not work",
+ "summary": "Four steps, in this order.",
+ "source": "an invented list",
+ "mode": "read-do",
+ "code": "List 2",
+ "revision": "first version",
+ "condition": "one lamp is dark and the others are not",
+ "items": [
+  {
+   "action": "Switch the lamp off."
+  },
+  {
+   "action": "Wait until it is cold."
+  },
+  {
+   "action": "Put in a new bulb."
+  },
+  {
+   "action": "Switch the lamp on again."
+  }
+ ]
+}

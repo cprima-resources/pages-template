@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="studio-panel" data-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel in UiPath Studio – cprima styleguide</title>
+<meta name="description" content="The layout studio-panel, with made-up findings. ?scheme=dark and ?state=failed show its other sides.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js" data-only="studio-panel"></script>
+</head>
+<body>
+<studio-panel heading="Findings" version="1.4.0" supports="2025.10, 2026.4">
+  <div data-panel="content">
+    <section aria-label="Project">
+      <dl class="panel-facts"><dt>Project</dt><dd id="project"></dd><dt>Files</dt><dd id="files"></dd></dl>
+    </section>
+    <section aria-label="Filter">
+      <div class="panel-field"><input id="words" type="text" placeholder="Words in the findings" aria-label="Words in the findings" autocomplete="off" spellcheck="false"></div>
+      <div class="panel-field"><select id="kind" aria-label="Kind"><option value="">All kinds</option><option value="error">Errors</option><option value="warning">Warnings</option><option value="note">Notes</option></select></div>
+    </section>
+    <h2 id="count"></h2>
+    <ul id="list" class="panel-list" aria-labelledby="count"></ul>
+    <button id="more" type="button"></button>
+  </div>
+  <button type="button" data-panel="action" data-action="export">Export</button>
+  <button type="button" data-panel="action" data-action="diagnostics">Copy diagnostics</button>
+</studio-panel>
+<script type="module">
+  // The findings are made up. ?state= is idle, loading, unknown, empty, failed, partly or messages; the host of a real panel sends these.
+  await customElements.whenDefined("studio-panel");
+  const wanted = new URLSearchParams(location.search);
+  const at = (id) => document.getElementById(id);
+  const panel = document.querySelector("studio-panel");
+  document.documentElement.dataset.scheme = wanted.get("scheme") ?? "light";
+  const data = await (await fetch("../fixtures/data/findings.json")).json();
+  const SIGNS = { error: "Error", warning: "Warning", note: "Note" };
+  const STEP = 25;
+  let [all, shown, timer] = [[], STEP, 0];
+
+  const make = (name, given, ...content) => { const made = Object.assign(document.createElement(name), given); made.append(...content); return made; };
+  function draw() {
+    const words = at("words").value.toLowerCase().split(/\s+/).filter(Boolean);
+    const found = all.filter((one) => (!at("kind").value || one.kind === at("kind").value) && words.every((word) => `${one.title} ${one.text} ${one.file} ${one.rule}`.toLowerCase().includes(word)));
+    at("count").textContent = all.length ? `${found.length} of ${all.length}` : "";
+    at("list").replaceChildren(...found.slice(0, shown).map((one) => {
+      const sign = make("span", { className: "panel-sign" }, SIGNS[one.kind]);
+      sign.dataset.kind = one.kind;
+      return make("li", {}, sign, ` ${one.title}`, make("p", {}, one.text), make("p", { className: "panel-where" }, `${one.file}, step “${one.step}”, ${one.rule}`));
+    }));
+    if (!found.length) at("list").append(make("li", { className: "panel-empty" }, all.length ? "No finding has these words." : "Nothing to show."));
+    at("more").hidden = found.length <= shown;
+    at("more").textContent = `Show ${Math.min(STEP, found.length - shown)} more`;
+  }
+  function show(findings, summary) {
+    all = findings;
+    shown = STEP;
+    at("project").textContent = data.project;
+    at("files").textContent = data.files;
+    panel.summary = summary ?? (all.length ? `${all.filter(({ kind }) => kind === "error").length} errors, ${all.length} findings` : "No findings");
+    draw();
+  }
+  function read() {
+    clearInterval(timer);
+    let done = 0;
+    show([], "Reading the project");
+    panel.read = { state: "reading", what: "files", done, all: data.files, cancel: true };
+    timer = setInterval(() => {
+      done = Math.min(done + 5, data.files);
+      if (done < data.files) { panel.read = { state: "reading", what: "files", done, all: data.files, cancel: true }; return; }
+      clearInterval(timer);
+      show(data.findings);
+      panel.read = { state: "done", text: `Read ${data.files} files just now` };
+    }, 150);
+  }
+  const MESSAGES = [
+    { id: "version", title: "Version 1.5 is there", text: "It reads large projects faster." },
+    { id: "rules", kind: "warning", title: "Two rules were left out", text: "They need a newer version of the program." },
+    { id: "save", kind: "error", title: "The export was not written", text: "The folder is read-only. Choose another one and export again." },
+  ];
+  const STATES = {
+    idle: () => { show(data.findings); panel.read = { state: "done", text: `Read ${data.files} files 2 minutes ago` }; },
+    loading: () => { show([], "Reading the project"); panel.read = { state: "reading", what: "files", done: 14, all: data.files, cancel: true }; },
+    unknown: () => { show([], "Reading the project"); panel.read = { state: "reading", what: "files", done: 1230 }; },
+    empty: () => { show([]); panel.read = { state: "done", text: `Read ${data.files} files just now` }; },
+    failed: () => { show([], "The project was not read"); panel.read = { state: "failed", why: "The file project.json is not complete: line 41 ends in the middle of a word.", retry: true }; },
+    partly: () => { show(data.findings.slice(0, 90)); panel.read = { state: "partly", what: "files", done: 31, all: data.files, why: "4 files are open in another program and could not be read" }; },
+    messages: () => { STATES.idle(); panel.messages = MESSAGES; },
+  };
+  (STATES[wanted.get("state")] ?? STATES.idle)();
+
+  at("words").addEventListener("input", () => { shown = STEP; draw(); });
+  at("kind").addEventListener("change", () => { shown = STEP; draw(); });
+  at("more").addEventListener("click", () => { const before = shown; shown += STEP; draw(); const next = at("list").children[before]; next.tabIndex = -1; next.focus(); });
+  panel.addEventListener("panel-action", ({ detail: { action } }) => {
+    if (action === "reload" || action === "retry") read();
+    if (action === "cancel") { clearInterval(timer); const { done = 0 } = panel.read; panel.summary = "The project was not read"; panel.read = { state: "cancelled", what: "files", done }; }
+    if (action === "export" || action === "diagnostics") panel.messages = [...panel.messages.filter(({ id }) => id !== action), { id: action, title: "Only an example", text: `Here the program would ${action === "export" ? "write the findings into a file" : "copy what helps to find the fault"}.` }];
+  });
+  document.documentElement.dataset.ready = "";
+</script>
+</body>
+</html>

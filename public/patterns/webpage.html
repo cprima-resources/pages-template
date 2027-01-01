@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="webpage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web page – cprima styleguide</title>
+<meta name="description" content="The layout webpage: a page to read from top to bottom.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../app.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+  <h1>The workshop at the mill</h1>
+  <p class="ui-lead">This is the layout “webpage”: header, content, footer. The workshop is invented.</p>
+  <div class="actions">
+    <wa-button variant="brand" size="l" href="#visit">Visit us</wa-button>
+    <wa-button variant="neutral" appearance="outlined" size="l" href="#work">See the work</wa-button>
+  </div>
+  <img class="picture" src="../images/hills.svg" width="800" height="450" alt="Green hills in the morning">
+
+  <section id="work">
+    <h2>What we do</h2>
+    <ul class="tiles">
+      <li class="tile"><i class="fa-solid fa-chair" aria-hidden="true"></i><strong>Chairs</strong><span>New seats, and legs that stand firm again.</span></li>
+      <li class="tile"><i class="fa-solid fa-book" aria-hidden="true"></i><strong>Shelves</strong><span>Made to measure, from oak or ash.</span></li>
+      <li class="tile"><i class="fa-solid fa-image" aria-hidden="true"></i><strong>Frames</strong><span>For pictures of any size.</span></li>
+    </ul>
+  </section>
+
+  <section id="visit">
+    <h2>Visit us</h2>
+    <p>We are open from Monday to Friday, 8:00 to 17:00. Nobody has to make an appointment.</p>
+  </section>
+<p class="ui-page-note">An example page of the <a href="../index.html#/all-layouts">layouts</a>.</p>
+</main>
+
+<footer data-region="footer">
+<site-footer></site-footer>
+</footer>
+<style>
+  [data-region="main"] section { margin-top: 3rem; }
+  .picture { max-height: 22rem; object-fit: cover; }
+</style>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="landing-product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product page – cprima styleguide</title>
+<meta name="description" content="The layout landing-product: presents one product and leads to one action. The product is invented.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+<p class="ui-announcement">Example: version 2 can read old lists. <a href="#what">What it does</a></p>
+
+<main id="main" data-region="main">
+<nav class="ui-product" aria-label="Tidy Shelf"><strong>Tidy Shelf</strong> <a href="landing-product.html" aria-current="page">Product</a> <a href="pricing.html">Prices</a></nav>
+<ui-frames>
+<section class="ui-frame" id="start">
+  <div class="ui-hero">
+    <div>
+      <h1>Know where everything is</h1>
+      <p>Tidy Shelf is a list of the things in your workshop, and of the place where each one belongs. For workshops that share their tools.</p>
+      <div class="ui-hero-actions"><wa-button variant="brand" size="l" href="pricing.html">Try Tidy Shelf</wa-button><a href="#what">What it does</a></div>
+    </div>
+    <img src="../images/hills.svg" width="800" height="450" alt="Green hills in the morning">
+  </div>
+  <aside class="notes">Ask first: who has looked for a tool this week?</aside>
+</section>
+<section class="ui-frame" id="what">
+  <h2>What it does</h2>
+  <ul class="ui-features">
+    <li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>Find</h3><p>Type two letters, and the place appears.</p></li>
+    <li><i class="fa-solid fa-users" aria-hidden="true"></i><h3>Share</h3><p>Everyone works with the same list.</p></li>
+    <li><i class="fa-solid fa-bell" aria-hidden="true"></i><h3>Remember</h3><p>A note when something was not brought back.</p></li>
+  </ul>
+</section>
+<section class="ui-frame" id="looks">
+  <h2>What it looks like</h2>
+  <ul class="ui-showcase">
+    <li><figure><img src="../fixtures/screenshots/table-2.0.0.png" width="1280" height="720" alt="A table with all things and their places"><figcaption>The list</figcaption></figure></li>
+    <li><figure><img src="../fixtures/screenshots/form-1.0.0.png" width="1280" height="720" alt="A form for a new thing"><figcaption>Something new</figcaption></figure></li>
+  </ul>
+</section>
+<section class="ui-frame" id="who">
+  <h2>Who uses it</h2>
+  <figure class="ui-quote">
+    <blockquote>“Placeholder: one or two sentences a real customer has said.”</blockquote>
+    <figcaption>Placeholder for name and workshop</figcaption>
+  </figure>
+  <ul class="ui-logos" aria-label="Placeholders for logos">
+    <li>Logo 1 (placeholder)</li><li>Logo 2 (placeholder)</li><li>Logo 3 (placeholder)</li><li>Logo 4 (placeholder)</li>
+  </ul>
+</section>
+<section class="ui-frame" id="prices">
+  <h2>What it costs</h2>
+  <ui-prices currency="EUR" tax="including 19 % tax">
+    <ul class="ui-tiers">
+      <li class="ui-tier"><h3>Single</h3><p>For one person.</p><p class="ui-price" data-month="0" data-year="0">0 € per month, including 19 % tax</p><ul><li>50 entries</li><li>One list</li></ul></li>
+      <li class="ui-tier" data-highlight><p class="ui-tier-mark">Our suggestion for teams</p><h3>Team</h3><p>For up to ten people.</p><p class="ui-price" data-month="12" data-year="120">12 € per month, including 19 % tax</p><ul><li>Any number of entries</li><li>Shared lists</li><li>Reminders</li></ul></li>
+      <li class="ui-tier"><h3>House</h3><p>For more than ten people.</p><p class="ui-price" data-month="39" data-year="390">39 € per month, including 19 % tax</p><ul><li>Everything in Team</li><li>Several places</li><li>Help by telephone</li></ul></li>
+    </ul>
+  </ui-prices>
+</section>
+<section class="ui-frame" id="asked">
+  <h2>Questions</h2>
+  <div class="ui-questions">
+    <details><summary>What happens to my list when I stop?</summary><p>You take it with you as a table. Nothing is kept longer than 30 days.</p></details>
+    <details><summary>Does it work without a network?</summary><p>Reading does. Changes are sent when the network is back.</p></details>
+    <details><summary>Can I stop at any time?</summary><p>Yes. A monthly tier ends with the month, a yearly one with the year.</p></details>
+  </div>
+</section>
+<section class="ui-frame" id="begin">
+  <div class="ui-band"><div><h2>Start with fifty entries</h2><p>Single costs nothing and has no end date.</p></div><wa-button variant="brand" size="l" href="pricing.html">Try Tidy Shelf</wa-button></div>
+</section>
+</ui-frames>
+</main>
+
+<footer data-region="footer">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "An example page. The product, its prices and the quote are invented; nothing can be bought here."
+}
+</script></site-footer>
+</footer>
+</body>
+</html>

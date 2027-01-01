@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="learning">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson with questions – cprima styleguide</title>
+<meta name="description" content="A lesson whose questions are written once, as a text file: shown here, and made for importing into a learning platform.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<nav data-region="sidebar" aria-label="Parts of this lesson">
+  <ui-tree id="parts"></ui-tree>
+</nav>
+
+<main id="main" data-region="main">
+<h1>Missing is not zero</h1>
+<p class="ui-lead">A cell is empty. Does that mean nothing is there, or that nobody looked? A table that does not say so will be read wrongly.</p>
+
+<h2 id="lesson">The lesson</h2>
+<p>Zero is a value: somebody counted, and there was nothing. A missing value is the absence of a count. Programs confuse the two easily, because an empty cell quietly becomes a zero as soon as somebody adds it up.</p>
+<p>In the picture one value of table-reader is missing, the one of Thursday. Its small line has a gap there, and the table below says “no value”. Nothing falls, and nothing is claimed.</p>
+<ui-market src="../fixtures/data/market.json"></ui-market>
+
+<h2 id="questions">Try it</h2>
+<div class="ui-notice" role="note"><p><strong>For practice, not for exams.</strong> The right answers stand in the source of this page, and everybody can read them.</p></div>
+<ui-quiz src="../fixtures/questions/missing-is-not-zero.gift" label="Eight questions" summary="Check each answer alone, and try again as often as you like. Nothing is kept or sent."></ui-quiz>
+
+<h2 id="source">The same questions as a file</h2>
+<p>The questions above are read from this file when the page opens. It is written in the text format GIFT, which learning platforms can import, so the questions are written only once.</p>
+<p><strong>The import into a learning platform has not been tried yet.</strong> This sentence stands here until somebody has done it.</p>
+<!-- made by tools/solution.py: questions -->
+<section class="ui-solution">
+  <ul class="ui-files">
+    <li>
+      <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
+      <span><strong>missing-is-not-zero.gift</strong><br>Version 1.0.0, <time datetime="2027-01-01">1 January 2027</time>, 2.3 KB. Text in UTF-8.</span>
+      <a href="../fixtures/questions/missing-is-not-zero.gift" download aria-label="Download missing-is-not-zero.gift">Download</a>
+      <small>SHA-256 <code>9154b646760e205d241b765c19ee26ea3eb97853fd1872625671199d962b881d</code></small>
+    </li>
+  </ul>
+</section>
+<!-- end of what tools/solution.py made -->
+<ui-code id="gift" label="missing-is-not-zero.gift"></ui-code>
+
+<h2 id="unread">What cannot be read</h2>
+<p>A question that the reader does not understand is never left out silently. Here the second one is wrong on purpose:</p>
+<ui-quiz id="broken" label="Two questions, one mistake" summary="The line of the mistake stands there, and the other question still works."></ui-quiz>
+<script type="module">
+  import { parseGift } from "ui";
+  document.querySelector("#parts").items = [
+    { title: "The lesson", href: "#lesson" }, { title: "Try it", href: "#questions" },
+    { title: "The same questions as a file", href: "#source" }, { title: "What cannot be read", href: "#unread" },
+  ];
+  document.querySelector("#broken").data = parseGift("Zero is a value. {T}\n\nWhich of these are values? {\n  =0\n  =-1\n  ~an empty cell\n}\n");
+  const answer = await fetch("../fixtures/questions/missing-is-not-zero.gift");
+  document.querySelector("#gift").code = answer.ok ? await answer.text() : `The file cannot be read: answer ${answer.status}`;
+</script>
+</main>
+
+<aside data-region="aside" aria-labelledby="about">
+<h2 id="about">About this lesson</h2>
+<p>Eight questions, about ten minutes.</p>
+<p>Everything in it is made up.</p>
+</aside>
+
+<footer data-region="footer">
+<site-footer></site-footer>
+</footer>
+</body>
+</html>

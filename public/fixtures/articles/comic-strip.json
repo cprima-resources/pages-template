@@ -1,0 +1,69 @@
+{
+ "title": "Circle and Square build a shelf",
+ "summary": "Four frames, from left to right.",
+ "source": "drawn for this example",
+ "frames": [
+  {
+   "alt": "Circle looks glad, Square looks at Circle.",
+   "figures": [
+    {
+     "shape": "circle",
+     "mood": "glad",
+     "says": "I have read the instructions."
+    },
+    {
+     "shape": "square",
+     "says": "All of them?"
+    }
+   ]
+  },
+  {
+   "alt": "Circle still looks glad, Square is surprised.",
+   "figures": [
+    {
+     "shape": "circle",
+     "mood": "glad",
+     "says": "The pictures."
+    },
+    {
+     "shape": "square",
+     "mood": "surprised"
+    }
+   ]
+  },
+  {
+   "alt": "Triangle stands between Circle and Square.",
+   "caption": "Later",
+   "figures": [
+    {
+     "shape": "circle",
+     "mood": "flat"
+    },
+    {
+     "shape": "triangle",
+     "mood": "glad",
+     "says": "I was the shelf."
+    },
+    {
+     "shape": "square",
+     "mood": "sad"
+    }
+   ]
+  },
+  {
+   "alt": "Circle and Square look at each other, both glad.",
+   "figures": [
+    {
+     "shape": "circle",
+     "mood": "glad",
+     "says": "It leans."
+    },
+    {
+     "shape": "square",
+     "mood": "glad",
+     "says": "So do the books."
+    }
+   ]
+  }
+ ]
+}

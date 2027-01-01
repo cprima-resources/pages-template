@@ -1,0 +1,36 @@
+{
+ "title": "From one room to three",
+ "summary": "The workshop grew slowly, and moved twice.",
+ "source": "an invented story",
+ "contract": "timeline/1",
+ "events": [
+  {
+   "id": "1",
+   "date": "2012",
+   "title": "One room",
+   "text": "Two people and one workbench."
+  },
+  {
+   "id": "2",
+   "date": "2016",
+   "title": "The first move"
+  },
+  {
+   "id": "3",
+   "date": "2021",
+   "title": "Tools to lend",
+   "text": "Twelve at first."
+  },
+  {
+   "id": "4",
+   "date": "2024-05",
+   "title": "The second move",
+   "text": "Three rooms and a yard."
+  },
+  {
+   "id": "5",
+   "date": "2026-11-28",
+   "title": "An open day"
+  }
+ ]
+}

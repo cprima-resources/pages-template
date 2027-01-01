@@ -1,0 +1,231 @@
+<page-content id="from-source-to-view">
+<p class="ui-lead">A list of packages does not need another layout because it comes from npm and not from NuGet. So four things are kept apart.</p>
+<h2>The four parts</h2>
+<ol><li><strong>Source</strong>: a registry, an issue tracker, a file. It answers in its own form.</li><li><strong>Adapter</strong>: turns one kind of answer into data that keeps a contract. It runs when a website is published, not in the browser of a visitor.</li><li><strong>Contract</strong>: says what the data has to look like, as a JSON Schema.</li><li><strong>View</strong>: draws data that keeps the contract. It does not know the source.</li></ol>
+<h2>Which source feeds which view</h2>
+<div class="ui-table" tabindex="0" role="region" aria-label="Sources and views"><table><thead><tr><th scope="col">Source</th><th scope="col">Contract</th><th scope="col">Views</th><th scope="col">State</th></tr></thead><tbody>
+<tr><th scope="row">NuGet, npm, PyPI</th><td>catalog/1, graph/1</td><td><a href="#/package-catalogue">Packages</a>, <a href="#/dependency-graph">Dependencies</a></td><td>adapters work on recorded, made-up answers</td></tr>
+<tr><th scope="row">GitHub issues and pull requests</th><td>timeline/1</td><td><a href="#/entries-of-a-tracker">Entries</a>, <a href="#/event-timeline">Timeline</a></td><td>adapter works on a made-up answer</td></tr>
+<tr><th scope="row">git changes</th><td>comparison/1</td><td><a href="#/file-changes">Changes</a></td><td>adapter works on a made-up answer</td></tr>
+<tr><th scope="row">Moodle courses and quizzes</th><td>graph/1, assessment/1</td><td><a href="#/assessment">Assessment</a></td><td>contract and view only; no adapter yet</td></tr>
+<tr><th scope="row">XAML and C# analysis</th><td>code/1</td><td><a href="#/code-explorer">Code explorer</a></td><td>contract and view only; the example was read by Python’s own parser</td></tr>
+<tr><th scope="row">Pseudocode</th><td>trace/1</td><td><a href="#/step-by-step">Step by step</a></td><td>no adapter needed</td></tr>
+<tr><th scope="row">Glossary</th><td>dictionary/1</td><td><a href="#/dictionary">Dictionary</a></td><td>no adapter needed</td></tr>
+</tbody></table></div>
+<live-example title="One view, three sources" text="Three answers in three forms went through three adapters. What reaches the page has one form." layout="stack">
+<div class="ui-view-bar" id="sources-choice">
+  <label class="ui-field"><span>Source</span><select><option value="nuget">NuGet</option><option value="npm">npm</option><option value="pypi">PyPI</option></select></label>
+</div>
+<ui-catalog id="any-source" src="fixtures/data/packages-nuget.json"></ui-catalog>
+<script type="module">
+  import "ui";
+  const view = document.getElementById("any-source");
+  document.querySelector("#sources-choice select").addEventListener("change", async ({ target }) => {
+    view.data = await (await fetch(`fixtures/data/packages-${target.value}.json`)).json();
+  });
+</script>
+</live-example>
+<live-example title="Data that breaks its contract" text="The message names the place. An empty view would look like a result." layout="stack">
+<ui-catalog id="catalog-wrong"></ui-catalog>
+<script type="module">
+  import "ui";
+  document.getElementById("catalog-wrong").data = {
+    contract: "catalog/1", title: "Packages", source: "a file",
+    packages: [{ id: "a", name: "A", summary: "", license: null, authors: [], tags: [], downloads: null, releases: [{ version: "1.0.0", date: "yesterday", dependencies: [] }] }],
+  };
+</script>
+</live-example>
+</page-content>
+
+<page-content id="filter-expression">
+<p class="ui-lead">One line in the display-filter style instead of a dozen lists: name a field, an operator and a value, and join as many as you need.</p>
+<live-example title="Sixty components" text="Type, or choose an example. The address keeps the filter, so it can be sent to somebody. Esc clears it. The records are made up." layout="stack">
+<ui-filter-box id="components" src="fixtures/data/components.json" param="filter"></ui-filter-box>
+<ui-filter-table for="components"></ui-filter-table>
+</live-example>
+<live-example title="The file" text="It names the fields and holds the records; the page needs nothing else. “number” compares as a number, “list” has several values, and “objects” has entries with fields of their own." layout="stack">
+<ui-code id="components-file" label="components.json"></ui-code>
+<script type="module">
+  import "ui";
+  const answer = await fetch("fixtures/data/components.json");
+  document.getElementById("components-file").code = answer.ok ? await answer.text() : `It cannot be read: answer ${answer.status}`;
+</script>
+</live-example>
+<h2>In a script</h2>
+<code-block label="With records that the page has already">
+<ui-filter-box id="box"></ui-filter-box>
+<script type="module">
+  import "ui";
+  const box = document.getElementById("box");
+  box.addEventListener("ui-filtered", ({ detail }) => console.log(detail.value, detail.error, detail.records));
+  box.data = {
+    contract: "records/1", title: "Boards",
+    fields: [{ name: "wood", label: "Wood", type: "text" }, { name: "length", label: "Length in cm", type: "number" }],
+    records: [{ wood: "oak", length: 240 }, { wood: "beech", length: null }],
+  };
+  box.value = "length >= 200";
+</script>
+</code-block>
+<h2>Good to know</h2>
+<ul>
+<li>While a filter is wrong, the message says why, and the table keeps the result of the last right one.</li>
+<li><code>!=</code> is the exact opposite of <code>==</code>: a component without tags also fits <code>tag != windows</code>.</li>
+<li>A value that is missing is no zero. It is neither smaller nor larger than any number.</li>
+<li><code>annotation[name == owner &amp;&amp; value ~ finance]</code> asks for one annotation with both. That another one was reviewed by finance does not count.</li>
+<li>The language is the package <code>@cpmf/filter</code> 0.1.1-alpha.1, licence Apache-2.0, served unchanged by web-assets.</li>
+</ul>
+</page-content>
+
+<page-content id="dictionary">
+<p class="ui-lead">Terms by letter, with their meaning and with what belongs to them.</p>
+<live-example title="Words of this demo" text="The search also finds other names of a term. “See also” leads to the term, even when a filter hides it." layout="stack">
+<ui-dictionary id="dictionary" src="fixtures/data/dictionary.json"></ui-dictionary>
+</live-example>
+<live-example title="The same data as the slides" text="These terms and their sources are the data of the slides about CI/CD." layout="stack">
+<ui-dictionary id="dictionary-ci-cd" src="fixtures/data/ci-cd.json"></ui-dictionary>
+</live-example>
+</page-content>
+
+<page-content id="package-catalogue">
+<p class="ui-lead">Packages with a <a href="#/filter-expression">filter expression</a> and an order; each one with its versions, what it needs, and what needs it.</p>
+<live-example title="A hundred and ten packages" text="The fourth one has a very long name, another one has no description, no licence and no tags." layout="stack">
+<ui-catalog id="catalog" src="fixtures/data/packages-pypi.json" param="packages"></ui-catalog>
+</live-example>
+<live-example title="One package" text="The attribute “package” opens one at once." layout="stack">
+<ui-catalog id="catalog-one" src="fixtures/data/packages-npm.json" package="@mill/joineryandtimbermeasurementconversionutilities-extendedcompatibilitylayerforolderworkshops"></ui-catalog>
+</live-example>
+</page-content>
+
+<page-content id="dependency-graph">
+<p class="ui-lead">What needs what, from left to right. Names that are too long keep their end, because it tells more than the beginning.</p>
+<live-example title="What one package needs" text="Made from the catalogue by graphOf(). Choose a part to see its lines." layout="stack">
+<ui-graph id="graph"></ui-graph>
+<script type="module">
+  import { graphOf } from "ui";
+  const catalog = await (await fetch("fixtures/data/packages-nuget.json")).json();
+  // the package with the most parts that can still be read
+  const graphs = catalog.packages.map(({ id }) => graphOf(catalog, id)).filter(({ nodes }) => nodes.length <= 18);
+  document.getElementById("graph").data = graphs.sort((a, b) => b.nodes.length - a.nodes.length)[0];
+</script>
+</live-example>
+<live-example title="A circle" text="Three things that need each other. It is said in words, and the line that closes the circle is dashed." layout="stack">
+<ui-graph id="graph-circle"></ui-graph>
+<script type="module">
+  import "ui";
+  document.getElementById("graph-circle").data = {
+    contract: "graph/1", title: "Who waits for whom", nodes: [{ id: "a", label: "Chair" }, { id: "b", label: "Table" }, { id: "c", label: "Room" }],
+    edges: [{ from: "a", to: "b" }, { from: "b", to: "c" }, { from: "c", to: "a" }],
+  };
+</script>
+</live-example>
+</page-content>
+
+<page-content id="git-graph">
+<p class="ui-lead">A history of commits with its branches: every branch has a lane, and the lines say what came from where.</p>
+<live-example title="Forty commits" text="Choose a commit, and the line of everything it builds on becomes strong. What does not fit the filter becomes quiet and stays, because without it the lines would lead nowhere. Try: author == &quot;Wren Hollis&quot;, or ref ~ v1, or day >= 20261101, or just a word." layout="stack">
+<ui-commits id="history" src="fixtures/data/git-history.json" param="commit" filter-param="commits" max-height="36rem"></ui-commits>
+</live-example>
+<h2>What the signs mean</h2>
+<ul>
+<li>A full dot is a commit, an empty one a merge, a square a beginning, and the large ring is the commit that is checked out.</li>
+<li>Round names are branches, dashed ones tags. So nobody needs the colours.</li>
+<li>The branch that is checked out has the first lane. A branch keeps its lane for its whole life; then the lane is free for another.</li>
+<li>A short dashed line downwards: the parent is not in the file.</li>
+</ul>
+<h2>Keys</h2>
+<div class="ui-table" tabindex="0" role="region" aria-label="Keys"><table>
+<thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd></th><td>the commit above or below</td></tr>
+<tr><th scope="row"><kbd>→</kbd> <kbd>←</kbd></th><td>along the line: to the parent, to a child</td></tr>
+<tr><th scope="row"><kbd>Home</kbd> <kbd>End</kbd> <kbd>Page ↑</kbd> <kbd>Page ↓</kbd></th><td>the newest, the oldest, a screen further</td></tr>
+</tbody></table></div>
+<live-example title="Inside VS Code" text="The same element, with the colours of the editor. Below 400 pixels of width only the lines and the message are left; the rest stands in the details." layout="block">
+<editor-frame title="Git graph in VS Code" src="patterns/git-graph-view.html" place="panel" without-state></editor-frame>
+</live-example>
+<h2>Data of your own</h2>
+<p>In the repository, write its history to a file:</p>
+<code-block label="git">git log --all --date-order --decorate=full --numstat --format="%x1e%H%x1f%P%x1f%an%x1f%aI%x1f%D%x1f%B%x1f" > history.txt</code-block>
+<p>Then make the data from it with the tool of this website, tools/commits.py. Names of authors go into the file, their addresses do not.</p>
+<code-block label="The converter">python tools/commits.py history.txt "History of mill" > commits.json</code-block>
+<p>The file keeps the contract commits/1. Every commit stands above its parents; <code>--date-order</code> sees to that. 5000 commits are the most.</p>
+</page-content>
+
+<page-content id="entries-of-a-tracker">
+<p class="ui-lead">Issues and pull requests with a <a href="#/filter-expression">filter expression</a>, as a timeline or as a board.</p>
+<live-example title="A hundred and eighty entries" text="Thirty at a time; the board shows fifteen of each state." layout="stack">
+<ui-tracker id="tracker" src="fixtures/data/issues.json" param="entries"></ui-tracker>
+</live-example>
+</page-content>
+
+<page-content id="code-explorer">
+<p class="ui-lead">The text of a file, the parts it consists of, and what was found in it.</p>
+<live-example title="Three files" text="Choose a part, and its lines are marked. Findings are named in words, not only by a line below the text." layout="stack">
+<ui-code-explorer id="explorer" src="fixtures/data/code.json"></ui-code-explorer>
+</live-example>
+</page-content>
+
+<page-content id="file-changes">
+<p class="ui-lead">Two states of the same files. What came has a plus, what went has a minus.</p>
+<live-example title="Changed, new, removed, renamed" text="Below each other, or side by side where there is room." layout="stack">
+<ui-comparison id="changes" src="fixtures/data/changes.json"></ui-comparison>
+</live-example>
+</page-content>
+
+<page-content id="step-by-step">
+<p class="ui-lead">A procedure, and what it does with real values.</p>
+<live-example title="Sorting by insertion" text="The steps were recorded while it ran." layout="stack">
+<ui-trace id="trace" src="fixtures/data/trace.json"></ui-trace>
+</live-example>
+</page-content>
+
+<page-content id="process-diagram">
+<p class="ui-lead">Shows a process that was drawn in another program and saved as a file of the kind BPMN 2.0. Every part stands where the file puts it. Nothing is executed, and a file that you open stays in your browser.</p>
+<live-example title="A small process" text="Choose a part with the mouse, or go along the flow with the arrow keys: right and left along the lines, up and down between the ways." layout="stack">
+<ui-process-diagram src="fixtures/diagrams/lending-small.bpmn"></ui-process-diagram>
+</live-example>
+<live-example title="Everything that is known here" text="Two parties, lanes, all sorts of tasks, events and gateways, a second picture, and one thing that has no sign here and is shown as a labelled box." layout="stack">
+<ui-process-diagram id="process-all" src="fixtures/diagrams/lending-everything.bpmn"></ui-process-diagram>
+</live-example>
+<live-example title="A file of yours" text="The file is read in this browser and sent nowhere. At most 5 MB." layout="stack">
+<ui-process-diagram choose></ui-process-diagram>
+</live-example>
+<h2>On a slide</h2>
+<p>On a slide the process is walked through part by part. What has been reached is strong, what is still to come is quiet, and the words below say what it is.</p>
+<ui-frames embedded>
+<section class="ui-frame" id="walk-lending">
+<h3>From the question to the machine</h3>
+<ui-process-diagram src="fixtures/diagrams/lending-small.bpmn" data-steps></ui-process-diagram>
+</section>
+</ui-frames>
+</page-content>
+
+<page-content id="decision-table">
+<p class="ui-lead">Shows rules that were written in another program and saved as a file of the kind DMN. The tables are real tables, and the way a rule is chosen is said in words. Nothing is worked out here.</p>
+<live-example title="One decision" text="Each line of the table is a rule: when the conditions fit, then the result counts." layout="stack">
+<ui-decision id="deposit" src="fixtures/diagrams/deposit-small.dmn"></ui-decision>
+</live-example>
+<live-example title="Several decisions that need each other" text="Choose a decision in the picture to go to its rules." layout="stack">
+<ui-decision id="price" src="fixtures/diagrams/price-everything.dmn"></ui-decision>
+</live-example>
+<live-example title="A file of yours" text="The file is read in this browser and sent nowhere. At most 5 MB." layout="stack">
+<ui-decision id="own" choose></ui-decision>
+</live-example>
+<h2>On a slide</h2>
+<p>A slide shows one table of a file.</p>
+<ui-frames embedded>
+<section class="ui-frame" id="table-deposit">
+<h3>How much is the deposit?</h3>
+<ui-decision id="deposit-slide" src="fixtures/diagrams/deposit-small.dmn" decision="deposit"></ui-decision>
+</section>
+</ui-frames>
+</page-content>
+
+<page-content id="assessment">
+<p class="ui-lead">Questions with points, answers to choose from or to write, and the reason for each answer. It is the same quiz as the one of the <a href="#/quiz">newspaper</a>.</p>
+<live-example title="After the first unit" text="What you write yourself is never judged by the page." layout="stack">
+<ui-quiz id="assessment" src="fixtures/data/assessment.json"></ui-quiz>
+</live-example>
+<h2>Questions as a text file</h2>
+<p>The same element also reads questions from a file in the text format GIFT, one after the other and each with its own answer: see the <a href="patterns/lesson-with-questions.html">lesson with questions</a>.</p>
+</page-content>

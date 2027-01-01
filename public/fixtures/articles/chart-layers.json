@@ -1,0 +1,37 @@
+{
+ "title": "What lies in the archive",
+ "summary": "Two years hold more than half of all drawings; 2022 left none.",
+ "source": "invented figures, made for this example",
+ "unit": "drawings",
+ "layers": [
+  {
+   "label": "2026",
+   "value": 74
+  },
+  {
+   "label": "2025",
+   "value": 131
+  },
+  {
+   "label": "2024",
+   "value": 48
+  },
+  {
+   "label": "2023",
+   "value": 96
+  },
+  {
+   "label": "2022",
+   "value": 0
+  },
+  {
+   "label": "2021",
+   "value": 27
+  },
+  {
+   "label": "2020",
+   "value": 9
+  }
+ ],
+ "omitted": "the years before 2020"
+}

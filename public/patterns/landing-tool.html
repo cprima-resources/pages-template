@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="landing-tool">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool page – cprima styleguide</title>
+<meta name="description" content="The layout landing-tool: says what a small tool does, lets you use it at once, and needs no account. The data is invented.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+<section class="ui-hero">
+  <div>
+    <h1>Find it by what it is, not by its name</h1>
+    <p>A filter for lists, for people who know what they look for but not what it is called. It runs in this page; nothing is sent.</p>
+    <div class="ui-hero-actions"><wa-button variant="brand" size="l" href="#try">Filter the list</wa-button><a href="../index.html#/filter-expression">All fields and signs of the filter</a></div>
+  </div>
+  <img src="../images/night.svg" width="800" height="450" alt="Hills at night, a drawing">
+</section>
+<section aria-labelledby="try">
+<h2 id="try">Use it</h2>
+<p>Sixty made-up components. Choose an example, or type a condition of your own.</p>
+<ui-filter-box id="box" src="../fixtures/data/components.json"></ui-filter-box>
+<ui-filter-table for="box"></ui-filter-table>
+</section>
+<section aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<ul class="ui-features">
+  <li><i class="fa-solid fa-keyboard" aria-hidden="true"></i><h3>Type a condition</h3><p>kind == Library leaves the libraries.</p></li>
+  <li><i class="fa-solid fa-link" aria-hidden="true"></i><h3>Join conditions</h3><p>and, or, not, and brackets.</p></li>
+  <li><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><h3>See mistakes</h3><p>A condition that is not understood says why, and the list stays.</p></li>
+</ul>
+</section>
+<section aria-labelledby="asked">
+<h2 id="asked">Questions</h2>
+<div class="ui-questions">
+  <details><summary>Is anything stored?</summary><p>No. Close the page, and everything is gone.</p></details>
+  <details><summary>Can I use it for a list of my own?</summary><p>Yes. The list has to keep the contract records/1; the page about the filter says how.</p></details>
+</div>
+</section>
+</main>
+
+<footer data-region="footer">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "An example page. The list is made up."
+}
+</script></site-footer>
+</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+ "name": "The Sample Paper",
+ "motto": "Filler text in good order",
+ "edition": "Example issue",
+ "note": "Nothing here is news",
+ "articles": "",
+ "front": {
+  "lead": "lead",
+  "side": [
+   "brief",
+   "corrections"
+  ],
+  "below": [
+   "long-read",
+   "figures",
+   "opinion"
+  ],
+  "paragraphs": 3
+ },
+ "sections": [
+  {
+   "id": "news",
+   "title": "News",
+   "line": "Nothing has happened",
+   "pages": {
+    "lead": 2,
+    "brief": 2,
+    "figures": 3
+   }
+  },
+  {
+   "id": "opinion",
+   "title": "Opinion",
+   "line": "Signed by nobody",
+   "pages": {
+    "opinion": 4,
+    "letters": 5,
+    "corrections": 5
+   }
+  },
+  {
+   "id": "reading",
+   "title": "Long read",
+   "line": "In two parts",
+   "pages": {
+    "long-read": 6
+   }
+  },
+  {
+   "id": "notices",
+   "title": "Notices",
+   "line": "Nothing is for sale",
+   "pages": {
+    "notices": 8
+   }
+  }
+ ],
+ "colophon": {
+  "title": "About this paper",
+  "text": "The texts are Latin filler that a script writes from fixed seeds; they mean nothing. All figures are invented. Set in Linux Libertine and Linux Biolinum."
+ }
+}

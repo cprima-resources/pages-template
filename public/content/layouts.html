@@ -1,0 +1,93 @@
+<!-- Whole pages by name. -->
+
+<page-content id="all-layouts">
+<p class="ui-lead">A layout has a permanent name. A page says which one it follows, and stylesheets, scripts and tests can rely on it.</p>
+<div id="layout-list"><ui-state kind="loading" heading="Loading the list"></ui-state></div>
+<section>
+  <h2>Use one</h2>
+<code-block label="The names in a page">
+<html data-layout="webpage">
+  <body>
+    <header data-region="header">...</header>
+    <main data-region="main">...</main>
+    <footer data-region="footer"><site-footer></site-footer></footer>
+  </body>
+</html>
+</code-block>
+</section>
+<script type="module">
+  import { layouts } from "ui";
+  const list = (await layouts).layouts;
+  const tile = (layout) => `<strong>${layout.title}</strong><code>${layout.id}</code><br><span>${layout.purpose}</span><br><small>${layout.regions.join(", ")}</small>`;
+  document.getElementById("layout-list").innerHTML = `<h2>Ready</h2>
+    <ul class="tiles">${list.filter((layout) => layout.status === "implemented").map((layout) => `<li><a class="tile" href="patterns/${layout.id}.html">${tile(layout)}</a></li>`).join("")}</ul>
+    <h2 style="margin-top: 2rem">Planned, not usable yet</h2>
+    <ul class="tiles">${list.filter((layout) => layout.status === "planned").map((layout) => `<li class="tile">${tile(layout)}</li>`).join("")}</ul>`;
+</script>
+</page-content>
+
+<page-content id="application-shell">
+<p class="ui-lead">Header, sidebar, main, outline and footer. This website stands in it; make the window narrow to see the menu button.</p>
+<live-example title="On a wide screen" text="A whole page in a frame, made smaller." layout="stack">
+<wa-zoomable-frame src="patterns/documentation.html" zoom="0.5" title="The application shell" style="aspect-ratio: 16 / 9"></wa-zoomable-frame>
+</live-example>
+<live-example title="On a phone" text="The sidebar opens from the menu button. Escape and choosing an entry close it." layout="stack">
+<iframe src="patterns/documentation.html" title="The application shell on a phone" style="width: 100%; max-width: 22rem; height: 32rem; border: 1px solid var(--theme-border)"></iframe>
+</live-example>
+<code-block label="The parts of the shell">
+<html data-layout="documentation">
+<body>
+  <a class="ui-skip" href="#main">Skip to the content</a>
+  <site-header></site-header><noscript><a href="index.html">Name</a></noscript>
+  <nav data-region="sidebar" aria-label="All pages">...</nav>
+  <main id="main" data-region="main">...</main>
+  <aside data-region="aside" aria-label="Outline">...</aside>
+  <footer data-region="footer"><site-footer></site-footer></footer>
+</body>
+</html>
+</code-block>
+</page-content>
+
+<page-content id="header">
+<p class="ui-lead">One header for all pages of a website. What stands in it is written once; every page has the same.</p>
+<live-example title="On a page to read" text="Name, links, search, width and theme, always in this order." layout="stack">
+<iframe src="patterns/webpage.html" title="The header on a page to read" style="width: 100%; height: 12rem; border: 1px solid var(--theme-border)"></iframe>
+</live-example>
+<live-example title="On a tool" text="The workbench always fills the window. The width switcher stays in its place and says so." layout="stack">
+<iframe src="patterns/workbench.html" title="The header on the workbench" style="width: 100%; height: 12rem; border: 1px solid var(--theme-border)"></iframe>
+</live-example>
+<code-block label="Once for the website, in the head of every page">
+<script>
+  window.site = {
+    root: new URL(".", document.currentScript.src).href,
+    name: "Name", icon: "shapes", home: "index.html",
+    links: { Home: "index.html", Articles: "articles.html" },
+    band: { icon: "flask", text: "Alpha version.", link: "Report something", href: "contact.html" },
+    search: "site.js",
+  };
+</script>
+</code-block>
+<p>Slides and minimal pages have no header. Without JavaScript a link to the start page stands in its place.</p>
+</page-content>
+
+<page-content id="width-switcher">
+<p class="ui-lead">You decide how wide a page is. The choice stands beside the theme, and holds for every page of the website.</p>
+<live-example title="The switcher" text="The shell adds it to the bar by itself. On a narrow screen, where every width is the same, it is hidden." layout="row">
+<width-switcher></width-switcher>
+<button type="button" class="ui-button" id="width-reset">Back to standard</button>
+<script type="module">document.getElementById("width-reset").addEventListener("click", () => widths.reset());</script>
+</live-example>
+<section id="section-widths">
+  <h2>The widths</h2>
+  <p>Running text keeps a line length that can be read. Tables, galleries and code use the space.</p>
+  <div class="ui-table" tabindex="0" role="region" aria-label="Widths"><table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Token</th><th scope="col">Value</th></tr></thead>
+    <tbody id="width-rows"></tbody>
+  </table></div>
+</section>
+<script type="module">
+  const style = getComputedStyle(document.documentElement);
+  document.getElementById("width-rows").innerHTML = widths.list.map(({ id, label }) =>
+    `<tr><th scope="row">${label}</th><td><code>--ui-width-${id}</code></td><td>${style.getPropertyValue(`--ui-width-${id}`)}</td></tr>`).join("");
+</script>
+</page-content>

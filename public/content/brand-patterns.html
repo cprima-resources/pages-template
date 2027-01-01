@@ -1,0 +1,450 @@
+<!-- Patterns taken from the websites of the brand. brand.md says which one comes from where, and what was corrected. -->
+
+<page-content id="opening-block">
+<p class="ui-lead">How a page begins: a block between two lines in the brand colour, or a block filled with it.</p>
+<live-example title="Between two lines" text="For a website with one subject." layout="stack">
+<div class="ui-opening">
+  <h2>Order in the workshop</h2>
+  <p>Every tool has one place, and the place has a name.</p>
+</div>
+</live-example>
+<live-example title="Filled, with a line below" text="For documentation. The line is solarized-yellow (#b58900); the text is white (#ffffff)." layout="stack">
+<div class="ui-title-block">
+  <h2>Workshop manual</h2>
+  <p>How the list of tools is kept</p>
+  <ul><li><a href="#/opening-block">Home</a></li><li><a href="#/opening-block">Places</a></li><li><a href="#/opening-block">Labels</a></li></ul>
+</div>
+</live-example>
+</page-content>
+
+<page-content id="statement-and-lines">
+<p class="ui-lead">A sentence that carries the page, and lines in the brand colour that lead the eye.</p>
+<live-example title="Statement" text="Large and bold, because solarized-orange on solarized-base3 reaches only 4.272 to 1." layout="stack">
+<p class="ui-statement">Keep it tidy. Keep it findable.</p>
+</live-example>
+<live-example title="Headings" text="A short dash above, or a line below." layout="stack">
+<h3 class="ui-dash">The labels</h3>
+<p>Every drawer has one.</p>
+<h3 class="ui-ruled">The places</h3>
+<p>Each place has a letter and a number.</p>
+</live-example>
+<live-example title="Command" text="Something to type or copy." layout="stack">
+<pre class="ui-command" tabindex="0"><code>tidy list --place "drawer 4"</code></pre>
+</live-example>
+</page-content>
+
+<page-content id="band-for-the-state">
+<p class="ui-lead">Says above the bar that a website is not finished, and how to help. This website has one.</p>
+<live-example title="Alpha version" text="The colours are the quiet text colour and the background colour of the theme, exchanged." layout="stack">
+<div>
+  <p class="ui-stage"><i class="fa-solid fa-flask" aria-hidden="true"></i>Alpha version. <a href="#/band-for-the-state">How to contribute</a></p>
+  <div class="bar-example"><span class="ui-logo"><i class="fa-solid fa-shapes" aria-hidden="true"></i></span><strong>A website with a round sign</strong></div>
+</div>
+<style>.bar-example { display: flex; align-items: center; gap: .5rem; padding: .75rem 1.25rem; background: var(--theme-brand); color: var(--theme-on-brand); font-family: var(--ui-font-control); font-size: var(--ui-text-l); }</style>
+</live-example>
+<live-example title="Topics that are not written yet" text="They stand in the navigation without a link, in the quiet text colour." layout="stack">
+<ui-tree id="soon-tree" style="max-width: 20rem"></ui-tree>
+<script type="module">
+  import "ui";
+  document.getElementById("soon-tree").items = [
+    { title: "Places", items: [{ title: "Drawers", href: "#/band-for-the-state" }, { title: "Shelves", soon: true }] },
+    { title: "Labels", soon: true },
+  ];
+</script>
+</live-example>
+</page-content>
+
+<page-content id="long-article">
+<p class="ui-lead">A text to read: large headings in Linux Biolinum, text in Linux Libertine, short lines.</p>
+<live-example title="Article" text="The line stays readable at every width of the page." layout="stack">
+<article class="ui-article">
+  <h2>Why a small example helps</h2>
+  <p>Someone writes: “It does not work.” Nobody can answer that. A <strong>small, complete example</strong> that anyone can try shows the fault in a minute, and often its cause as well.</p>
+  <h3>What makes it small</h3>
+  <p>Everything that is not needed for the fault is taken away. What is left has a name: <em>the smallest case</em>.</p>
+  <ul>
+    <li>It shows <strong>what goes in and what comes out</strong>.</li>
+    <li>It runs on another computer without questions.</li>
+    <li>It says what was expected instead.</li>
+  </ul>
+  <blockquote>Written for this page. A real quotation names the person and the source.</blockquote>
+</article>
+</live-example>
+</page-content>
+
+<page-content id="sources-and-terms">
+<p class="ui-lead">Where something comes from, and what the words mean.</p>
+<live-example title="Sources" text="With the day each was read." layout="stack">
+<ol class="ui-citations">
+  <li><strong>Solarized</strong><small>Ethan Schoonover</small><a href="https://ethanschoonover.com/solarized/">ethanschoonover.com/solarized</a></li>
+  <li><strong>Web Content Accessibility Guidelines (WCAG) 2.2</strong><small>World Wide Web Consortium</small><a href="https://www.w3.org/TR/WCAG22/">w3.org/TR/WCAG22</a></li>
+  <li><strong>A made-up book about drawers</strong><small>Example entry, 2026. Read on 1 January 2027.</small></li>
+</ol>
+</live-example>
+<live-example title="Glossary" text="One term, one explanation." layout="stack">
+<dl class="ui-glossary">
+  <dt>Place</dt><dd>Where a thing belongs, such as “drawer 4”.</dd>
+  <dt>Label</dt><dd>The name on a place.<small>See also: place</small></dd>
+  <dt>List</dt><dd>All things with their places.</dd>
+</dl>
+</live-example>
+</page-content>
+
+<page-content id="example-to-download">
+<p class="ui-lead">An example with its files, what is inside, and where it was tried. Everything here is made up.</p>
+<live-example title="Files, parts and results" text="Two versions side by side, one tab for each part, and where it was tried. Results stand there as words, not only as colours. Without scripts all parts stand below each other." layout="stack">
+<!-- made by tools/solution.py -->
+<section class="ui-solution">
+  <h3>List with two places</h3>
+  <p>Shows how a thing moves from one drawer to another, and why two lists have to change together.</p>
+  <div class="ui-solution-pictures">
+    <a href="fixtures/screenshots/table-2.0.0.png"><img src="fixtures/screenshots/table-2.0.0.png" width="960" height="600" alt="The list after the move: the plane stands in drawer B." loading="lazy"></a>
+    <a href="fixtures/screenshots/form-1.0.0.png"><img src="fixtures/screenshots/form-1.0.0.png" width="960" height="500" alt="The form in which a thing gets another drawer." loading="lazy"></a>
+  </div>
+  <dl class="ui-solution-facts">
+    <div><dt>Example program</dt><dd>1.0, 1.1</dd></div>
+    <div><dt>Any text editor</dt><dd>every version</dd></div>
+    <div><dt>Included</dt><dd>Text: 1, Data: 3</dd></div>
+    <div><dt>Last change</dt><dd><time datetime="2026-12-03">3 December 2026</time></dd></div>
+    <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+  </dl>
+  <h4>Deliverables</h4>
+  <ul class="ui-files">
+    <li>
+      <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
+      <span><strong>two-places-1.1.0.zip</strong> <wa-badge variant="success">Newest</wa-badge><br>Version 1.1.0, <time datetime="2026-12-03">3 December 2026</time>, 1.0 KB. Says what the result has to be.</span>
+      <a href="fixtures/downloads/two-places-1.1.0.zip" download aria-label="Download two-places-1.1.0.zip">Download</a>
+      <small>SHA-256 <code>eefd8c0395cbd02f80c894ffa1dec4fee459a8009940bfedaab3f69f3b660764</code></small>
+    </li>
+    <li>
+      <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
+      <span><strong>two-places-1.0.0.zip</strong><br>Version 1.0.0, <time datetime="2026-11-12">12 November 2026</time>, 709 bytes. The first version.</span>
+      <a href="fixtures/downloads/two-places-1.0.0.zip" download aria-label="Download two-places-1.0.0.zip">Download</a>
+      <small>SHA-256 <code>6045004e41a57d48f3b382948dccd3defae531a8a482421a2197de2fa3ef8ecc</code></small>
+    </li>
+  </ul>
+  <h4>What is inside?</h4>
+  <ui-parts label="What is inside?">
+  <section>
+  <h5>Drawers</h5>
+  <p>What lies in which drawer. The order is the order in which the things were put in.</p>
+  <div class="ui-table ui-table-fit" tabindex="0" role="region" aria-label="Drawers: goes in"><table>
+    <caption>Drawers: goes in</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">If not given</th><th scope="col">What it is</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>drawer</code></th><td>text</td><td><code>A</code></td><td>The drawer the thing comes from.</td></tr>
+      <tr><th scope="row"><code>thing</code></th><td>text</td><td>needed</td><td>The name of the thing.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ui-table ui-table-fit" tabindex="0" role="region" aria-label="Drawers: comes out"><table>
+    <caption>Drawers: comes out</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>drawers</code></th><td>list</td><td>All drawers, after the move.</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+  <section>
+  <h5>Things</h5>
+  <p>Which thing belongs into which drawer. This list answers the question people really ask.</p>
+  <div class="ui-solution-pictures">
+    <a href="fixtures/screenshots/dialog-1.0.0.png"><img src="fixtures/screenshots/dialog-1.0.0.png" width="960" height="540" alt="The question before a thing is moved." loading="lazy"></a>
+  </div>
+  <div class="ui-table ui-table-fit" tabindex="0" role="region" aria-label="Things: goes in"><table>
+    <caption>Things: goes in</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">If not given</th><th scope="col">What it is</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>thing</code></th><td>text</td><td>needed</td><td>The name of the thing.</td></tr>
+      <tr><th scope="row"><code>to</code></th><td>text</td><td><code>B</code></td><td>The drawer it goes to.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ui-table ui-table-fit" tabindex="0" role="region" aria-label="Things: comes out"><table>
+    <caption>Things: comes out</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>things</code></th><td>list</td><td>All things with their drawers, after the move.</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+  <section>
+  <h5>Expected result</h5>
+  <p>Both lists as they have to be. Compare them with yours.</p>
+  </section>
+  </ui-parts>
+  <h4>Where it was tried</h4>
+  <ul class="ui-observations">
+    <li>
+      <p><wa-badge variant="success">Passed</wa-badge> <strong>On a desktop</strong>, <time datetime="2026-12-04">4 December 2026</time></p>
+      <p>Example program 1.1, desktop, version 1.1.0 of the files. Both lists agree after the move.</p>
+      <ul>
+        <li><strong>Low:</strong> The drawers are not sorted by name.</li>
+      </ul>
+    </li>
+    <li>
+      <p><wa-badge variant="danger">Failed</wa-badge> <strong>On a phone</strong>, <time datetime="2026-12-05">5 December 2026</time></p>
+      <p>Example program 1.1, phone, version 1.1.0 of the files. The thing was moved in one list only.</p>
+      <ul>
+        <li><strong>High:</strong> The plane lies in two drawers.</li>
+        <li><strong>Medium:</strong> No message says that something went wrong.</li>
+      </ul>
+    </li>
+    <li>
+      <p><wa-badge variant="warning">Error</wa-badge> <strong>With an old program</strong>, <time datetime="2026-11-13">13 November 2026</time></p>
+      <p>Example program 1.0, desktop, version 1.0.0 of the files. The program stopped while it read the files.</p>
+      <ul>
+        <li><strong>High:</strong> An empty line at the end is not understood.</li>
+      </ul>
+    </li>
+  </ul>
+  <h4>How to use it</h4>
+  <ol>
+    <li>Download the newest version and unpack it into a folder of its own.</li>
+    <li>Read read-me.txt first.</li>
+    <li>Move the plane, and compare with expected.json.</li>
+  </ol>
+  <h4>Read more</h4>
+  <ul>
+    <li><a href="index.html#/dictionary">Dictionary</a>: The words that are used here.</li>
+    <li><a href="index.html#/from-source-to-view">From source to view</a>: Why data is checked before it is shown.</li>
+  </ul>
+</section>
+<!-- end of what tools/solution.py made -->
+</live-example>
+<h2>The data behind it</h2>
+<p>The block is made from <a href="fixtures/downloads/solution.json">one JSON file</a>, which keeps the contract solution/1. The tool tools/solution.py measures the real files, so size and SHA-256 are never typed by hand. What is not known is left out together with its heading.</p>
+</page-content>
+
+<page-content id="footer">
+<p class="ui-lead">Every website ends with the same footer without typing it. A website changes only what is different, and a single page may change it again.</p>
+<live-example title="Default, change, result" text="The default of all websites, the file of this website, and what both make together." layout="stack">
+<div class="ui-footer-files">
+  <section><h3>Default</h3><p><a id="footer-default-link">footer.json</a> of web-assets</p><ui-code id="footer-default" label="Default"></ui-code></section>
+  <section><h3>Change</h3><p><a href="footer.json">footer.json</a> of this website</p><ui-code id="footer-change" label="Change"></ui-code></section>
+  <section><h3>Result</h3><p>what the page shows</p><site-footer variant="technical" level="4" id="footer-result"></site-footer></section>
+</div>
+<script type="module">
+  import "ui";
+  const central = `${assets.address}/site/footer.json`;
+  document.getElementById("footer-default-link").href = central;
+  for (const [id, address] of [["footer-default", central], ["footer-change", "footer.json"]]) {
+    const answer = await fetch(address);
+    document.getElementById(id).code = answer.ok ? await answer.text() : `It cannot be read: answer ${answer.status}`;
+  }
+</script>
+</live-example>
+<h2>What a change can say</h2>
+<p>Each group and each link has an id. A change names the id, and nothing else counts: not the place, and not the label. The examples below are changes of a single page; the file of a website says the same.</p>
+<live-example title="Inherit" text="Nothing is said, so everything stays." layout="stack">
+<site-footer level="3" variant="technical"></site-footer>
+</live-example>
+<live-example title="Replace" text="One link gets another label, and the contact gets an address. Both keep their place, and what is not named stays." layout="stack">
+<site-footer level="3" variant="technical"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "groups": {
+    "resources": {
+      "links": {
+        "assets": {
+          "label": "Themes and icons"
+        }
+      }
+    },
+    "information": {
+      "links": {
+        "contact": {
+          "href": "https://example.org/contact"
+        }
+      }
+    }
+  }
+}
+</script></site-footer>
+</live-example>
+<live-example title="Remove" text="null takes away a link, or a whole group." layout="stack">
+<site-footer level="3" variant="technical"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "groups": {
+    "project": null,
+    "resources": {
+      "links": {
+        "llms": null,
+        "tokens": null
+      }
+    }
+  }
+}
+</script></site-footer>
+</live-example>
+<live-example title="Add, and put in order" text="An id that is not there yet adds something; it needs a label. “order” names what comes first, and the rest follows." layout="stack">
+<site-footer level="3" variant="technical"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "order": [
+    "workshop",
+    "information"
+  ],
+  "groups": {
+    "workshop": {
+      "label": "Workshop",
+      "links": {
+        "hours": {
+          "label": "Opening hours",
+          "href": "https://example.org/hours"
+        }
+      }
+    },
+    "resources": {
+      "order": [
+        "tokens"
+      ]
+    }
+  }
+}
+</script></site-footer>
+</live-example>
+<live-example title="Remove something required" text="Contact, Impressum and privacy may be removed, but the check before a release then asks for the reason. Here it is given." layout="stack">
+<site-footer level="3" variant="technical"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "groups": {
+    "information": {
+      "links": {
+        "contact": null
+      }
+    }
+  },
+  "reasons": {
+    "information.contact": "The Impressum names the address for questions."
+  }
+}
+</script></site-footer>
+</live-example>
+<h2>What happens with mistakes</h2>
+<ul>
+<li>An unknown field, a wrong kind of value, an address that is not https, or an id to remove that is not there: the inherited value stays, the console of the browser says what is wrong, and the check of the website fails.</li>
+<li>When the default or the file of the website cannot be read, the footer that was written into the page when it was published stays.</li>
+<li>The default says nothing about repository and licence, because each website has its own. A website that does not say them fails its check.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li><a href="https://assets.cprima.net/site/footer.schema.json">footer.schema.json</a>: what the default has to look like</li>
+<li><a href="https://assets.cprima.net/site/footer-override.schema.json">footer-override.schema.json</a>: what a change can look like; an editor that knows JSON Schema helps while typing</li>
+</ul>
+</page-content>
+
+<page-content id="footer-technical">
+<p class="ui-lead">Where a page comes from, whose it is, which version it is, and whom to ask. For engineering tools, demos and explainers; this website ends with it.</p>
+<live-example title="A public repository" text="The file of the website declares it public, and the links to it appear." layout="stack">
+<site-footer level="3" variant="technical"></site-footer>
+</live-example>
+<live-example title="A private repository" text="Declared private and not named: no source, no place to report." layout="stack">
+<site-footer level="3" variant="technical"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "repository": {
+    "visibility": "private",
+    "url": null
+  },
+  "license": {
+    "name": "Apache-2.0",
+    "href": "https://www.apache.org/licenses/LICENSE-2.0"
+  }
+}
+</script></site-footer>
+</live-example>
+<p>What is not decided yet is marked with a dashed line, and a release with such a mark fails its check. How a website changes its footer stands on the page <a href="#/footer">Footer</a>.</p>
+</page-content>
+
+<page-content id="footer-extended">
+<p class="ui-lead">For marketing and product websites: a few words about the product, then the technical footer.</p>
+<live-example title="With words about the product" text="The words are the note." layout="stack">
+<site-footer level="3" variant="extended"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "Tidy is an invented product. Nothing can be bought here."
+}
+</script></site-footer>
+</live-example>
+<live-example title="For a private repository" text="The words stay, and the group “Project” is gone." layout="stack">
+<site-footer level="3" variant="extended"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "Tidy is an invented product.",
+  "repository": {
+    "visibility": "private",
+    "url": null
+  }
+}
+</script></site-footer>
+</live-example>
+<p><a href="patterns/landing-product.html">Open the landing page that ends with it</a></p>
+</page-content>
+
+<page-content id="footer-minimal">
+<p class="ui-lead">One line, for pages that only send people on: redirects, and the pages behind a QR code.</p>
+<live-example title="One line" text="Whose it is, the licence, the version, and whom to ask." layout="stack">
+<site-footer level="3" variant="minimal"></site-footer>
+</live-example>
+<live-example title="For a private repository" text="No link to the source." layout="stack">
+<site-footer level="3" variant="minimal"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "repository": {
+    "visibility": "private",
+    "url": null
+  }
+}
+</script></site-footer>
+</live-example>
+<p><a href="patterns/minimal.html">Open the minimal page that ends with it</a></p>
+</page-content>
+
+<page-content id="footer-attribution">
+<p class="ui-lead">For slides and other works that are shown elsewhere: the name of the work, whose it is, and the licence.</p>
+<live-example title="Name of the work" text="On slides, the number of the slide stands beside it." layout="stack">
+<site-footer level="3" variant="attribution"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "Slides that can be read"
+}
+</script></site-footer>
+</live-example>
+<live-example title="With another owner" text="A work of somebody else names its owner." layout="stack">
+<site-footer level="3" variant="attribution"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "A guest talk",
+  "identity": {
+    "name": "Mill and Partners",
+    "url": "https://example.org/"
+  },
+  "repository": {
+    "visibility": "private",
+    "url": null
+  }
+}
+</script></site-footer>
+</live-example>
+<p><a href="patterns/presentation.html">Open the slides that end with it</a></p>
+</page-content>
+
+<page-content id="gallery">
+<p class="ui-lead">Many small pictures of equal size. Choose one, and it opens large.</p>
+<live-example title="Twelve pictures" text="Several in a row, two on a phone. A script drew them with fixed numbers, so it always draws the same." layout="stack">
+<wa-lightbox loop with-thumbnails label="Twelve drawings" class="ui-gallery" id="gallery">
+  <wa-lightbox-item src="images/drawing-01.svg" alt="Circles, drawing 1" caption="Circles, light"><figure><img src="images/drawing-01.svg" width="800" height="600" alt="Circles, drawing 1"><figcaption>Circles, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-02.svg" alt="Waves, drawing 2" caption="Waves, light"><figure><img src="images/drawing-02.svg" width="800" height="600" alt="Waves, drawing 2"><figcaption>Waves, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-03.svg" alt="Quarter circles, drawing 3" caption="Quarter circles, light"><figure><img src="images/drawing-03.svg" width="800" height="600" alt="Quarter circles, drawing 3"><figcaption>Quarter circles, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-04.svg" alt="Strips, drawing 4" caption="Strips, light"><figure><img src="images/drawing-04.svg" width="800" height="600" alt="Strips, drawing 4"><figcaption>Strips, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-05.svg" alt="Rings, drawing 5" caption="Rings, light"><figure><img src="images/drawing-05.svg" width="800" height="600" alt="Rings, drawing 5"><figcaption>Rings, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-06.svg" alt="Rays, drawing 6" caption="Rays, light"><figure><img src="images/drawing-06.svg" width="800" height="600" alt="Rays, drawing 6"><figcaption>Rays, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-07.svg" alt="Circles, drawing 7" caption="Circles, dark"><figure><img src="images/drawing-07.svg" width="800" height="600" alt="Circles, drawing 7"><figcaption>Circles, dark</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-08.svg" alt="Waves, drawing 8" caption="Waves, dark"><figure><img src="images/drawing-08.svg" width="800" height="600" alt="Waves, drawing 8"><figcaption>Waves, dark</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-09.svg" alt="Quarter circles, drawing 9" caption="Quarter circles, dark"><figure><img src="images/drawing-09.svg" width="800" height="600" alt="Quarter circles, drawing 9"><figcaption>Quarter circles, dark</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-10.svg" alt="Strips, drawing 10" caption="Strips, dark"><figure><img src="images/drawing-10.svg" width="800" height="600" alt="Strips, drawing 10"><figcaption>Strips, dark</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-11.svg" alt="Rings, drawing 11" caption="Rings, dark"><figure><img src="images/drawing-11.svg" width="800" height="600" alt="Rings, drawing 11"><figcaption>Rings, dark</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-12.svg" alt="Rays, drawing 12" caption="Rays, dark"><figure><img src="images/drawing-12.svg" width="800" height="600" alt="Rays, drawing 12"><figcaption>Rays, dark</figcaption></figure></wa-lightbox-item>
+</wa-lightbox>
+</live-example>
+</page-content>

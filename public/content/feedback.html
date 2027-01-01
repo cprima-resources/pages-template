@@ -1,0 +1,194 @@
+<page-content id="badge" tags="wa-badge">
+<p class="ui-lead">A small mark for a state or a number.</p>
+<live-example title="Meanings">
+<wa-badge variant="brand">New</wa-badge>
+<wa-badge variant="neutral">Draft</wa-badge>
+<wa-badge variant="success">Done</wa-badge>
+<wa-badge variant="warning">Late</wa-badge>
+<wa-badge variant="danger">Failed</wa-badge>
+</live-example>
+<live-example title="Looks">
+<wa-badge appearance="accent">Accent</wa-badge>
+<wa-badge appearance="filled">Filled</wa-badge>
+<wa-badge appearance="filled-outlined">Filled, outlined</wa-badge>
+<wa-badge appearance="outlined">Outlined</wa-badge>
+<wa-badge pill>Round</wa-badge>
+</live-example>
+<live-example title="Attention and place" text="Movement only for what really cannot wait.">
+<wa-badge variant="danger" pill attention="pulse">3</wa-badge>
+<wa-badge variant="warning" pill attention="bounce">!</wa-badge>
+<wa-button appearance="outlined">Messages <wa-badge slot="end" variant="danger" pill>12</wa-badge></wa-button>
+<wa-badge variant="success"><wa-icon slot="start" name="check"></wa-icon>Checked</wa-badge>
+</live-example>
+</page-content>
+
+<page-content id="tag" tags="wa-tag">
+<p class="ui-lead">A keyword or a chosen filter, which can be taken away again.</p>
+<live-example title="Meanings">
+<wa-tag variant="brand">Brand</wa-tag>
+<wa-tag variant="neutral">Neutral</wa-tag>
+<wa-tag variant="success">Success</wa-tag>
+<wa-tag variant="warning">Warning</wa-tag>
+<wa-tag variant="danger">Danger</wa-tag>
+</live-example>
+<live-example title="Sizes and looks">
+<wa-tag size="s">Small</wa-tag>
+<wa-tag size="m" appearance="outlined">Outlined</wa-tag>
+<wa-tag size="l" appearance="accent" variant="brand" pill>Large, round</wa-tag>
+</live-example>
+<live-example title="Remove">
+<div id="filters" class="wa-cluster">
+  <wa-tag with-remove>Oak</wa-tag>
+  <wa-tag with-remove>Under 100 €</wa-tag>
+  <wa-tag with-remove>In stock</wa-tag>
+</div>
+<script type="module">
+  document.getElementById("filters").addEventListener("wa-remove", (event) => event.target.remove());
+</script>
+</live-example>
+</page-content>
+
+<page-content id="callout" tags="wa-callout">
+<p class="ui-lead">A note inside the page that should not be missed.</p>
+<live-example title="Meanings" layout="stack">
+<wa-callout variant="brand"><wa-icon slot="icon" name="circle-info"></wa-icon><strong>Good to know</strong><br>The workshop is closed on Monday.</wa-callout>
+<wa-callout variant="success"><wa-icon slot="icon" name="circle-check"></wa-icon>Your order has arrived.</wa-callout>
+<wa-callout variant="warning"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon>The varnish needs a day to dry.</wa-callout>
+<wa-callout variant="danger"><wa-icon slot="icon" name="circle-xmark"></wa-icon>The payment did not go through.</wa-callout>
+<wa-callout variant="neutral"><wa-icon slot="icon" name="comment"></wa-icon>A remark without weight.</wa-callout>
+</live-example>
+<live-example title="Looks" layout="stack">
+<wa-callout appearance="accent">Accent</wa-callout>
+<wa-callout appearance="filled">Filled</wa-callout>
+<wa-callout appearance="outlined">Outlined</wa-callout>
+<wa-callout appearance="plain">Plain</wa-callout>
+</live-example>
+<live-example title="Sizes" layout="stack">
+<wa-callout size="s">Small</wa-callout>
+<wa-callout size="l">Large</wa-callout>
+</live-example>
+</page-content>
+
+<page-content id="toast" tags="wa-toast wa-toast-item">
+<p class="ui-lead">A short message at the edge of the window that leaves by itself.</p>
+<live-example title="Show a message">
+<wa-button id="toast-success" variant="success">It worked</wa-button>
+<wa-button id="toast-danger" variant="danger">It failed</wa-button>
+<wa-toast id="my-toast" placement="bottom-end"></wa-toast>
+<script type="module">
+  const toast = document.getElementById("my-toast");
+  document.getElementById("toast-success").addEventListener("click", () =>
+    toast.create("The file was saved.", { variant: "success", icon: "circle-check" }));
+  document.getElementById("toast-danger").addEventListener("click", () =>
+    toast.create("The file was not saved.", { variant: "danger", icon: "circle-xmark", duration: 10000 }));
+</script>
+</live-example>
+<live-example title="Look of a message" text="Single messages, here put into the page so that they stay." layout="stack">
+<wa-toast-item variant="success" duration="0"><wa-icon slot="icon" name="circle-check"></wa-icon>The file was saved.</wa-toast-item>
+<wa-toast-item variant="warning" duration="0"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong>Nearly full</strong><br>Delete files you do not need.</wa-toast-item>
+</live-example>
+</page-content>
+
+<page-content id="tooltip" tags="wa-tooltip">
+<p class="ui-lead">A short explanation when the pointer or the keyboard reaches an element.</p>
+<live-example title="Places">
+<wa-button id="tip-top" appearance="outlined">Above</wa-button>
+<wa-button id="tip-right" appearance="outlined">Right</wa-button>
+<wa-button id="tip-bottom" appearance="outlined">Below</wa-button>
+<wa-tooltip for="tip-top">Above the button</wa-tooltip>
+<wa-tooltip for="tip-right" placement="right">To the right</wa-tooltip>
+<wa-tooltip for="tip-bottom" placement="bottom">Below the button</wa-tooltip>
+</live-example>
+<live-example title="On an icon" text="The icon still needs a label of its own.">
+<wa-button id="tip-print" appearance="plain"><wa-icon name="print" label="Print"></wa-icon></wa-button>
+<wa-tooltip for="tip-print">Print this page</wa-tooltip>
+</live-example>
+<live-example title="On a click" text="Opens and closes with a click instead.">
+<wa-button id="tip-click">What is this?</wa-button>
+<wa-tooltip for="tip-click" trigger="click" without-arrow>It stays until the next click.</wa-tooltip>
+</live-example>
+</page-content>
+
+<page-content id="spinner" tags="wa-spinner">
+<p class="ui-lead">Something is happening, and nobody knows for how long.</p>
+<live-example title="Sizes" text="It is as large as the text around it.">
+<wa-spinner></wa-spinner>
+<wa-spinner style="font-size: 2rem"></wa-spinner>
+<wa-spinner style="font-size: 3.5rem"></wa-spinner>
+</live-example>
+<live-example title="Colours and width">
+<wa-spinner style="font-size: 2.5rem; --indicator-color: var(--theme-success)"></wa-spinner>
+<wa-spinner style="font-size: 2.5rem; --indicator-color: var(--theme-danger); --track-width: 6px"></wa-spinner>
+</live-example>
+<live-example title="With words">
+<wa-spinner></wa-spinner> <span role="status">Looking for orders …</span>
+</live-example>
+</page-content>
+
+<page-content id="progress-bar" tags="wa-progress-bar">
+<p class="ui-lead">How far something has come, as a bar.</p>
+<live-example title="Values" layout="stack">
+<wa-progress-bar value="25" label="Copying"></wa-progress-bar>
+<wa-progress-bar value="60" label="Checking">60 %</wa-progress-bar>
+<wa-progress-bar indeterminate label="Waiting"></wa-progress-bar>
+</live-example>
+<live-example title="Colours and height" layout="stack">
+<wa-progress-bar value="90" label="Done" style="--indicator-color: var(--theme-success)"></wa-progress-bar>
+<wa-progress-bar value="40" label="Thin" style="--track-height: 6px"></wa-progress-bar>
+</live-example>
+<live-example title="Moving" layout="stack">
+<wa-progress-bar id="moving-bar" value="0" label="Progress">0 %</wa-progress-bar>
+<div><wa-button id="moving-start" size="s">Start</wa-button></div>
+<script type="module">
+  const bar = document.getElementById("moving-bar");
+  let timer;
+  document.getElementById("moving-start").addEventListener("click", () => {
+    clearInterval(timer);
+    bar.value = 0;
+    timer = setInterval(() => {
+      bar.value += 5;
+      bar.textContent = `${bar.value} %`;
+      if (bar.value >= 100) clearInterval(timer);
+    }, 120);
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="progress-ring" tags="wa-progress-ring">
+<p class="ui-lead">How far something has come, as a ring.</p>
+<live-example title="Values">
+<wa-progress-ring value="25" label="A quarter"></wa-progress-ring>
+<wa-progress-ring value="60" label="More than half">60 %</wa-progress-ring>
+<wa-progress-ring value="100" label="Done" style="--indicator-color: var(--theme-success)"><wa-icon name="check"></wa-icon></wa-progress-ring>
+</live-example>
+<live-example title="Sizes and widths">
+<wa-progress-ring value="70" label="Small" style="--size: 4rem; --track-width: 4px; --indicator-width: 4px"></wa-progress-ring>
+<wa-progress-ring value="70" label="Large" style="--size: 10rem; --track-width: 8px; --indicator-width: 16px">70 %</wa-progress-ring>
+</live-example>
+</page-content>
+
+<page-content id="skeleton" tags="wa-skeleton">
+<p class="ui-lead">Holds the place of content that is still on its way.</p>
+<live-example title="A card that is loading" layout="block">
+<div class="loading" aria-busy="true" aria-label="Loading">
+  <wa-skeleton effect="sheen" class="round"></wa-skeleton>
+  <div>
+    <wa-skeleton effect="sheen" style="width: 60%"></wa-skeleton>
+    <wa-skeleton effect="sheen"></wa-skeleton>
+    <wa-skeleton effect="sheen" style="width: 80%"></wa-skeleton>
+  </div>
+</div>
+<style>
+  .loading { display: flex; gap: 1rem; max-width: 24rem; }
+  .loading .round { flex: 0 0 3rem; width: 3rem; height: 3rem; }
+  .loading .round::part(indicator) { border-radius: 50%; }
+  .loading div { flex: 1; display: grid; gap: .75rem; }
+</style>
+</live-example>
+<live-example title="Movement" layout="stack">
+<wa-skeleton effect="none"></wa-skeleton>
+<wa-skeleton effect="pulse"></wa-skeleton>
+<wa-skeleton effect="sheen"></wa-skeleton>
+</live-example>
+</page-content>

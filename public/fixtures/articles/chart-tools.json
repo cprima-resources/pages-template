@@ -1,0 +1,70 @@
+{
+ "title": "Tools lent out",
+ "summary": "The ladder is lent out most often, and the saws come back last.",
+ "source": "invented figures, made for this example",
+ "by": "loans",
+ "columns": [
+  {
+   "id": "loans",
+   "label": "Loans"
+  },
+  {
+   "id": "late",
+   "label": "Late"
+  },
+  {
+   "id": "days",
+   "label": "Longest loan"
+  }
+ ],
+ "rows": [
+  {
+   "label": "Drill",
+   "values": {
+    "loans": 64,
+    "late": 5,
+    "days": "9 days"
+   }
+  },
+  {
+   "label": "Ladder",
+   "values": {
+    "loans": 91,
+    "late": 12,
+    "days": "3 weeks"
+   }
+  },
+  {
+   "label": "Hand saw",
+   "values": {
+    "loans": 38,
+    "late": 17,
+    "days": "2 months"
+   }
+  },
+  {
+   "label": "Level",
+   "values": {
+    "loans": 38,
+    "late": 1,
+    "days": "4 days"
+   }
+  },
+  {
+   "label": "Glue clamp",
+   "values": {
+    "loans": 7,
+    "late": 0,
+    "days": "1 day"
+   }
+  },
+  {
+   "label": "Workbench",
+   "values": {
+    "loans": null,
+    "late": null,
+    "days": "not lent out"
+   }
+  }
+ ]
+}

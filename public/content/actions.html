@@ -1,0 +1,124 @@
+<page-content id="button" tags="wa-button">
+<p class="ui-lead">Starts an action, or leads somewhere when it has an address.</p>
+<live-example title="Meanings">
+<wa-button variant="brand">Save</wa-button>
+<wa-button variant="neutral">Close</wa-button>
+<wa-button variant="success">Accept</wa-button>
+<wa-button variant="warning">Pause</wa-button>
+<wa-button variant="danger">Delete</wa-button>
+</live-example>
+<live-example title="Weights" text="One strong button per screen; the others step back.">
+<wa-button variant="brand" appearance="accent">Accent</wa-button>
+<wa-button variant="brand" appearance="filled">Filled</wa-button>
+<wa-button variant="brand" appearance="filled-outlined">Filled, outlined</wa-button>
+<wa-button variant="brand" appearance="outlined">Outlined</wa-button>
+<wa-button variant="brand" appearance="plain">Plain</wa-button>
+</live-example>
+<live-example title="Sizes">
+<wa-button size="xs">Extra small</wa-button>
+<wa-button size="s">Small</wa-button>
+<wa-button size="m">Medium</wa-button>
+<wa-button size="l">Large</wa-button>
+<wa-button size="xl">Extra large</wa-button>
+</live-example>
+<live-example title="Icons, links and round ends">
+<wa-button variant="brand"><wa-icon slot="start" name="plus"></wa-icon>Add</wa-button>
+<wa-button href="#/button-group" appearance="outlined">Button group<wa-icon slot="end" name="arrow-right"></wa-icon></wa-button>
+<wa-button variant="success" pill>Round ends</wa-button>
+<wa-button appearance="outlined"><wa-icon name="gear" label="Settings"></wa-icon></wa-button>
+</live-example>
+<live-example title="States" text="While it is loading it cannot be pressed a second time.">
+<wa-button disabled>Not available</wa-button>
+<wa-button variant="brand" id="slow-button">Send</wa-button>
+<script type="module">
+  const button = document.getElementById("slow-button");
+  button.addEventListener("click", () => {
+    button.loading = true;
+    setTimeout(() => { button.loading = false; }, 2000);
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="button-group" tags="wa-button-group">
+<p class="ui-lead">Joins buttons that belong together.</p>
+<live-example title="In a row">
+<wa-button-group label="Alignment">
+  <wa-button appearance="outlined"><wa-icon name="align-left" label="Left"></wa-icon></wa-button>
+  <wa-button appearance="outlined"><wa-icon name="align-center" label="Centre"></wa-icon></wa-button>
+  <wa-button appearance="outlined"><wa-icon name="align-right" label="Right"></wa-icon></wa-button>
+</wa-button-group>
+</live-example>
+<live-example title="One above the other">
+<wa-button-group label="Move" orientation="vertical">
+  <wa-button><wa-icon slot="start" name="arrow-up"></wa-icon>Up</wa-button>
+  <wa-button><wa-icon slot="start" name="arrow-down"></wa-icon>Down</wa-button>
+</wa-button-group>
+</live-example>
+<live-example title="Button with more choices" text="The usual action, and the rarer ones behind the arrow.">
+<wa-button-group label="Save">
+  <wa-button variant="brand">Save</wa-button>
+  <wa-dropdown placement="bottom-end">
+    <wa-button slot="trigger" variant="brand"><wa-icon name="chevron-down" label="More ways to save"></wa-icon></wa-button>
+    <wa-dropdown-item>Save a copy</wa-dropdown-item>
+    <wa-dropdown-item>Save as a template</wa-dropdown-item>
+  </wa-dropdown>
+</wa-button-group>
+</live-example>
+</page-content>
+
+<page-content id="dropdown" tags="wa-dropdown wa-dropdown-item">
+<p class="ui-lead">A menu that opens from a button.</p>
+<live-example title="Menu">
+<wa-dropdown id="file-menu">
+  <wa-button slot="trigger" with-caret>File</wa-button>
+  <wa-dropdown-item value="open"><wa-icon slot="icon" name="folder-open"></wa-icon>Open<span slot="details">Ctrl+O</span></wa-dropdown-item>
+  <wa-dropdown-item value="copy"><wa-icon slot="icon" name="copy"></wa-icon>Copy<span slot="details">Ctrl+C</span></wa-dropdown-item>
+  <wa-divider></wa-divider>
+  <wa-dropdown-item value="delete" variant="danger"><wa-icon slot="icon" name="trash"></wa-icon>Delete</wa-dropdown-item>
+</wa-dropdown>
+<output id="file-chosen">Nothing chosen yet</output>
+<script type="module">
+  document.getElementById("file-menu").addEventListener("wa-select", (event) => {
+    document.getElementById("file-chosen").textContent = `Chosen: ${event.detail.item.value}`;
+  });
+</script>
+</live-example>
+<live-example title="Entries to switch on and off">
+<wa-dropdown>
+  <wa-button slot="trigger" with-caret appearance="outlined">View</wa-button>
+  <wa-dropdown-item type="checkbox" checked>Ruler</wa-dropdown-item>
+  <wa-dropdown-item type="checkbox">Grid</wa-dropdown-item>
+  <wa-dropdown-item type="checkbox" disabled>Guides</wa-dropdown-item>
+</wa-dropdown>
+</live-example>
+<live-example title="Menu inside a menu">
+<wa-dropdown>
+  <wa-button slot="trigger" with-caret appearance="filled">Export</wa-button>
+  <wa-dropdown-item>As text</wa-dropdown-item>
+  <wa-dropdown-item>As a picture
+    <wa-dropdown-item slot="submenu" value="small">Small</wa-dropdown-item>
+    <wa-dropdown-item slot="submenu" value="large">Large</wa-dropdown-item>
+  </wa-dropdown-item>
+</wa-dropdown>
+</live-example>
+</page-content>
+
+<page-content id="copy-button" tags="wa-copy-button">
+<p class="ui-lead">Copies a text and shows that it worked.</p>
+<live-example title="A fixed text">
+<span>Order <strong>2027-0142</strong></span>
+<wa-copy-button value="2027-0142"></wa-copy-button>
+</live-example>
+<live-example title="From another element" text="From its text, or from one of its attributes.">
+<code id="address-text">https://assets.cprima.net/</code>
+<wa-copy-button from="address-text"></wa-copy-button>
+<a id="address-link" href="https://assets.cprima.net/">web-assets</a>
+<wa-copy-button from="address-link[href]"></wa-copy-button>
+</live-example>
+<live-example title="Own words and own look">
+<wa-copy-button value="Hello" copy-label="Copy the greeting" success-label="It is yours now"></wa-copy-button>
+<wa-copy-button value="Hello"><wa-button appearance="outlined"><wa-icon slot="start" name="copy"></wa-icon>Copy greeting</wa-button></wa-copy-button>
+<wa-copy-button value="Hello" disabled></wa-copy-button>
+</live-example>
+</page-content>

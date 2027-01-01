@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="panel-table" data-host="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel table – cprima styleguide</title>
+<meta name="description" content="A view for the panel of VS Code: a filter, a dense table, and the details beside it.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js" data-only="editor-panel"></script>
+<link rel="stylesheet" href="editor-host.css"> <!-- stands in for the editor: in VS Code these values come from the theme of the reader -->
+</head>
+<body>
+<editor-records form="table" heading="Problems" columns="name severity rule path line" style="--columns: minmax(0, 4fr) minmax(4rem, 1fr) minmax(3.5rem, 1fr) minmax(0, 3fr) 3rem"></editor-records>
+<script type="module">
+  import { host } from "./editor-host.js";
+  await customElements.whenDefined("editor-records");
+  const view = document.querySelector("editor-records");
+  view.actions = {
+    row: [{ id: "open", label: "Open in the editor", icon: "open" }, { id: "copy", label: "Copy the name", icon: "copy" }, { id: "hide", label: "Hide", icon: "hide" }],
+    title: [{ id: "again", label: "Read again", icon: "again" }],
+    more: [{ id: "settings", label: "Settings of this view" }, { id: "report", label: "Write a report" }],
+  };
+  view.empty = { text: "Nothing was checked yet.", action: { id: "choose", label: "Choose a folder" }, links: [{ id: "help", label: "What is shown here?" }] };
+  await host(view, "panel-table", "../fixtures/data/problems.json", (data) => ({ ...data, records: [] }));
+</script>
+</body>
+</html>

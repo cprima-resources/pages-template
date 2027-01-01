@@ -1,0 +1,26 @@
+[
+  {
+    "address": "https://martinfowler.com/articles/continuousIntegration.html",
+    "text": "Continuous Integration is a software development practice where each member of a team merges their changes into a codebase together with their colleagues changes at least daily. Each of these integrations is verified by an automated build (including test) to detect integration errors as quickly as possible."
+  },
+  {
+    "address": "https://doi.org/10.6028/NIST.SP.800-204C",
+    "text": "Continuous integration involves developers frequently merging code changes into a central repository where automated builds and tests run."
+  },
+  {
+    "address": "https://dora.dev/capabilities/continuous-delivery/",
+    "text": "Continuous delivery is the ability to release changes of all kinds on demand quickly, safely, and sustainably."
+  },
+  {
+    "address": "https://martinfowler.com/bliki/ContinuousDelivery.html",
+    "text": "Continuous Deployment means that every change goes through the pipeline and automatically gets put into production, resulting in many production deployments every day."
+  },
+  {
+    "address": "https://martinfowler.com/bliki/ContinuousDelivery.html",
+    "text": "Continuous Delivery just means that you are able to do frequent deployments but may choose not to do it"
+  },
+  {
+    "address": "https://doi.org/10.6028/NIST.SP.800-204C",
+    "text": "Continuous deployment is similar to continuous delivery except that the releases happen automatically"
+  }
+]

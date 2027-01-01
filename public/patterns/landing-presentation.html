@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="landing-presentation">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation page – cprima styleguide</title>
+<meta name="description" content="The layout landing-presentation: says what a talk is about and for whom, and leads to its slides. The talk is invented.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+<section class="ui-hero">
+  <div>
+    <h1>Missing is not zero</h1>
+    <p>A talk of twenty minutes about empty cells, for people who add up columns that others have filled in.</p>
+    <div class="ui-hero-actions"><wa-button variant="brand" size="l" href="presentation.html">Open the slides</wa-button><a href="#inside">What is in it</a></div>
+  </div>
+  <a href="presentation.html" aria-label="The first slide; opens the slides"><img src="../fixtures/screenshots/slide-1.0.0.png" width="1280" height="720" alt="A slide with a title and two columns"></a>
+</section>
+<section aria-labelledby="inside">
+<h2 id="inside">What is in it</h2>
+<ol>
+  <li>An empty cell, and five things it can mean</li>
+  <li>What a sum does with each of them</li>
+  <li>Three words to write instead</li>
+</ol>
+</section>
+<section aria-labelledby="after">
+<h2 id="after">Afterwards you can</h2>
+<ul class="ui-features">
+  <li><i class="fa-solid fa-question" aria-hidden="true"></i><h3>Ask back</h3><p>Know which question to ask the person who sent the table.</p></li>
+  <li><i class="fa-solid fa-pen" aria-hidden="true"></i><h3>Write it down</h3><p>Say “not known” in a way that programs understand.</p></li>
+  <li><i class="fa-solid fa-calculator" aria-hidden="true"></i><h3>Add up</h3><p>Give a sum together with the number of missing values.</p></li>
+</ul>
+</section>
+<section aria-labelledby="take">
+<h2 id="take">To take with you</h2>
+<ul class="ui-resources">
+  <li><h3><a href="newspaper.html#/article/long-read">Notes as an article</a></h3><p>A long text as an example for the notes.</p><p class="ui-quiet">Article</p></li>
+  <li><h3><a href="learning.html">Exercises</a></h3><p>A short course with questions.</p><p class="ui-quiet">21 lessons</p></li>
+</ul>
+</section>
+</main>
+
+<footer data-region="footer">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "An example page. The talk is made up."
+}
+</script></site-footer>
+</footer>
+</body>
+</html>

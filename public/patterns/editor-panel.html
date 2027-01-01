@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="editor-panel" data-host="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View in VS Code – cprima styleguide</title>
+<meta name="description" content="The layout editor-panel, with a made-up program. ?host=dark and ?view=tree show its other sides.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js" data-only="editor-panel"></script>
+<link rel="stylesheet" href="editor-host.css"> <!-- stands in for the editor: in VS Code these values come from the theme of the reader -->
+</head>
+<body>
+<editor-view></editor-view>
+<script type="module">
+  // ?state= is loading, empty, failed or broken; ?view= is rows, tree or source; ?filter= is what stands in the filter.
+  await customElements.whenDefined("editor-view");
+  const wanted = new URLSearchParams(location.search);
+  const view = document.querySelector("editor-view");
+  document.documentElement.dataset.host = wanted.get("host") ?? "light";
+  const program = await (await fetch("../fixtures/data/program.json")).json();
+  const state = wanted.get("state");
+  if (state === "failed") view.fail("The file could not be read: it is locked by another program.");
+  else if (state === "empty") view.data = { ...program, steps: [], text: '<program name="Order"/>' };
+  else if (state === "broken") view.data = { ...program, steps: [{ ...program.steps[0], from: "one" }] };
+  else if (state !== "loading") {
+    view.data = program;
+    if (wanted.get("view")) view.way = wanted.get("view");
+    if (wanted.get("filter")) view.filter = wanted.get("filter");
+  }
+  document.documentElement.dataset.ready = "";
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+// Questions for the lesson "Missing is not zero". Everything in them is made up.
+// The file is plain text in UTF-8; an empty line ends a question.
+
+$CATEGORY: Data that can be trusted/Missing values
+
+::The empty cell:: A price is missing in the file. What should the table show?{
+  ~0.00 #Zero is a price, and somebody will order at it.
+  ~an empty cell #That could be a mistake of the table as well.
+  =the words "no value" #Only words say that nobody knows.
+  ####An empty place has to say why it is empty.
+}
+
+::The sum:: A sum over a column with missing values is always wrong.{F#It is right for what is known; it only has to say how much is missing.#It can be right, if it says how many values are missing.####Write "1,240, two values missing", and everybody knows what the number means.}
+
+::Counting:: A column has the values 4, 0, 6, and two empty cells. How many values are known?{#3#Zero is a value. Only the two empty cells are not known.####Known are 4, 0 and 6.}
+
+::The mean:: What is the mean of the known values 4, 0 and 6? One decimal is enough.{#3.3:0.05#Ten, divided by three.####Divide by the number of known values, and not by the number of rows.}
+
+::The word for it:: With which word does JSON say that a value is missing?{
+  =null #Exactly, in small letters.
+  =the word null #Exactly.
+  ####It is a word of its own, and neither 0 nor an empty text.
+}
+
+$CATEGORY: Data that can be trusted/Showing it
+
+::A gap in the line:: The chart of the week has no value for Thursday. What does the line do?{
+  ~It goes down to zero. #Then everybody looks for the reason of a fall that never happened.
+  ~It goes straight from Wednesday to Friday. #Then it claims a value for Thursday.
+  =It has a gap. #The gap is the message.
+  ####Look at the picture above\: table-reader has such a gap.
+}
+
+::Colour:: It is enough to show missing values in another colour.{FALSE#Not everybody sees the colour, and nobody knows what it means.#Say it in words; the colour may repeat it.}
+
+::In words:: Name one reason why a stock number can be missing.{
+  =*not counted* #Yes, and the day of the last count helps.
+  =*not yet* #Yes, it is still to come.
+  =*lost* #Yes, that happens.
+  =*unknown* #That it is unknown is clear. But it is honest.
+  ####The list of accepted words is short. If yours is missing, it can still be a good answer.
+}

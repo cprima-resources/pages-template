@@ -1,0 +1,78 @@
+{
+  "contract": "definitions/1",
+  "title": "CI/CD",
+  "terms": [
+    {
+      "id": "continuous-integration",
+      "term": "Continuous Integration",
+      "kind": "quotation",
+      "text": "Continuous Integration is a software development practice where each member of a team merges their changes into a codebase together with their colleagues changes at least daily. Each of these integrations is verified by an automated build (including test) to detect integration errors as quickly as possible.",
+      "source": {
+        "author": "Martin Fowler", "title": "Continuous Integration", "published": "2024-01-18",
+        "href": "https://martinfowler.com/articles/continuousIntegration.html", "looked": "2027-01-01", "license": "No free licence; short quotation"
+      },
+      "second": {
+        "text": "Continuous integration involves developers frequently merging code changes into a central repository where automated builds and tests run.",
+        "source": {
+          "author": "NIST", "title": "SP 800-204C", "section": "3.3.1", "page": "13", "published": "2022-03",
+          "href": "https://doi.org/10.6028/NIST.SP.800-204C", "looked": "2027-01-01", "license": "Not subject to copyright in the United States"
+        }
+      },
+      "distinct": { "term": "continuous-delivery", "text": "integration ends with a codebase that is checked, not with one that can be released." },
+      "note": "Ask who merges at least daily. Many teams have a build server and no Continuous Integration."
+    },
+    {
+      "id": "continuous-delivery",
+      "term": "Continuous Delivery",
+      "kind": "quotation",
+      "text": "Continuous delivery is the ability to release changes of all kinds on demand quickly, safely, and sustainably.",
+      "source": {
+        "author": "DORA", "title": "Continuous delivery", "published": null,
+        "href": "https://dora.dev/capabilities/continuous-delivery/", "looked": "2027-01-01", "license": "CC BY 4.0, Google LLC"
+      },
+      "distinct": { "term": "continuous-deployment", "text": "being able to release is not the same as releasing every change." },
+      "image": { "src": "../../images/sea.svg", "alt": "A sailing boat on the sea, a drawing", "credit": "own drawing", "license": "Apache-2.0", "place": "background", "focus": { "x": 75, "y": 50 } },
+      "note": "The sources do not agree in everything. For NIST, delivery is a stage after integration that deploys to testing or staging; for DORA and Martin Fowler it is an ability. And CD stands for both delivery and deployment, so say which one you mean."
+    },
+    {
+      "id": "continuous-deployment",
+      "term": "Continuous Deployment",
+      "kind": "quotation",
+      "text": "Continuous Deployment means that every change goes through the pipeline and automatically gets put into production, resulting in many production deployments every day.",
+      "source": {
+        "author": "Martin Fowler", "title": "Continuous Delivery", "published": "2013-05-30", "updated": "2014-08-12",
+        "href": "https://martinfowler.com/bliki/ContinuousDelivery.html", "looked": "2027-01-01", "license": "No free licence; short quotation"
+      },
+      "distinct": { "term": "continuous-delivery", "text": "there, a person may still decide when a change goes out." },
+      "note": "The definition stands in an article whose title is Continuous Delivery. That is no mistake."
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "delivery-or-deployment",
+      "title": "Delivery or deployment?",
+      "sides": [
+        {
+          "label": "Continuous Delivery",
+          "kind": "quotation",
+          "text": "Continuous Delivery just means that you are able to do frequent deployments but may choose not to do it [...]",
+          "source": {
+            "author": "Martin Fowler", "title": "Continuous Delivery", "published": "2013-05-30", "updated": "2014-08-12",
+            "href": "https://martinfowler.com/bliki/ContinuousDelivery.html", "looked": "2027-01-01", "license": "No free licence; short quotation"
+          }
+        },
+        {
+          "label": "Continuous Deployment",
+          "kind": "quotation",
+          "text": "Continuous deployment is similar to continuous delivery except that the releases happen automatically [...]",
+          "source": {
+            "author": "NIST", "title": "SP 800-204C", "section": "3.3.1", "page": "13", "published": "2022-03",
+            "href": "https://doi.org/10.6028/NIST.SP.800-204C", "looked": "2027-01-01", "license": "Not subject to copyright in the United States"
+          }
+        }
+      ],
+      "text": "“CD” stands for both. Who says it has to say which one is meant.",
+      "note": "The question for the room: who decides that a change goes out, a person or the pipeline?"
+    }
+  ]
+}

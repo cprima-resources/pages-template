@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="landing-project">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project page – cprima styleguide</title>
+<meta name="description" content="The layout landing-project: says what an open project is, for whom, and leads to its repository. The project is invented.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+<ui-frames>
+<section class="ui-frame" id="start">
+  <div class="ui-hero">
+    <div>
+      <h1>Lists that say what is wrong</h1>
+      <p>mill is an open-source library for people who get tables from others. It reads them, checks them, and names the line that is wrong.</p>
+      <div class="ui-hero-actions"><wa-button variant="brand" size="l" href="repository.html">Open the repository of mill</wa-button><a href="#install">Install it</a></div>
+    </div>
+    <ui-code label="Three lines to begin">from mill import readers
+
+for fault in readers.check("stock.csv"):
+    print(fault.line, fault.reason)</ui-code>
+  </div>
+  <aside class="notes">Show a broken table before this frame, if there is one in the room.</aside>
+</section>
+<section class="ui-frame" id="does">
+  <h2>What it does</h2>
+  <ul class="ui-features">
+    <li><i class="fa-solid fa-list-check" aria-hidden="true"></i><h3>Checks</h3><p>Every row against rules that you write in plain words.</p></li>
+    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><h3>Names the place</h3><p>A fault has a line, a column and a reason.</p></li>
+    <li><i class="fa-solid fa-file-lines" aria-hidden="true"></i><h3>Writes reports</h3><p>As text, as a table, or as data for another program.</p></li>
+  </ul>
+</section>
+<section class="ui-frame" id="install">
+  <h2>Install it with one line</h2>
+  <ui-code label="Install mill">uv add mill</ui-code>
+  <ol>
+    <li>Check a file: <code>mill check stock.csv</code></li>
+    <li>Write a rule of your own, one sentence in a text file.</li>
+    <li>Read the <a href="api-reference.html">reference of all 346 entries</a> when you need more.</li>
+  </ol>
+</section>
+<section class="ui-frame" id="says">
+  <h2>What it says about a broken file</h2>
+  <ui-code label="What mill prints for a broken file">$ mill check stock.csv
+line 14, column 3: the price is missing
+line 27, column 1: the number 4410 is there twice
+line 31, column 4: "soon" is not a date
+3 faults in 212 lines</ui-code>
+</section>
+<section class="ui-frame" id="state">
+  <h2>State of the project</h2>
+  <dl class="ui-evidence">
+    <div><dt>It is worked on</dt><dd><strong>40</strong> changes since October 2026, as the <a href="repository.html#/history">history of the repository shows</a></dd></div>
+    <div><dt>It is open about its faults</dt><dd><strong>180</strong> issues and pull requests can be read in the <a href="repository.html#/entries">list of entries</a></dd></div>
+  </dl>
+</section>
+<section class="ui-frame" id="look">
+  <div class="ui-band"><div><h2>Look into the source</h2><p>Licence Apache-2.0. Questions are welcome as an issue.</p></div><wa-button variant="brand" size="l" href="repository.html">Open the repository of mill</wa-button></div>
+</section>
+</ui-frames>
+</main>
+
+<footer data-region="footer">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "An example page. The project mill is made up; there is no such library."
+}
+</script></site-footer>
+</footer>
+</body>
+</html>

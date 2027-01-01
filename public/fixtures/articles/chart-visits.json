@@ -1,0 +1,74 @@
+{
+ "title": "Visits per month",
+ "summary": "From June on, more people read on a phone than on a computer.",
+ "source": "invented figures, made for this example",
+ "unit": "thousand visits",
+ "series": [
+  {
+   "id": "phone",
+   "label": "Phone"
+  },
+  {
+   "id": "computer",
+   "label": "Computer"
+  }
+ ],
+ "rows": [
+  {
+   "label": "Jan",
+   "values": {
+    "phone": 18,
+    "computer": 41
+   }
+  },
+  {
+   "label": "Feb",
+   "values": {
+    "phone": 21,
+    "computer": 39
+   }
+  },
+  {
+   "label": "Mar",
+   "values": {
+    "phone": 24,
+    "computer": 40
+   }
+  },
+  {
+   "label": "Apr",
+   "values": {
+    "phone": 29,
+    "computer": 36
+   }
+  },
+  {
+   "label": "May",
+   "values": {
+    "phone": 33,
+    "computer": 35
+   }
+  },
+  {
+   "label": "Jun",
+   "values": {
+    "phone": 37,
+    "computer": 31
+   }
+  },
+  {
+   "label": "Jul",
+   "values": {
+    "phone": 42,
+    "computer": 24
+   }
+  },
+  {
+   "label": "Aug",
+   "values": {
+    "phone": 45,
+    "computer": 27
+   }
+  }
+ ]
+}

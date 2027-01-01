@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definitions" name="Deposit for a machine" namespace="urn:example:workshop">
+  <inputData id="value" name="Value of the machine">
+    <variable name="Value of the machine" typeRef="number"/>
+  </inputData>
+  <inputData id="known" name="Known customer">
+    <variable name="Known customer" typeRef="boolean"/>
+  </inputData>
+  <decision id="deposit" name="Deposit">
+    <question>How much does the customer leave here?</question>
+    <variable name="Deposit" typeRef="number"/>
+    <informationRequirement id="value_to_deposit">
+      <requiredInput href="#value"/>
+    </informationRequirement>
+    <informationRequirement id="known_to_deposit">
+      <requiredInput href="#known"/>
+    </informationRequirement>
+    <decisionTable id="deposit_table" hitPolicy="UNIQUE">
+      <input id="deposit_in1" label="Value of the machine">
+        <inputExpression typeRef="number">
+          <text>Value of the machine</text>
+        </inputExpression>
+      </input>
+      <input id="deposit_in2" label="Known customer">
+        <inputExpression typeRef="boolean">
+          <text>Known customer</text>
+        </inputExpression>
+      </input>
+      <output id="deposit_out1" name="Deposit" typeRef="number"/>
+      <rule id="deposit_rule1">
+        <inputEntry>
+          <text>&lt; 100</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>0</text>
+        </outputEntry>
+      </rule>
+      <rule id="deposit_rule2">
+        <inputEntry>
+          <text>[100..500]</text>
+        </inputEntry>
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <outputEntry>
+          <text>20</text>
+        </outputEntry>
+      </rule>
+      <rule id="deposit_rule3">
+        <inputEntry>
+          <text>[100..500]</text>
+        </inputEntry>
+        <inputEntry>
+          <text>false</text>
+        </inputEntry>
+        <outputEntry>
+          <text>50</text>
+        </outputEntry>
+      </rule>
+      <rule id="deposit_rule4">
+        <inputEntry>
+          <text>&gt; 500</text>
+        </inputEntry>
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <outputEntry>
+          <text>80</text>
+        </outputEntry>
+      </rule>
+      <rule id="deposit_rule5">
+        <inputEntry>
+          <text>&gt; 500</text>
+        </inputEntry>
+        <inputEntry>
+          <text>false</text>
+        </inputEntry>
+        <outputEntry>
+          <text>200</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="picture">
+      <dmndi:DMNShape id="value_shape" dmnElementRef="value">
+        <dc:Bounds x="60" y="200" width="160" height="50"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="known_shape" dmnElementRef="known">
+        <dc:Bounds x="280" y="200" width="160" height="50"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="deposit_shape" dmnElementRef="deposit">
+        <dc:Bounds x="160" y="60" width="180" height="70"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="value_to_deposit_edge" dmnElementRef="value_to_deposit">
+        <di:waypoint x="140" y="200"/>
+        <di:waypoint x="250" y="130"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="known_to_deposit_edge" dmnElementRef="known_to_deposit">
+        <di:waypoint x="360" y="200"/>
+        <di:waypoint x="250" y="130"/>
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

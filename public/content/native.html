@@ -1,0 +1,234 @@
+<page-content id="buttons-and-links">
+<p class="ui-lead">A button does something on this page; a link goes somewhere.</p>
+<live-example title="Meanings" text="The class gives a button its meaning.">
+<button type="button" class="wa-brand">Save</button>
+<button type="button" class="wa-neutral">Close</button>
+<button type="button" class="wa-success">Accept</button>
+<button type="button" class="wa-warning">Pause</button>
+<button type="button" class="wa-danger">Delete</button>
+</live-example>
+<live-example title="Weights" text="One strong button per screen; the others step back.">
+<button type="button" class="wa-brand wa-accent">Strong</button>
+<button type="button" class="wa-brand wa-filled">Filled</button>
+<button type="button" class="wa-brand wa-outlined">Outlined</button>
+<button type="button" class="wa-brand wa-plain">Plain</button>
+</live-example>
+<live-example title="States and icons">
+<button type="button" disabled>Not available</button>
+<button type="button" class="wa-brand"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add</button>
+<button type="button" class="wa-neutral wa-outlined" aria-label="Settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+</live-example>
+<live-example title="Links" layout="block">
+<p>Read more about <a href="#/form-fields">form fields</a>, or <a href="#/button">the button component</a>.</p>
+</live-example>
+</page-content>
+
+<page-content id="form-fields">
+<p class="ui-lead">Fields for text, numbers and dates, each inside its label.</p>
+<live-example title="Kinds" text="The kind decides which keyboard a phone shows." layout="stack">
+<label>Name <input type="text" autocomplete="name" placeholder="First and last name"></label>
+<label>E-mail <input type="email" autocomplete="email" placeholder="name@example.org"></label>
+<label>Number <input type="number" value="3" min="1" max="10"></label>
+<label>Date <input type="date" value="2027-03-01"></label>
+<label>Password <input type="password" value="not a real one" autocomplete="off"></label>
+</live-example>
+<live-example title="Longer text and lists" layout="stack">
+<label>Message <textarea rows="3">Several lines fit in here.</textarea></label>
+<label>Country
+  <select>
+    <option>Austria</option>
+    <option selected>Germany</option>
+    <option>Switzerland</option>
+  </select>
+</label>
+</live-example>
+<live-example title="States" layout="stack">
+<label>Required <input type="text" required placeholder="Must be filled in"></label>
+<label>Only to read <input type="text" value="Order 1042" readonly></label>
+<label>Switched off <input type="text" value="Not available" disabled></label>
+</live-example>
+<live-example title="Group" text="A field set names fields that belong together." layout="block">
+<form>
+  <fieldset class="wa-stack">
+    <legend>Address</legend>
+    <label>Street <input type="text" autocomplete="off"></label>
+    <label>Town <input type="text" autocomplete="off"></label>
+  </fieldset>
+</form>
+</live-example>
+</page-content>
+
+<page-content id="choices">
+<p class="ui-lead">Choose several things, one of a few, or a place on a scale.</p>
+<live-example title="Checkboxes" text="Any number of them.">
+<label><input type="checkbox" checked> Bread</label>
+<label><input type="checkbox"> Milk</label>
+<label><input type="checkbox" disabled> Sold out</label>
+</live-example>
+<live-example title="Radio buttons" text="Exactly one; the same name makes them a group.">
+<label><input type="radio" name="native-size" checked> Small</label>
+<label><input type="radio" name="native-size"> Medium</label>
+<label><input type="radio" name="native-size"> Large</label>
+</live-example>
+<live-example title="Scale and colour" layout="stack">
+<label>Volume <input type="range" min="0" max="10" value="6"></label>
+<label>Colour <input type="color" value="#268bd2"></label>
+</live-example>
+</page-content>
+
+<page-content id="tables">
+<p class="ui-lead">Rows and columns with real heading cells, so that screen readers can say where a value belongs.</p>
+<live-example title="Simple table" layout="block">
+<table>
+  <caption>Opening hours</caption>
+  <thead><tr><th scope="col">Day</th><th scope="col">From</th><th scope="col">To</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Monday</th><td>9:00</td><td>17:00</td></tr>
+    <tr><th scope="row">Tuesday</th><td>9:00</td><td>19:00</td></tr>
+    <tr><th scope="row">Saturday</th><td>10:00</td><td>13:00</td></tr>
+  </tbody>
+</table>
+</live-example>
+<live-example title="Numbers and striped rows" text="Numbers stand on the right, so that they can be compared." layout="block">
+<table class="wa-zebra-rows wa-hover-rows prices">
+  <thead><tr><th scope="col">Item</th><th scope="col">Pieces</th><th scope="col">Price</th></tr></thead>
+  <tbody>
+    <tr><td>Screws</td><td>200</td><td>8.40</td></tr>
+    <tr><td>Oak board</td><td>4</td><td>96.00</td></tr>
+    <tr><td>Varnish</td><td>1</td><td>17.90</td></tr>
+  </tbody>
+  <tfoot><tr><td>Sum</td><td></td><td>122.30</td></tr></tfoot>
+</table>
+<style>.prices :is(th, td):not(:first-child) { text-align: end; font-variant-numeric: tabular-nums; }</style>
+</live-example>
+<live-example title="Wide table on a phone" text="The table moves inside its frame, not the whole page." layout="block">
+<div style="overflow-x: auto" tabindex="0" role="region" aria-label="Measurements">
+  <table style="min-width: 48rem">
+    <thead><tr><th>Place</th><th>January</th><th>February</th><th>March</th><th>April</th><th>May</th><th>June</th></tr></thead>
+    <tbody>
+      <tr><td>Coast</td><td>3°</td><td>4°</td><td>6°</td><td>9°</td><td>13°</td><td>16°</td></tr>
+      <tr><td>Hills</td><td>0°</td><td>1°</td><td>5°</td><td>9°</td><td>14°</td><td>17°</td></tr>
+    </tbody>
+  </table>
+</div>
+</live-example>
+</page-content>
+
+<page-content id="lists">
+<p class="ui-lead">Lists for things without an order, for steps, and for terms with their meaning.</p>
+<live-example title="Without an order" layout="block">
+<ul>
+  <li>Hammer</li>
+  <li>Screws
+    <ul><li>4 mm</li><li>6 mm</li></ul>
+  </li>
+  <li>Glue</li>
+</ul>
+</live-example>
+<live-example title="Steps" layout="block">
+<ol>
+  <li>Measure</li>
+  <li>Mark</li>
+  <li>Saw</li>
+</ol>
+</live-example>
+<live-example title="Terms" layout="block">
+<dl>
+  <dt>Theme</dt><dd>A set of colours with names.</dd>
+  <dt>Component</dt><dd>A ready-made part with its own behaviour.</dd>
+</dl>
+</live-example>
+</page-content>
+
+<page-content id="code">
+<p class="ui-lead">Code, keys and output, in a font with letters of equal width.</p>
+<live-example title="In a line" layout="block">
+<p>Write <code>npm --version</code>, press <kbd>Enter</kbd>, and it answers <samp>11.4.2</samp>.</p>
+</live-example>
+<live-example title="Several lines" layout="block">
+<pre><code>function greet(name) {
+  return `Hello, ${name}!`;
+}</code></pre>
+</live-example>
+<p>For coloured code with a copy button see <a href="#/code-highlighter">Code highlighter</a>.</p>
+</page-content>
+
+<page-content id="quotes">
+<p class="ui-lead">What somebody else said or wrote, with its source.</p>
+<live-example title="A block of its own" layout="block">
+<blockquote>
+  <p>Simple things should be simple, complex things should be possible.</p>
+  <cite>Attributed to Alan Kay</cite>
+</blockquote>
+</live-example>
+<live-example title="In a line" text="The browser adds the quotation marks that fit the language." layout="block">
+<p>The sign said <q>Please ring twice</q>, and on the other side <q lang="de">Bitte zweimal klingeln</q>.</p>
+</live-example>
+</page-content>
+
+<page-content id="details-and-dialog">
+<p class="ui-lead">Fold something away, or ask a question on top of the page, without a component.</p>
+<live-example title="Details" layout="stack">
+<details open>
+  <summary>How long does it take?</summary>
+  <p>About three working days.</p>
+</details>
+<details>
+  <summary>What does it cost?</summary>
+  <p>Nothing, if it is repaired within a year.</p>
+</details>
+</live-example>
+<live-example title="Dialog" text="Escape closes it, and the page behind it cannot be used meanwhile.">
+<button type="button" id="native-open" class="wa-brand">Ask me</button>
+<output id="native-answer">No answer yet</output>
+<dialog id="native-dialog" aria-labelledby="native-question">
+  <form method="dialog">
+    <h3 id="native-question" style="margin-top: 0">Delete the draft?</h3>
+    <p>It cannot be brought back.</p>
+    <button value="Kept" class="wa-neutral wa-outlined">Keep</button>
+    <button value="Deleted" class="wa-danger">Delete</button>
+  </form>
+</dialog>
+<script type="module">
+  const dialog = document.getElementById("native-dialog");
+  document.getElementById("native-open").addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("submit", (event) => {
+    event.preventDefault();
+    dialog.close(event.submitter.value);
+  });
+  dialog.addEventListener("close", () => {
+    document.getElementById("native-answer").textContent = dialog.returnValue || "No answer";
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="figures">
+<p class="ui-lead">A picture with a description for those who cannot see it, and a caption for everyone.</p>
+<live-example title="Figure with caption" layout="block">
+<figure style="max-width: 28rem; margin: 0">
+  <img class="picture" src="images/hills.svg" width="800" height="450" alt="Green hills under a yellow sun">
+  <figcaption>Hills in the morning</figcaption>
+</figure>
+</live-example>
+<live-example title="Side by side" text="The pictures share the row and shrink on a phone." layout="block">
+<div class="wa-grid" style="--min-column-size: 9rem">
+  <img class="picture" src="images/hills.svg" width="800" height="450" alt="Green hills in the morning">
+  <img class="picture" src="images/sea.svg" width="800" height="450" alt="The sea in the evening">
+  <img class="picture" src="images/night.svg" width="800" height="450" alt="Mountains at night">
+</div>
+</live-example>
+</page-content>
+
+<page-content id="progress-and-meter">
+<p class="ui-lead">How far something has come, and how full something is.</p>
+<live-example title="Progress" text="Without a value the bar says only that something is happening." layout="stack">
+<label>Copying files <progress value="65" max="100">65 %</progress></label>
+<label>Waiting for the answer <progress></progress></label>
+</live-example>
+<live-example title="Meter" text="For a measured value. The browser changes the colour when it gets too high." layout="stack">
+<label>Disk, half full <meter min="0" max="100" high="80" optimum="20" value="50">50 %</meter></label>
+<label>Disk, nearly full <meter min="0" max="100" high="80" optimum="20" value="93">93 %</meter></label>
+</live-example>
+<style>.demo :is(progress, meter) { display: block; width: 100%; margin-top: .4rem; }</style>
+</page-content>

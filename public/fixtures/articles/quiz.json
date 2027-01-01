@@ -1,0 +1,53 @@
+{
+ "title": "What belongs to a good chart?",
+ "summary": "Three questions; every answer says why.",
+ "source": "written for this example",
+ "contract": "assessment/1",
+ "pass": 2,
+ "questions": [
+  {
+   "id": "a",
+   "kind": "choice",
+   "points": 1,
+   "question": "Where does the axis of a bar chart begin?",
+   "answers": [
+    "At the smallest value",
+    "At zero",
+    "Where it looks best"
+   ],
+   "right": [
+    1
+   ],
+   "why": "The length of a bar is its value; a bar that is cut off shows a wrong one."
+  },
+  {
+   "id": "b",
+   "kind": "choice",
+   "points": 1,
+   "question": "How is a missing value shown?",
+   "answers": [
+    "As zero",
+    "Not at all",
+    "As missing"
+   ],
+   "right": [
+    2
+   ],
+   "why": "Zero is a result, and a gap without a word looks like a mistake."
+  },
+  {
+   "id": "c",
+   "kind": "choice",
+   "points": 1,
+   "question": "What tells two lines apart?",
+   "answers": [
+    "Their colour alone",
+    "Colour, dashes and signs"
+   ],
+   "right": [
+    1
+   ],
+   "why": "Not everybody sees the colours, and not every printer has them."
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="panel-table" data-host="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git graph in VS Code – cprima styleguide</title>
+<meta name="description" content="A history of commits with its lanes, as a view in VS Code. The commits are made up.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js" data-only="editor-panel commits"></script>
+<link rel="stylesheet" href="editor-host.css"> <!-- stands in for the editor: in VS Code these values come from the theme of the reader -->
+<style>
+  /* The view is as high as the window: the filter on top, and the rest scrolls. */
+  ui-commits { display: flex; flex-direction: column; height: 100vh; }
+  ui-commits .ui-commits-parts { flex: 1 1 0; min-height: 0; overflow: hidden auto; }
+  ui-commits .ui-commits-list { border-width: 0 0 1px; }
+  ui-commits .ui-commits-details { padding: 6px 8px; }
+  @media (max-height: 260px) { ui-commits .ui-commits-details { display: none; } }
+</style>
+</head>
+<body>
+<main data-region="main"><ui-commits src="../fixtures/data/git-history.json"></ui-commits></main>
+<script type="module">
+  const wanted = new URLSearchParams(location.search).get("host");
+  document.documentElement.dataset.host = ["light", "dark", "contrast"].includes(wanted) ? wanted : "light";
+  await customElements.whenDefined("ui-commits");
+  const view = document.querySelector("ui-commits");
+  const ready = () => { document.documentElement.dataset.ready = ""; };
+  if (view.dataset.state) ready(); else view.addEventListener("ui-view", ready, { once: true });
+</script>
+</body>
+</html>

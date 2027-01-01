@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made up. There is an input, and nothing is decided. -->
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="definitions" name="Day of return" namespace="urn:example:workshop">
+  <inputData id="day" name="Day">
+    <variable name="Day" typeRef="date"/>
+  </inputData>
+</definitions>

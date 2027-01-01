@@ -1,0 +1,37 @@
+{
+ "title": "How a text is published",
+ "summary": "Three steps lead to the reader; a text that is not clear goes back to the beginning.",
+ "source": "invented figures, made for this example",
+ "steps": [
+  {
+   "id": "draft",
+   "label": "Draft",
+   "note": "one person writes"
+  },
+  {
+   "id": "proof",
+   "label": "Proofreading",
+   "note": "another person reads"
+  },
+  {
+   "id": "approve",
+   "label": "Approval"
+  },
+  {
+   "id": "publish",
+   "label": "Published"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "approve",
+   "to": "publish",
+   "label": "if clear"
+  },
+  {
+   "from": "approve",
+   "to": "draft",
+   "label": "not clear: write again"
+  }
+ ]
+}

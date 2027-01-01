@@ -1,0 +1,78 @@
+{
+  "title": "Downloads of the week",
+  "summary": "stock-reader has overtaken table-reader; the numbers of one day are missing.",
+  "source": "invented figures",
+  "unit": "downloads each day",
+  "times": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "large": "stock-reader",
+  "rows": [
+    {
+      "name": "stock-reader",
+      "values": [
+        812,
+        840,
+        905,
+        1020,
+        1184,
+        1102,
+        1240
+      ]
+    },
+    {
+      "name": "table-reader",
+      "values": [
+        1100,
+        1094,
+        1080,
+        null,
+        1041,
+        990,
+        975
+      ]
+    },
+    {
+      "name": "label-letters",
+      "values": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "timeline-maker",
+      "values": [
+        210,
+        260,
+        190,
+        330,
+        280,
+        120,
+        118
+      ]
+    },
+    {
+      "name": "incident-card",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        12,
+        30,
+        41
+      ]
+    }
+  ]
+}

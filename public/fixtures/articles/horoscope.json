@@ -1,0 +1,80 @@
+{
+ "title": "The stars, in Latin",
+ "summary": "Twelve short entries. The texts are filler, like all horoscopes.",
+ "source": "a script with fixed seeds",
+ "lang": "la",
+ "entries": [
+  {
+   "sign": "Aries",
+   "from": "21 March",
+   "to": "20 April",
+   "text": "Hiems dulcis, domus lumen prope nox laetus ars sanus rarus amicus labor color. Hiems ver."
+  },
+  {
+   "sign": "Taurus",
+   "from": "21 April",
+   "to": "20 May",
+   "text": "Frater, post ludus vetus, fructus mensa ars copia vinum semper caelum. Limen longus mons, etiam."
+  },
+  {
+   "sign": "Gemini",
+   "from": "21 May",
+   "to": "21 June",
+   "text": "Frater orbis rosa senex post orbis ludus murus alius post rarus. Hortus rota ad prope."
+  },
+  {
+   "sign": "Cancer",
+   "from": "22 June",
+   "to": "22 July",
+   "text": "Fructus rosa etiam valde labor numerus clarus nomen. Quies scala probus dies vetus vix, homo."
+  },
+  {
+   "sign": "Leo",
+   "from": "23 July",
+   "to": "23 August",
+   "text": "Levis pes luna silva sicut iter pes numerus, primus fenestra saxum dulcis viridis. Collis color."
+  },
+  {
+   "sign": "Virgo",
+   "from": "24 August",
+   "to": "23 September",
+   "text": "Scala litus certus circa, certus planus semper dignus hiems locus gaudium campus. Bene clarus diu."
+  },
+  {
+   "sign": "Libra",
+   "from": "24 September",
+   "to": "23 October",
+   "text": "Lente ad iam ignis aqua, lumen collis pater viridis. Dies civis mare panis quies ordo."
+  },
+  {
+   "sign": "Scorpio",
+   "from": "24 October",
+   "to": "22 November",
+   "text": "Dies ignis usque urbs post circa opus cura. Celer nox frater sol lignum latus valde."
+  },
+  {
+   "sign": "Sagittarius",
+   "from": "23 November",
+   "to": "21 December",
+   "text": "Genus annus cura nam manus ad celer sol. Limen, iuxta urbs, dulcis brevis vacuus ruber."
+  },
+  {
+   "sign": "Capricorn",
+   "from": "22 December",
+   "to": "20 January",
+   "text": "Umbra tectum simplex fructus causa fructus luna ager mensis gravis planus color. Mons gaudium quercus."
+  },
+  {
+   "sign": "Aquarius",
+   "from": "21 January",
+   "to": "19 February",
+   "text": "Nubes ferrum carmen, atque manus primus pater semper lingua gradus. Terra nox tutus simplex atque."
+  },
+  {
+   "sign": "Pisces",
+   "from": "20 February",
+   "to": "20 March",
+   "text": "Unda probus, clarus diu homo, quies fons tamen limen pax alius vox numerus prope. Parvus."
+  }
+ ]
+}

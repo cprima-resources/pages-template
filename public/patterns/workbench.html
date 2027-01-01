@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="workbench">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench – cprima styleguide</title>
+<meta name="description" content="The layout workbench: edit HTML and CSS, see the result at once, and what is wrong with it.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<div class="ui-center">
+  <ui-toolbar data-region="toolbar" label="Workbench">
+    <label>Example <select data-ui="example"></select></label>
+    <button type="button" class="ui-button" data-ui-run><i class="fa-solid fa-play" aria-hidden="true"></i> Run</button>
+    <button type="button" class="ui-button" data-ui-reset><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Start again</button>
+    <button type="button" class="ui-button" data-ui-copy><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy the code</button>
+    <span class="ui-gap"></span>
+    <span>What you write stays in this browser. Nothing is sent anywhere.</span>
+  </ui-toolbar>
+  <wa-split-panel class="ui-split" orientation="vertical" primary="end" position-in-pixels="150" style="--min: 5rem; --max: 60%">
+    <main slot="start" id="main" data-region="main">
+      <h1 class="wa-visually-hidden">Workbench</h1>
+      <wa-split-panel class="ui-split" position="45" style="--min: 15rem; --max: 75%">
+        <div slot="start" class="ui-editors">
+          <label><span>HTML</span><textarea data-ui="html"></textarea></label>
+          <label><span>CSS</span><textarea data-ui="css"></textarea></label>
+        </div>
+        <iframe slot="end" data-ui="result" title="Result" sandbox="allow-scripts"></iframe>
+      </wa-split-panel>
+    </main>
+    <div slot="end" data-region="panel" class="ui-panel-parts">
+      <section data-ui="problems" class="ui-problems" aria-label="Diagnostics"></section>
+      <ui-console label="What happened"></ui-console>
+    </div>
+  </wa-split-panel>
+</div>
+
+<footer data-region="status"><ui-status live></ui-status></footer>
+
+<script type="module">
+  import { startWorkbench } from "ui";
+  startWorkbench({ examples: [
+    { title: "Card", html: `<wa-card>
+  <strong slot="header">Order 1042</strong>
+  <p>Chair, new seat. Ready on Friday.</p>
+  <wa-button slot="footer" variant="brand">Collect</wa-button>
+</wa-card>`, css: `wa-card {
+  max-width: 20rem;
+}` },
+    { title: "Brand bar", html: `<header>
+  <strong>White on the brand colour</strong>
+  <span>4.61 to 1: allowed for text of any size</span>
+</header>`, css: `header {
+  padding: 1rem;
+  background: var(--theme-brand);
+  color: var(--theme-on-brand);
+}
+strong {
+  display: block;
+  font-size: 1.4rem;
+}` },
+    { title: "With mistakes", html: `<section>
+  <h2>Loan of a plane</h2>
+  <img src="plane.png">
+  <p style="color: #c33">Back on Friday.
+</section>
+</div>`, css: `section {
+  background: var(--theme-paper);
+  border: 1px solid #999;
+}
+h2 { margin: 0;` },
+    { title: "Form", html: `<form>
+  <wa-input label="Name" required></wa-input>
+  <wa-slider label="Days" min="1" max="30" value="7"></wa-slider>
+  <wa-button type="reset" appearance="outlined">Start again</wa-button>
+</form>`, css: `form {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 24rem;
+}` },
+  ] });
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+ "title": "One advertisement",
+ "summary": "As little room as possible, and everything that is needed.",
+ "source": "an invented advertisement",
+ "groups": [
+  {
+   "title": "For sale",
+   "items": [
+    {
+     "title": "Workbench,",
+     "text": "beech, two vices, one of them stubborn.",
+     "price": "140",
+     "contact": "bench@example.com"
+    }
+   ]
+  }
+ ]
+}

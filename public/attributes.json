@@ -1,0 +1,3645 @@
+{
+ "source": "Descriptions from the component library, MIT licence: https://assets.cprima.net/webawesome/3.16.0/LICENSE.md",
+ "elements": {
+  "wa-accordion": [
+   {
+    "name": "mode",
+    "values": "single | single-collapsible | multiple",
+    "standard": "multiple",
+    "text": "Controls how items can be expanded."
+   },
+   {
+    "name": "icon-placement",
+    "values": "start | end",
+    "standard": "end",
+    "text": "The location of the expand/collapse icon in child items."
+   },
+   {
+    "name": "heading-level",
+    "values": "text",
+    "standard": "3",
+    "text": "The heading level for child item triggers (1–6), or \"none\" to omit the heading wrapper."
+   },
+   {
+    "name": "appearance",
+    "values": "filled | outlined | filled-outlined | plain",
+    "standard": "outlined",
+    "text": "The accordion's visual appearance."
+   }
+  ],
+  "wa-accordion-item": [
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The text label shown in the header."
+   },
+   {
+    "name": "expanded",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Expands the accordion item."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the accordion item so it can't be toggled."
+   }
+  ],
+  "wa-ambiance": [
+   {
+    "name": "recolor",
+    "values": "brand",
+    "standard": "",
+    "text": "Set to brand to recolor brand components, focus rings, links, and form controls inside with the image's accent color."
+   }
+  ],
+  "wa-animated-image": [
+   {
+    "name": "src",
+    "values": "text",
+    "standard": "",
+    "text": "The path to the image to load."
+   },
+   {
+    "name": "alt",
+    "values": "text",
+    "standard": "",
+    "text": "A description of the image used by assistive devices."
+   },
+   {
+    "name": "play",
+    "values": "on / off",
+    "standard": "",
+    "text": "Plays the animation."
+   }
+  ],
+  "wa-animation": [
+   {
+    "name": "play",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Plays the animation."
+   },
+   {
+    "name": "delay",
+    "values": "number",
+    "standard": "0",
+    "text": "The number of milliseconds to delay the start of the animation."
+   },
+   {
+    "name": "direction",
+    "values": "text",
+    "standard": "normal",
+    "text": "Determines the direction of playback as well as the behavior when reaching the end of an iteration."
+   },
+   {
+    "name": "duration",
+    "values": "number",
+    "standard": "1000",
+    "text": "The number of milliseconds each iteration of the animation takes to complete."
+   },
+   {
+    "name": "easing",
+    "values": "text",
+    "standard": "linear",
+    "text": "The easing function to use for the animation."
+   },
+   {
+    "name": "end-delay",
+    "values": "number",
+    "standard": "0",
+    "text": "The number of milliseconds to delay after the active period of an animation sequence."
+   },
+   {
+    "name": "fill",
+    "values": "text",
+    "standard": "auto",
+    "text": "Sets how the animation applies styles to its target before and after its execution."
+   },
+   {
+    "name": "iterations",
+    "values": "number",
+    "standard": "Infinity",
+    "text": "The number of iterations to run before the animation completes."
+   },
+   {
+    "name": "iteration-start",
+    "values": "number",
+    "standard": "0",
+    "text": "The offset at which to start the animation, usually between 0 (start) and 1 (end)."
+   },
+   {
+    "name": "playback-rate",
+    "values": "number",
+    "standard": "1",
+    "text": "Sets the animation's playback rate."
+   }
+  ],
+  "wa-avatar": [
+   {
+    "name": "image",
+    "values": "text",
+    "standard": "",
+    "text": "The image source to use for the avatar."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A label to use to describe the avatar to assistive devices."
+   },
+   {
+    "name": "initials",
+    "values": "text",
+    "standard": "",
+    "text": "Initials to use as a fallback when no image is available (1-2 characters max recommended)."
+   },
+   {
+    "name": "loading",
+    "values": "eager | lazy",
+    "standard": "eager",
+    "text": "Indicates how the browser should load the image."
+   },
+   {
+    "name": "shape",
+    "values": "circle | square | rounded",
+    "standard": "circle",
+    "text": "The shape of the avatar."
+   }
+  ],
+  "wa-badge": [
+   {
+    "name": "variant",
+    "values": "brand | neutral | success | warning | danger",
+    "standard": "brand",
+    "text": "The badge's theme variant."
+   },
+   {
+    "name": "appearance",
+    "values": "accent | filled | outlined | filled-outlined",
+    "standard": "accent",
+    "text": "The badge's visual appearance."
+   },
+   {
+    "name": "pill",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws a pill-style badge with rounded edges."
+   },
+   {
+    "name": "attention",
+    "values": "none | pulse | bounce",
+    "standard": "none",
+    "text": "Adds an animation to draw attention to the badge."
+   }
+  ],
+  "wa-breadcrumb": [
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The label to use for the breadcrumb control."
+   }
+  ],
+  "wa-breadcrumb-item": [
+   {
+    "name": "href",
+    "values": "text",
+    "standard": "",
+    "text": "Optional URL to direct the user to when the breadcrumb item is activated."
+   },
+   {
+    "name": "target",
+    "values": "_blank | _parent | _self | _top",
+    "standard": "",
+    "text": "Tells the browser where to open the link."
+   },
+   {
+    "name": "rel",
+    "values": "text",
+    "standard": "noreferrer noopener",
+    "text": "The rel attribute to use on the link."
+   }
+  ],
+  "wa-button": [
+   {
+    "name": "variant",
+    "values": "neutral | brand | success | warning | danger",
+    "standard": "neutral",
+    "text": "The button's theme variant."
+   },
+   {
+    "name": "appearance",
+    "values": "accent | filled | outlined | filled-outlined | plain",
+    "standard": "accent",
+    "text": "The button's visual appearance."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The button's size."
+   },
+   {
+    "name": "with-caret",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws the button with a caret."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the button."
+   },
+   {
+    "name": "loading",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws the button in a loading state."
+   },
+   {
+    "name": "pill",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws a pill-style button with rounded edges."
+   },
+   {
+    "name": "type",
+    "values": "button | submit | reset",
+    "standard": "button",
+    "text": "The type of button."
+   },
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The value of the button, submitted as a pair with the button's name as part of the form data, but only when this button is the submitter."
+   },
+   {
+    "name": "href",
+    "values": "text",
+    "standard": "",
+    "text": "When set, the underlying button will be rendered as an <a> with this href instead of a <button>."
+   },
+   {
+    "name": "target",
+    "values": "_blank | _parent | _self | _top",
+    "standard": "",
+    "text": "Tells the browser where to open the link."
+   },
+   {
+    "name": "rel",
+    "values": "text",
+    "standard": "",
+    "text": "When using href, this attribute will map to the underlying link's rel attribute."
+   },
+   {
+    "name": "download",
+    "values": "text",
+    "standard": "",
+    "text": "Tells the browser to download the linked file as this filename."
+   },
+   {
+    "name": "formaction",
+    "values": "text",
+    "standard": "",
+    "text": "Used to override the form owner's action attribute."
+   },
+   {
+    "name": "formenctype",
+    "values": "application/x-www-form-urlencoded | multipart/form-data | text/plain",
+    "standard": "",
+    "text": "Used to override the form owner's enctype attribute."
+   },
+   {
+    "name": "formmethod",
+    "values": "post | get",
+    "standard": "",
+    "text": "Used to override the form owner's method attribute."
+   },
+   {
+    "name": "formnovalidate",
+    "values": "on / off",
+    "standard": "",
+    "text": "Used to override the form owner's novalidate attribute."
+   },
+   {
+    "name": "formtarget",
+    "values": "_self | _blank | _parent | _top",
+    "standard": "",
+    "text": "Used to override the form owner's target attribute."
+   }
+  ],
+  "wa-button-group": [
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A label to use for the button group."
+   },
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical",
+    "standard": "horizontal",
+    "text": "The button group's orientation."
+   }
+  ],
+  "wa-callout": [
+   {
+    "name": "variant",
+    "values": "brand | neutral | success | warning | danger",
+    "standard": "brand",
+    "text": "The callout's theme variant."
+   },
+   {
+    "name": "appearance",
+    "values": "accent | filled | outlined | plain | filled-outlined",
+    "standard": "",
+    "text": "The callout's visual appearance."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The callout's size."
+   }
+  ],
+  "wa-card": [
+   {
+    "name": "appearance",
+    "values": "accent | filled | outlined | filled-outlined | plain",
+    "standard": "outlined",
+    "text": "The card's visual appearance."
+   },
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical",
+    "standard": "vertical",
+    "text": "The card's orientation."
+   }
+  ],
+  "wa-carousel": [
+   {
+    "name": "loop",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When set, allows the user to navigate the carousel in the same direction indefinitely."
+   },
+   {
+    "name": "navigation",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When set, show the carousel's navigation."
+   },
+   {
+    "name": "pagination",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When set, show the carousel's pagination indicators."
+   },
+   {
+    "name": "autoplay",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When set, the slides will scroll automatically when the user is not interacting with them."
+   },
+   {
+    "name": "autoplay-interval",
+    "values": "number",
+    "standard": "3000",
+    "text": "Specifies the amount of time, in milliseconds, between each automatic scroll."
+   },
+   {
+    "name": "slides-per-page",
+    "values": "number",
+    "standard": "1",
+    "text": "Specifies how many slides should be shown at a given time."
+   },
+   {
+    "name": "slides-per-move",
+    "values": "number",
+    "standard": "1",
+    "text": "Specifies the number of slides the carousel will advance when scrolling, useful when specifying a slides-per-page greater than one."
+   },
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical",
+    "standard": "horizontal",
+    "text": "Specifies the orientation in which the carousel will lay out."
+   },
+   {
+    "name": "mouse-dragging",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When set, it is possible to scroll through the slides by dragging them with the mouse."
+   }
+  ],
+  "wa-carousel-item": [],
+  "wa-checkbox": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The value of the checkbox, submitted as a name/value pair with form data."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The checkbox's size."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the checkbox."
+   },
+   {
+    "name": "indeterminate",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws the checkbox in an indeterminate state."
+   },
+   {
+    "name": "checked",
+    "values": "on / off",
+    "standard": "",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the checkbox a required field."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The checkbox's hint."
+   }
+  ],
+  "wa-checkbox-group": [
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The checkbox group's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The checkbox group's hint."
+   },
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical",
+    "standard": "vertical",
+    "text": "The orientation in which to show grouped checkboxes."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "",
+    "text": "The group's size."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates that at least one option should be selected."
+   }
+  ],
+  "wa-code-highlighter": [
+   {
+    "name": "code",
+    "values": "text",
+    "standard": "",
+    "text": "The code to display."
+   },
+   {
+    "name": "language",
+    "values": "text",
+    "standard": "",
+    "text": "The language of the code, e.g. html, css, js, or python."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "An accessible label for the code region."
+   },
+   {
+    "name": "without-copy",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Removes the copy button."
+   },
+   {
+    "name": "without-dedent",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Preserves slotted code exactly as written instead of dedenting it, like a <pre> element."
+   },
+   {
+    "name": "wrap",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Wraps long lines instead of scrolling horizontally."
+   }
+  ],
+  "wa-color-picker": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The color picker's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The color picker's hint."
+   },
+   {
+    "name": "format",
+    "values": "hex | rgb | hsl | hsv",
+    "standard": "hex",
+    "text": "The format to use."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "Determines the size of the color picker's trigger."
+   },
+   {
+    "name": "placement",
+    "values": "top | top-start | top-end | bottom | bottom-start | bottom-end | right | right-start | right-end | left | left-start | left-end",
+    "standard": "bottom-start",
+    "text": "The preferred placement of the color picker's popup."
+   },
+   {
+    "name": "without-format-toggle",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Removes the button that lets users toggle between format."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the color picker."
+   },
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates whether or not the popup is open."
+   },
+   {
+    "name": "opacity",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Shows the opacity slider."
+   },
+   {
+    "name": "uppercase",
+    "values": "on / off",
+    "standard": "false",
+    "text": "By default, values are lowercase."
+   },
+   {
+    "name": "swatches",
+    "values": "text",
+    "standard": "",
+    "text": "One or more predefined color swatches to display as presets in the color picker."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the color picker a required field."
+   }
+  ],
+  "wa-comparison": [
+   {
+    "name": "position",
+    "values": "number",
+    "standard": "50",
+    "text": "The position of the divider as a percentage."
+   }
+  ],
+  "wa-copy-button": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The text value to copy."
+   },
+   {
+    "name": "from",
+    "values": "text",
+    "standard": "",
+    "text": "An id that references an element in the same document from which data will be copied."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the copy button."
+   },
+   {
+    "name": "copy-label",
+    "values": "text",
+    "standard": "",
+    "text": "A custom label to use as the accessible name and tooltip text in the default copy state."
+   },
+   {
+    "name": "success-label",
+    "values": "text",
+    "standard": "",
+    "text": "A custom label to show in the tooltip after copying."
+   },
+   {
+    "name": "error-label",
+    "values": "text",
+    "standard": "",
+    "text": "A custom label to show in the tooltip when a copy error occurs."
+   },
+   {
+    "name": "feedback-duration",
+    "values": "number",
+    "standard": "1000",
+    "text": "The length of time to show feedback before restoring the default trigger."
+   },
+   {
+    "name": "tooltip-placement",
+    "values": "top | right | bottom | left",
+    "standard": "top",
+    "text": "The preferred placement of the tooltip."
+   },
+   {
+    "name": "tooltip",
+    "values": "full | copy | none",
+    "standard": "full",
+    "text": "Controls the built-in tooltip."
+   }
+  ],
+  "wa-counter": [
+   {
+    "name": "date",
+    "values": "text",
+    "standard": "",
+    "text": "The date to count down to, or up from."
+   },
+   {
+    "name": "duration",
+    "values": "number",
+    "standard": "",
+    "text": "The number of milliseconds to count down from, starting when the counter is added to the page."
+   },
+   {
+    "name": "direction",
+    "values": "down | up",
+    "standard": "down",
+    "text": "The direction to count."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A label that describes the counter to assistive devices."
+   },
+   {
+    "name": "largest-unit",
+    "values": "text",
+    "standard": "days",
+    "text": "The largest unit to show."
+   },
+   {
+    "name": "smallest-unit",
+    "values": "text",
+    "standard": "seconds",
+    "text": "The smallest unit to show."
+   },
+   {
+    "name": "format",
+    "values": "long | short | narrow",
+    "standard": "long",
+    "text": "The formatting style of the unit labels."
+   },
+   {
+    "name": "without-labels",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Hides the unit labels."
+   },
+   {
+    "name": "delimiter",
+    "values": "text",
+    "standard": "",
+    "text": "Text to show between units, such as :."
+   },
+   {
+    "name": "paused",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Pauses the counter."
+   }
+  ],
+  "wa-details": [
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates whether or not the details is open."
+   },
+   {
+    "name": "summary",
+    "values": "text",
+    "standard": "",
+    "text": "The summary to show in the header."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the details so it can't be toggled."
+   },
+   {
+    "name": "appearance",
+    "values": "filled | outlined | filled-outlined | plain",
+    "standard": "outlined",
+    "text": "The element's visual appearance."
+   },
+   {
+    "name": "icon-placement",
+    "values": "start | end",
+    "standard": "end",
+    "text": "The location of the expand/collapse icon."
+   }
+  ],
+  "wa-dialog": [
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates whether or not the dialog is open."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The dialog's label as displayed in the header."
+   },
+   {
+    "name": "without-header",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the header."
+   },
+   {
+    "name": "light-dismiss",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When enabled, the dialog will be closed when the user clicks outside of it."
+   }
+  ],
+  "wa-divider": [
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical",
+    "standard": "horizontal",
+    "text": "Sets the divider's orientation."
+   },
+   {
+    "name": "label-placement",
+    "values": "start | center | end",
+    "standard": "center",
+    "text": "Where the label sits along the divider."
+   }
+  ],
+  "wa-drawer": [
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates whether or not the drawer is open."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The drawer's label as displayed in the header."
+   },
+   {
+    "name": "placement",
+    "values": "top | end | bottom | start",
+    "standard": "end",
+    "text": "The direction from which the drawer will open."
+   },
+   {
+    "name": "without-header",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the header."
+   },
+   {
+    "name": "light-dismiss",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When enabled, the drawer will be closed when the user clicks outside of it."
+   }
+  ],
+  "wa-dropdown": [
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Opens or closes the dropdown."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The dropdown's size."
+   },
+   {
+    "name": "placement",
+    "values": "top | top-start | top-end | bottom | bottom-start | bottom-end | right | right-start | right-end | left | left-start | left-end",
+    "standard": "bottom-start",
+    "text": "The placement of the dropdown menu in reference to the trigger."
+   },
+   {
+    "name": "distance",
+    "values": "number",
+    "standard": "0",
+    "text": "The distance of the dropdown menu from its trigger."
+   },
+   {
+    "name": "skidding",
+    "values": "number",
+    "standard": "0",
+    "text": "The offset of the dropdown menu along its trigger."
+   }
+  ],
+  "wa-dropdown-item": [
+   {
+    "name": "variant",
+    "values": "danger | default",
+    "standard": "default",
+    "text": "The type of menu item to render."
+   },
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "An optional value for the menu item."
+   },
+   {
+    "name": "type",
+    "values": "normal | checkbox",
+    "standard": "normal",
+    "text": "Set to checkbox to make the item a checkbox."
+   },
+   {
+    "name": "checked",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Set to true to check the dropdown item."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the dropdown item."
+   },
+   {
+    "name": "submenuOpen",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Whether the submenu is currently open."
+   },
+   {
+    "name": "href",
+    "values": "text",
+    "standard": "",
+    "text": "When set, selecting the item will navigate to this URL."
+   },
+   {
+    "name": "target",
+    "values": "_blank | _parent | _self | _top",
+    "standard": "",
+    "text": "Tells the browser where to open the link."
+   },
+   {
+    "name": "rel",
+    "values": "text",
+    "standard": "",
+    "text": "When using href, this attribute will map to the underlying link's rel attribute."
+   },
+   {
+    "name": "download",
+    "values": "text",
+    "standard": "",
+    "text": "Tells the browser to download the linked file as this filename."
+   }
+  ],
+  "wa-format-bytes": [
+   {
+    "name": "value",
+    "values": "number",
+    "standard": "0",
+    "text": "The number to format in bytes."
+   },
+   {
+    "name": "unit",
+    "values": "byte | bit",
+    "standard": "byte",
+    "text": "The type of unit to display."
+   },
+   {
+    "name": "display",
+    "values": "long | short | narrow",
+    "standard": "short",
+    "text": "Determines how to display the result, e.g. \"100 bytes\", \"100 b\", or \"100b\"."
+   }
+  ],
+  "wa-format-date": [
+   {
+    "name": "date",
+    "values": "text",
+    "standard": "new Date()",
+    "text": "The date/time to format."
+   },
+   {
+    "name": "weekday",
+    "values": "narrow | short | long",
+    "standard": "",
+    "text": "The format for displaying the weekday."
+   },
+   {
+    "name": "era",
+    "values": "narrow | short | long",
+    "standard": "",
+    "text": "The format for displaying the era."
+   },
+   {
+    "name": "year",
+    "values": "numeric | 2-digit",
+    "standard": "",
+    "text": "The format for displaying the year."
+   },
+   {
+    "name": "month",
+    "values": "numeric | 2-digit | narrow | short | long",
+    "standard": "",
+    "text": "The format for displaying the month."
+   },
+   {
+    "name": "day",
+    "values": "numeric | 2-digit",
+    "standard": "",
+    "text": "The format for displaying the day."
+   },
+   {
+    "name": "hour",
+    "values": "numeric | 2-digit",
+    "standard": "",
+    "text": "The format for displaying the hour."
+   },
+   {
+    "name": "minute",
+    "values": "numeric | 2-digit",
+    "standard": "",
+    "text": "The format for displaying the minute."
+   },
+   {
+    "name": "second",
+    "values": "numeric | 2-digit",
+    "standard": "",
+    "text": "The format for displaying the second."
+   },
+   {
+    "name": "time-zone-name",
+    "values": "short | long",
+    "standard": "",
+    "text": "The format for displaying the time."
+   },
+   {
+    "name": "time-zone",
+    "values": "text",
+    "standard": "",
+    "text": "The time zone to express the time in."
+   },
+   {
+    "name": "hour-format",
+    "values": "auto | 12 | 24",
+    "standard": "auto",
+    "text": "The format for displaying the hour."
+   }
+  ],
+  "wa-format-number": [
+   {
+    "name": "value",
+    "values": "number",
+    "standard": "0",
+    "text": "The number to format."
+   },
+   {
+    "name": "type",
+    "values": "currency | decimal | percent",
+    "standard": "decimal",
+    "text": "The formatting style to use."
+   },
+   {
+    "name": "without-grouping",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Turns off grouping separators."
+   },
+   {
+    "name": "currency",
+    "values": "text",
+    "standard": "USD",
+    "text": "The ISO 4217 currency code to use when formatting."
+   },
+   {
+    "name": "currency-display",
+    "values": "symbol | narrowSymbol | code | name",
+    "standard": "symbol",
+    "text": "How to display the currency."
+   },
+   {
+    "name": "minimum-integer-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The minimum number of integer digits to use."
+   },
+   {
+    "name": "minimum-fraction-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The minimum number of fraction digits to use."
+   },
+   {
+    "name": "maximum-fraction-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The maximum number of fraction digits to use."
+   },
+   {
+    "name": "minimum-significant-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The minimum number of significant digits to use."
+   },
+   {
+    "name": "maximum-significant-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The maximum number of significant digits to use,."
+   }
+  ],
+  "wa-icon": [
+   {
+    "name": "family",
+    "values": "text",
+    "standard": "",
+    "text": "The family of icons to choose from."
+   },
+   {
+    "name": "variant",
+    "values": "text",
+    "standard": "",
+    "text": "The name of the icon's variant."
+   },
+   {
+    "name": "canvas",
+    "values": "text",
+    "standard": "",
+    "text": "Sets the icon canvas — the box the icon is centered within."
+   },
+   {
+    "name": "auto-width",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Sets the width of the icon to match the cropped SVG viewBox."
+   },
+   {
+    "name": "swap-opacity",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Swaps the opacity of duotone icons."
+   },
+   {
+    "name": "src",
+    "values": "text",
+    "standard": "",
+    "text": "An external URL of an SVG file."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "An alternate description to use for assistive devices."
+   },
+   {
+    "name": "library",
+    "values": "text",
+    "standard": "default",
+    "text": "The name of a registered custom icon library."
+   },
+   {
+    "name": "rotate",
+    "values": "number",
+    "standard": "0",
+    "text": "Sets the rotation degree of the icon"
+   },
+   {
+    "name": "flip",
+    "values": "x | y | both",
+    "standard": "",
+    "text": "Sets the flip direction of the icon along the 'x' (horizontal), 'y' (vertical), or 'both' axes."
+   },
+   {
+    "name": "animation",
+    "values": "text",
+    "standard": "",
+    "text": "Sets the animation for the icon"
+   }
+  ],
+  "wa-include": [
+   {
+    "name": "src",
+    "values": "text",
+    "standard": "",
+    "text": "The location of the content to include."
+   },
+   {
+    "name": "mode",
+    "values": "cors | no-cors | same-origin",
+    "standard": "cors",
+    "text": "The fetch mode to use."
+   },
+   {
+    "name": "allow-scripts",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Allows included scripts to be executed."
+   },
+   {
+    "name": "without-fragment",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Includes the whole fetched file and ignores the hash in src."
+   }
+  ],
+  "wa-input": [
+   {
+    "name": "type",
+    "values": "date | datetime-local | email | number | password | search | tel | text | time | url",
+    "standard": "text",
+    "text": "The type of input."
+   },
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The input's size."
+   },
+   {
+    "name": "appearance",
+    "values": "filled | outlined | filled-outlined",
+    "standard": "outlined",
+    "text": "The input's visual appearance."
+   },
+   {
+    "name": "pill",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws a pill-style input with rounded edges."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The input's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The input's hint."
+   },
+   {
+    "name": "with-clear",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Adds a clear button when the input is not empty."
+   },
+   {
+    "name": "placeholder",
+    "values": "text",
+    "standard": "",
+    "text": "Placeholder text to show as a hint when the input is empty."
+   },
+   {
+    "name": "readonly",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the input readonly."
+   },
+   {
+    "name": "password-toggle",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Adds a button to toggle the password's visibility."
+   },
+   {
+    "name": "password-visible",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Determines whether or not the password is currently visible."
+   },
+   {
+    "name": "without-spin-buttons",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Hides the browser's built-in increment/decrement spin buttons for number inputs."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the input a required field."
+   },
+   {
+    "name": "pattern",
+    "values": "text",
+    "standard": "",
+    "text": "A regular expression pattern to validate input against."
+   },
+   {
+    "name": "minlength",
+    "values": "number",
+    "standard": "",
+    "text": "The minimum length of input that will be considered valid."
+   },
+   {
+    "name": "maxlength",
+    "values": "number",
+    "standard": "",
+    "text": "The maximum length of input that will be considered valid."
+   },
+   {
+    "name": "min",
+    "values": "number",
+    "standard": "",
+    "text": "The input's minimum value."
+   },
+   {
+    "name": "max",
+    "values": "number",
+    "standard": "",
+    "text": "The input's maximum value."
+   },
+   {
+    "name": "step",
+    "values": "any",
+    "standard": "",
+    "text": "Specifies the granularity that the value must adhere to, or the special value any which means no stepping is implied, allowing any numeric value."
+   },
+   {
+    "name": "autocapitalize",
+    "values": "off | none | on | sentences | words | characters",
+    "standard": "",
+    "text": "Controls whether and how text input is automatically capitalized as it is entered by the user."
+   },
+   {
+    "name": "autocorrect",
+    "values": "on / off",
+    "standard": "",
+    "text": "Indicates whether the browser's autocorrect feature is on or off."
+   },
+   {
+    "name": "autocomplete",
+    "values": "text",
+    "standard": "",
+    "text": "Specifies what permission the browser has to provide assistance in filling out form field values."
+   },
+   {
+    "name": "autofocus",
+    "values": "on / off",
+    "standard": "",
+    "text": "Indicates that the input should receive focus on page load."
+   },
+   {
+    "name": "enterkeyhint",
+    "values": "enter | done | go | next | previous | search | send",
+    "standard": "",
+    "text": "Used to customize the label or icon of the Enter key on virtual keyboards."
+   },
+   {
+    "name": "spellcheck",
+    "values": "on / off",
+    "standard": "true",
+    "text": "Enables spell checking on the input."
+   },
+   {
+    "name": "inputmode",
+    "values": "none | text | decimal | numeric | tel | search | email | url",
+    "standard": "",
+    "text": "Tells the browser what type of data will be entered by the user, allowing it to display the appropriate virtual keyboard on supportive devices."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the form control."
+   }
+  ],
+  "wa-intersection-observer": [
+   {
+    "name": "root",
+    "values": "text",
+    "standard": "",
+    "text": "Element ID to define the viewport boundaries for tracked targets."
+   },
+   {
+    "name": "root-margin",
+    "values": "text",
+    "standard": "0px",
+    "text": "Offset space around the root boundary."
+   },
+   {
+    "name": "threshold",
+    "values": "text",
+    "standard": "0",
+    "text": "One or more space-separated values representing visibility percentages that trigger the observer callback."
+   },
+   {
+    "name": "intersect-class",
+    "values": "text",
+    "standard": "",
+    "text": "CSS class applied to elements during intersection."
+   },
+   {
+    "name": "once",
+    "values": "on / off",
+    "standard": "false",
+    "text": "If enabled, observation ceases after initial intersection."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Deactivates the intersection observer functionality."
+   }
+  ],
+  "wa-known-date": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The default value used for form reset."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the known date."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the known date required for form submission."
+   },
+   {
+    "name": "readonly",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the fields non-editable."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The known date's size."
+   },
+   {
+    "name": "appearance",
+    "values": "text",
+    "standard": "outlined",
+    "text": "The known date's visual appearance."
+   },
+   {
+    "name": "pill",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws pill-style fields with rounded edges."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The known date's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The known date's hint."
+   },
+   {
+    "name": "autocomplete",
+    "values": "text",
+    "standard": "",
+    "text": "Browser autofill family."
+   },
+   {
+    "name": "min",
+    "values": "text",
+    "standard": "",
+    "text": "Earliest selectable date as YYYY-MM-DD."
+   },
+   {
+    "name": "max",
+    "values": "text",
+    "standard": "",
+    "text": "Latest selectable date as YYYY-MM-DD."
+   },
+   {
+    "name": "locale",
+    "values": "text",
+    "standard": "",
+    "text": "BCP-47 locale override."
+   }
+  ],
+  "wa-lightbox": [
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates whether or not the lightbox is open."
+   },
+   {
+    "name": "index",
+    "values": "number",
+    "standard": "0",
+    "text": "The zero-based index of the current item."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A label that describes the lightbox to assistive devices, e.g. \"Vacation photos\"."
+   },
+   {
+    "name": "loop",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Wraps around when navigating past the first or last item with the buttons or the keyboard."
+   },
+   {
+    "name": "with-thumbnails",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Shows a strip of thumbnails for jumping between items."
+   },
+   {
+    "name": "without-navigation",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Hides the previous and next buttons."
+   },
+   {
+    "name": "without-counter",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Hides the counter that shows the current item's position."
+   },
+   {
+    "name": "without-zoom",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables zooming and removes the zoom button."
+   }
+  ],
+  "wa-lightbox-item": [
+   {
+    "name": "type",
+    "values": "image | video",
+    "standard": "image",
+    "text": "The kind of media the item shows in the lightbox."
+   },
+   {
+    "name": "src",
+    "values": "text",
+    "standard": "",
+    "text": "The URL of the full-size image or video."
+   },
+   {
+    "name": "srcset",
+    "values": "text",
+    "standard": "",
+    "text": "A set of image sources for the full-size image, in the same format as the <img> srcset attribute."
+   },
+   {
+    "name": "sizes",
+    "values": "text",
+    "standard": "",
+    "text": "The sizes to use with srcset."
+   },
+   {
+    "name": "alt",
+    "values": "text",
+    "standard": "",
+    "text": "Alternative text for the full-size media."
+   },
+   {
+    "name": "caption",
+    "values": "text",
+    "standard": "",
+    "text": "A plain text caption to show with the item in the lightbox."
+   },
+   {
+    "name": "thumbnail",
+    "values": "text",
+    "standard": "",
+    "text": "The URL of a thumbnail to use in the lightbox's thumbnail strip and as a placeholder while the full-size media loads."
+   },
+   {
+    "name": "width",
+    "values": "number",
+    "standard": "",
+    "text": "The intrinsic width of the full-size media in pixels."
+   },
+   {
+    "name": "height",
+    "values": "number",
+    "standard": "",
+    "text": "The intrinsic height of the full-size media in pixels."
+   }
+  ],
+  "wa-markdown": [
+   {
+    "name": "tab-size",
+    "values": "number",
+    "standard": "4",
+    "text": "The tab stop width used when converting leading tabs to spaces during whitespace normalization."
+   }
+  ],
+  "wa-mutation-observer": [
+   {
+    "name": "attr",
+    "values": "text",
+    "standard": "",
+    "text": "Watches for changes to attributes."
+   },
+   {
+    "name": "attr-old-value",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates whether or not the attribute's previous value should be recorded when monitoring changes."
+   },
+   {
+    "name": "char-data",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Watches for changes to the character data contained within the node."
+   },
+   {
+    "name": "char-data-old-value",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates whether or not the previous value of the node's text should be recorded."
+   },
+   {
+    "name": "child-list",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Watches for the addition or removal of new child nodes."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the observer."
+   }
+  ],
+  "wa-number-input": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The input's size."
+   },
+   {
+    "name": "appearance",
+    "values": "filled | outlined | filled-outlined",
+    "standard": "outlined",
+    "text": "The input's visual appearance."
+   },
+   {
+    "name": "pill",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws a pill-style input with rounded edges."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The input's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The input's hint."
+   },
+   {
+    "name": "placeholder",
+    "values": "text",
+    "standard": "",
+    "text": "Placeholder text to show as a hint when the input is empty."
+   },
+   {
+    "name": "readonly",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the input readonly."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the input a required field."
+   },
+   {
+    "name": "min",
+    "values": "number",
+    "standard": "",
+    "text": "The input's minimum value."
+   },
+   {
+    "name": "max",
+    "values": "number",
+    "standard": "",
+    "text": "The input's maximum value."
+   },
+   {
+    "name": "step",
+    "values": "any",
+    "standard": "1",
+    "text": "Specifies the granularity that the value must adhere to, or the special value any which means no stepping is implied, allowing any numeric value."
+   },
+   {
+    "name": "without-steppers",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Hides the increment/decrement stepper buttons."
+   },
+   {
+    "name": "autocomplete",
+    "values": "text",
+    "standard": "",
+    "text": "Specifies what permission the browser has to provide assistance in filling out form field values."
+   },
+   {
+    "name": "autofocus",
+    "values": "on / off",
+    "standard": "",
+    "text": "Indicates that the input should receive focus on page load."
+   },
+   {
+    "name": "enterkeyhint",
+    "values": "enter | done | go | next | previous | search | send",
+    "standard": "",
+    "text": "Used to customize the label or icon of the Enter key on virtual keyboards."
+   },
+   {
+    "name": "inputmode",
+    "values": "numeric | decimal",
+    "standard": "numeric",
+    "text": "Tells the browser what type of data will be entered by the user, allowing it to display the appropriate virtual keyboard on supportive devices."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the form control."
+   }
+  ],
+  "wa-number-ticker": [
+   {
+    "name": "value",
+    "values": "number",
+    "standard": "0",
+    "text": "The number to count to."
+   },
+   {
+    "name": "start-value",
+    "values": "number",
+    "standard": "0",
+    "text": "The number to count from on the first run and when restart() is called."
+   },
+   {
+    "name": "duration",
+    "values": "number",
+    "standard": "2000",
+    "text": "The longest a count can take, in milliseconds."
+   },
+   {
+    "name": "delay",
+    "values": "number",
+    "standard": "0",
+    "text": "The number of milliseconds to wait before counting from the start value."
+   },
+   {
+    "name": "easing",
+    "values": "text",
+    "standard": "",
+    "text": "The easing function to use for counting."
+   },
+   {
+    "name": "eager",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Starts counting right away instead of waiting until the ticker scrolls into view."
+   },
+   {
+    "name": "type",
+    "values": "currency | decimal | percent",
+    "standard": "decimal",
+    "text": "The formatting style to use."
+   },
+   {
+    "name": "without-grouping",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Turns off grouping separators."
+   },
+   {
+    "name": "currency",
+    "values": "text",
+    "standard": "USD",
+    "text": "The ISO 4217 currency code to use when formatting."
+   },
+   {
+    "name": "currency-display",
+    "values": "symbol | narrowSymbol | code | name",
+    "standard": "symbol",
+    "text": "How to display the currency."
+   },
+   {
+    "name": "minimum-integer-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The minimum number of integer digits to use."
+   },
+   {
+    "name": "minimum-fraction-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The minimum number of fraction digits to use."
+   },
+   {
+    "name": "maximum-fraction-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The maximum number of fraction digits to use."
+   },
+   {
+    "name": "minimum-significant-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The minimum number of significant digits to use."
+   },
+   {
+    "name": "maximum-significant-digits",
+    "values": "number",
+    "standard": "",
+    "text": "The maximum number of significant digits to use."
+   }
+  ],
+  "wa-option": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The option's value."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws the option in a disabled state, preventing selection."
+   },
+   {
+    "name": "selected",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Selects an option initially."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The option’s plain text label."
+   }
+  ],
+  "wa-otp-input": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The default value."
+   },
+   {
+    "name": "length",
+    "values": "number",
+    "standard": "6",
+    "text": "Number of character segments to display."
+   },
+   {
+    "name": "appearance",
+    "values": "outlined | filled | filled-outlined | contained",
+    "standard": "outlined",
+    "text": "Visual appearance of the segments."
+   },
+   {
+    "name": "type",
+    "values": "numeric | alpha | alphanumeric",
+    "standard": "numeric",
+    "text": "Allowed character class."
+   },
+   {
+    "name": "mask",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When true, entered characters are displayed as --mask-char instead of their real value."
+   },
+   {
+    "name": "case",
+    "values": "preserve | upper | lower",
+    "standard": "preserve",
+    "text": "Case transformation applied to entered characters."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The size of each segment."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A label shown above the segments."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "Hint text shown below the segments."
+   },
+   {
+    "name": "format",
+    "values": "text",
+    "standard": "",
+    "text": "Segment format string using # as a segment placeholder and any other character as a literal separator."
+   },
+   {
+    "name": "autocomplete",
+    "values": "text",
+    "standard": "one-time-code",
+    "text": "The autocomplete attribute forwarded to the underlying input."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the field required."
+   },
+   {
+    "name": "readonly",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the field readonly — the value displays but cannot be edited by the user."
+   },
+   {
+    "name": "autosubmit",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When true, the form is submitted automatically once all segments are filled."
+   },
+   {
+    "name": "autofocus",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Automatically focuses the field when the page loads."
+   },
+   {
+    "name": "with-mask",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When true, empty segments show --mask-char as a hint instead of appearing blank, similar to how a password field communicates its expected length before anything is typed."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the form control."
+   }
+  ],
+  "wa-page": [
+   {
+    "name": "nonce",
+    "values": "text",
+    "standard": "",
+    "text": "Sets a nonce for the injected <style> tag used for handling media queries."
+   },
+   {
+    "name": "nav-open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Whether or not the navigation drawer is open."
+   },
+   {
+    "name": "mobile-breakpoint",
+    "values": "text",
+    "standard": "768px",
+    "text": "At what page width to hide the \"navigation\" slot and collapse into a hamburger button."
+   },
+   {
+    "name": "disable-sticky",
+    "values": "text",
+    "standard": "",
+    "text": "A space-separated list of regions that should not stick as the page scrolls, in any order."
+   },
+   {
+    "name": "navigation-placement",
+    "values": "start | end",
+    "standard": "start",
+    "text": "Where to place the navigation when in the mobile viewport."
+   },
+   {
+    "name": "disable-navigation-toggle",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Determines whether or not to hide the default hamburger button."
+   }
+  ],
+  "wa-pagination": [
+   {
+    "name": "total",
+    "values": "number",
+    "standard": "0",
+    "text": "The total number of items to paginate."
+   },
+   {
+    "name": "page-size",
+    "values": "number",
+    "standard": "10",
+    "text": "The number of items shown per page."
+   },
+   {
+    "name": "page",
+    "values": "number",
+    "standard": "1",
+    "text": "The current page, starting at 1."
+   },
+   {
+    "name": "sibling-count",
+    "values": "number",
+    "standard": "2",
+    "text": "The number of pages to show on each side of the current page."
+   },
+   {
+    "name": "boundary-count",
+    "values": "number",
+    "standard": "1",
+    "text": "The number of pages to always show at the start and end."
+   },
+   {
+    "name": "without-nav",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Hides the previous and next buttons."
+   },
+   {
+    "name": "with-edges",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Shows buttons that jump to the first and last pages."
+   },
+   {
+    "name": "with-summary",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Shows a summary of the items on the current page, e.g. \"1–10 of 237\"."
+   },
+   {
+    "name": "format",
+    "values": "standard | compact",
+    "standard": "standard",
+    "text": "The pagination's layout."
+   },
+   {
+    "name": "href-template",
+    "values": "number",
+    "standard": "",
+    "text": "A URL template used to render page items as links instead of buttons."
+   },
+   {
+    "name": "hide-single-page",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Renders nothing when there's only one page."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A label that describes the pagination to assistive devices."
+   },
+   {
+    "name": "appearance",
+    "values": "outlined | filled | plain",
+    "standard": "outlined",
+    "text": "The pagination's visual appearance."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the pagination."
+   }
+  ],
+  "wa-popover": [
+   {
+    "name": "placement",
+    "values": "top | top-start | top-end | right | right-start | right-end | bottom | bottom-start | bottom-end | left | left-start | left-end",
+    "standard": "top",
+    "text": "The preferred placement of the popover."
+   },
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Shows or hides the popover."
+   },
+   {
+    "name": "distance",
+    "values": "number",
+    "standard": "8",
+    "text": "The distance in pixels from which to offset the popover away from its target."
+   },
+   {
+    "name": "skidding",
+    "values": "number",
+    "standard": "0",
+    "text": "The distance in pixels from which to offset the popover along its target."
+   },
+   {
+    "name": "for",
+    "values": "text",
+    "standard": "",
+    "text": "The ID of the popover's anchor element."
+   },
+   {
+    "name": "without-arrow",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Removes the arrow from the popover."
+   }
+  ],
+  "wa-popup": [
+   {
+    "name": "anchor",
+    "values": "text",
+    "standard": "",
+    "text": "The element the popup will be anchored to."
+   },
+   {
+    "name": "active",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Activates the positioning logic and shows the popup."
+   },
+   {
+    "name": "placement",
+    "values": "top | top-start | top-end | bottom | bottom-start | bottom-end | right | right-start | right-end | left | left-start | left-end",
+    "standard": "top",
+    "text": "The preferred placement of the popup."
+   },
+   {
+    "name": "boundary",
+    "values": "viewport | scroll",
+    "standard": "viewport",
+    "text": "The bounding box to use for flipping, shifting, and auto-sizing."
+   },
+   {
+    "name": "distance",
+    "values": "number",
+    "standard": "0",
+    "text": "The distance in pixels from which to offset the panel away from its anchor."
+   },
+   {
+    "name": "skidding",
+    "values": "number",
+    "standard": "0",
+    "text": "The distance in pixels from which to offset the panel along its anchor."
+   },
+   {
+    "name": "arrow",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Attaches an arrow to the popup."
+   },
+   {
+    "name": "arrow-placement",
+    "values": "start | end | center | anchor",
+    "standard": "anchor",
+    "text": "The placement of the arrow."
+   },
+   {
+    "name": "arrow-padding",
+    "values": "number",
+    "standard": "10",
+    "text": "The amount of padding between the arrow and the edges of the popup."
+   },
+   {
+    "name": "flip",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When set, placement of the popup will flip to the opposite site to keep it in view."
+   },
+   {
+    "name": "flip-fallback-placements",
+    "values": "text",
+    "standard": "",
+    "text": "If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits."
+   },
+   {
+    "name": "flip-fallback-strategy",
+    "values": "best-fit | initial",
+    "standard": "best-fit",
+    "text": "When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned using the best available fit based on available space or as it was initially preferred."
+   },
+   {
+    "name": "flipBoundary",
+    "values": "text",
+    "standard": "",
+    "text": "The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping."
+   },
+   {
+    "name": "flip-padding",
+    "values": "number",
+    "standard": "0",
+    "text": "The amount of padding, in pixels, to exceed before the flip behavior will occur."
+   },
+   {
+    "name": "shift",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Moves the popup along the axis to keep it in view when clipped."
+   },
+   {
+    "name": "shiftBoundary",
+    "values": "text",
+    "standard": "",
+    "text": "The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting."
+   },
+   {
+    "name": "shift-padding",
+    "values": "number",
+    "standard": "0",
+    "text": "The amount of padding, in pixels, to exceed before the shift behavior will occur."
+   },
+   {
+    "name": "auto-size",
+    "values": "horizontal | vertical | both",
+    "standard": "",
+    "text": "When set, this will cause the popup to automatically resize itself to prevent it from overflowing."
+   },
+   {
+    "name": "sync",
+    "values": "width | height | both",
+    "standard": "",
+    "text": "Syncs the popup's width or height to that of the anchor element."
+   },
+   {
+    "name": "autoSizeBoundary",
+    "values": "text",
+    "standard": "",
+    "text": "The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing."
+   },
+   {
+    "name": "auto-size-padding",
+    "values": "number",
+    "standard": "0",
+    "text": "The amount of padding, in pixels, to exceed before the auto-size behavior will occur."
+   },
+   {
+    "name": "hover-bridge",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When a gap exists between the anchor and the popup element, this option will add a \"hover bridge\" that fills the gap using an invisible element."
+   }
+  ],
+  "wa-progress-bar": [
+   {
+    "name": "value",
+    "values": "number",
+    "standard": "0",
+    "text": "The current progress as a percentage, 0 to 100."
+   },
+   {
+    "name": "indeterminate",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When true, percentage is ignored, the label is hidden, and the progress bar is drawn in an indeterminate state."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A custom label for assistive devices."
+   }
+  ],
+  "wa-progress-ring": [
+   {
+    "name": "value",
+    "values": "number",
+    "standard": "0",
+    "text": "The current progress as a percentage, 0 to 100."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A custom label for assistive devices."
+   }
+  ],
+  "wa-qr-code": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The QR code's value."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The label for assistive devices to announce."
+   },
+   {
+    "name": "size",
+    "values": "number",
+    "standard": "128",
+    "text": "The size of the QR code, in pixels."
+   },
+   {
+    "name": "fill",
+    "values": "text",
+    "standard": "",
+    "text": "The fill color."
+   },
+   {
+    "name": "background",
+    "values": "text",
+    "standard": "",
+    "text": "The background color."
+   },
+   {
+    "name": "radius",
+    "values": "number",
+    "standard": "0",
+    "text": "The edge radius of each module."
+   },
+   {
+    "name": "error-correction",
+    "values": "L | M | Q | H",
+    "standard": "H",
+    "text": "The level of error correction to use."
+   },
+   {
+    "name": "image",
+    "values": "text",
+    "standard": "",
+    "text": "The URL of an image, such as a logo, to draw in the center of the QR code."
+   },
+   {
+    "name": "image-background",
+    "values": "text",
+    "standard": "",
+    "text": "The color drawn behind the image."
+   },
+   {
+    "name": "image-coverage",
+    "values": "number",
+    "standard": "",
+    "text": "How much of the QR code the image may cover, from 0 to 1."
+   }
+  ],
+  "wa-radio": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The radio's value."
+   },
+   {
+    "name": "appearance",
+    "values": "default | button",
+    "standard": "default",
+    "text": "The radio's visual appearance."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "",
+    "text": "The radio's size."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the radio."
+   }
+  ],
+  "wa-radio-group": [
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The radio group's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The radio groups's hint."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the radio group and all child radios."
+   },
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical",
+    "standard": "vertical",
+    "text": "The orientation in which to show radio items."
+   },
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "",
+    "text": "The radio group's size."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Ensures a child radio is checked before allowing the containing form to submit."
+   }
+  ],
+  "wa-random-content": [
+   {
+    "name": "items",
+    "values": "number",
+    "standard": "1",
+    "text": "Number of children to show simultaneously."
+   },
+   {
+    "name": "mode",
+    "values": "random | unique | sequence",
+    "standard": "unique",
+    "text": "Selection strategy: unique (default), random, or sequence."
+   },
+   {
+    "name": "autoplay",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Rotate the content automatically."
+   },
+   {
+    "name": "autoplay-interval",
+    "values": "number",
+    "standard": "3000",
+    "text": "Autoplay cadence in milliseconds."
+   },
+   {
+    "name": "animation",
+    "values": "none | fade | fade-up | fade-down | fade-left | fade-right",
+    "standard": "none",
+    "text": "Entrance animation for newly shown children."
+   }
+  ],
+  "wa-rating": [
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A label that describes the rating to assistive devices."
+   },
+   {
+    "name": "value",
+    "values": "number",
+    "standard": "0",
+    "text": "The current rating."
+   },
+   {
+    "name": "default-value",
+    "values": "number",
+    "standard": "0",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "max",
+    "values": "number",
+    "standard": "5",
+    "text": "The highest rating to show."
+   },
+   {
+    "name": "precision",
+    "values": "number",
+    "standard": "1",
+    "text": "The precision at which the rating will increase and decrease."
+   },
+   {
+    "name": "readonly",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the rating readonly."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the rating."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the rating a required field."
+   },
+   {
+    "name": "getSymbol",
+    "values": "on / off",
+    "standard": "",
+    "text": "A function that customizes the symbol to be rendered."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The component's size."
+   }
+  ],
+  "wa-relative-time": [
+   {
+    "name": "date",
+    "values": "text",
+    "standard": "new Date()",
+    "text": "The date from which to calculate time from."
+   },
+   {
+    "name": "format",
+    "values": "long | short | narrow",
+    "standard": "long",
+    "text": "The formatting style to use."
+   },
+   {
+    "name": "numeric",
+    "values": "always | auto",
+    "standard": "auto",
+    "text": "When auto, values such as \"yesterday\" and \"tomorrow\" will be shown when possible."
+   },
+   {
+    "name": "sync",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Keep the displayed value up to date as time passes."
+   }
+  ],
+  "wa-resize-observer": [
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the observer."
+   }
+  ],
+  "wa-scroller": [
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical",
+    "standard": "horizontal",
+    "text": "The scroller's orientation."
+   },
+   {
+    "name": "without-scrollbar",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Removes the visible scrollbar."
+   },
+   {
+    "name": "without-shadow",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Removes the shadows."
+   }
+  ],
+  "wa-select": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The select's value."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The select's size."
+   },
+   {
+    "name": "placeholder",
+    "values": "text",
+    "standard": "",
+    "text": "Placeholder text to show as a hint when the select is empty."
+   },
+   {
+    "name": "multiple",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Allows more than one option to be selected."
+   },
+   {
+    "name": "max-options-visible",
+    "values": "number",
+    "standard": "3",
+    "text": "The maximum number of selected options to show when multiple is true."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the select control."
+   },
+   {
+    "name": "with-clear",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Adds a clear button when the select is not empty."
+   },
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates whether or not the select is open."
+   },
+   {
+    "name": "appearance",
+    "values": "filled | outlined | filled-outlined",
+    "standard": "outlined",
+    "text": "The select's visual appearance."
+   },
+   {
+    "name": "pill",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws a pill-style select with rounded edges."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The select's label."
+   },
+   {
+    "name": "placement",
+    "values": "top | bottom",
+    "standard": "bottom",
+    "text": "The preferred placement of the select's menu."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The select's hint."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "The select's required attribute."
+   }
+  ],
+  "wa-skeleton": [
+   {
+    "name": "effect",
+    "values": "pulse | sheen | none",
+    "standard": "none",
+    "text": "Determines which effect the skeleton will use."
+   }
+  ],
+  "wa-slider": [
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The slider's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The slider hint."
+   },
+   {
+    "name": "min-value",
+    "values": "number",
+    "standard": "0",
+    "text": "The minimum value of a range selection."
+   },
+   {
+    "name": "max-value",
+    "values": "number",
+    "standard": "50",
+    "text": "The maximum value of a range selection."
+   },
+   {
+    "name": "value",
+    "values": "number",
+    "standard": "",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "range",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Converts the slider to a range slider with two thumbs."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the slider."
+   },
+   {
+    "name": "readonly",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the slider a read-only field."
+   },
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical",
+    "standard": "horizontal",
+    "text": "The orientation of the slider."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The slider's size."
+   },
+   {
+    "name": "indicator-offset",
+    "values": "number",
+    "standard": "",
+    "text": "The starting value from which to draw the slider's fill, which is based on its current value."
+   },
+   {
+    "name": "min",
+    "values": "number",
+    "standard": "0",
+    "text": "The minimum value allowed."
+   },
+   {
+    "name": "max",
+    "values": "number",
+    "standard": "100",
+    "text": "The maximum value allowed."
+   },
+   {
+    "name": "step",
+    "values": "number",
+    "standard": "1",
+    "text": "The granularity the value must adhere to when incrementing and decrementing."
+   },
+   {
+    "name": "autofocus",
+    "values": "on / off",
+    "standard": "",
+    "text": "Tells the browser to focus the slider when the page loads or a dialog is shown."
+   },
+   {
+    "name": "tooltip-distance",
+    "values": "number",
+    "standard": "8",
+    "text": "The distance of the tooltip from the slider's thumb."
+   },
+   {
+    "name": "tooltip-placement",
+    "values": "top | right | bottom | left",
+    "standard": "top",
+    "text": "The placement of the tooltip in reference to the slider's thumb."
+   },
+   {
+    "name": "with-markers",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws markers at each step along the slider."
+   },
+   {
+    "name": "with-tooltip",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws a tooltip above the thumb when the control has focus or is dragged."
+   }
+  ],
+  "wa-spinner": [],
+  "wa-split-panel": [
+   {
+    "name": "position",
+    "values": "number",
+    "standard": "50",
+    "text": "The current position of the divider from the primary panel's edge as a percentage 0-100."
+   },
+   {
+    "name": "position-in-pixels",
+    "values": "number",
+    "standard": "",
+    "text": "The current position of the divider from the primary panel's edge in pixels."
+   },
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical",
+    "standard": "horizontal",
+    "text": "Sets the split panel's orientation."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables resizing."
+   },
+   {
+    "name": "primary",
+    "values": "start | end",
+    "standard": "",
+    "text": "If no primary panel is designated, both panels will resize proportionally when the host element is resized."
+   },
+   {
+    "name": "snap",
+    "values": "text",
+    "standard": "",
+    "text": "One or more space-separated values at which the divider should snap."
+   },
+   {
+    "name": "snap-threshold",
+    "values": "number",
+    "standard": "12",
+    "text": "How close the divider must be to a snap point until snapping occurs."
+   }
+  ],
+  "wa-step": [
+   {
+    "name": "completed",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Marks the step done."
+   },
+   {
+    "name": "loading",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Shows a loading indicator instead of the step number, e.g. while an async transition is in progress."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the step non-interactive."
+   },
+   {
+    "name": "variant",
+    "values": "neutral | brand | success | warning | danger",
+    "standard": "brand",
+    "text": "Colors the step's marker with a semantic color."
+   },
+   {
+    "name": "attention",
+    "values": "none | pulse | bounce",
+    "standard": "none",
+    "text": "Adds an animation to the step's marker to draw attention to it, e.g. the step the user should do next."
+   },
+   {
+    "name": "active",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws the step as the stepper's current step."
+   }
+  ],
+  "wa-stepper": [
+   {
+    "name": "active",
+    "values": "text",
+    "standard": "",
+    "text": "The name of the active step."
+   },
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical | auto",
+    "standard": "horizontal",
+    "text": "The stepper's layout direction."
+   },
+   {
+    "name": "linear",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Requires steps to be completed in order."
+   },
+   {
+    "name": "clickable",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Allows clicking a step, or focusing it and pressing Enter/Space, to jump straight to it."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A label that describes the stepper to assistive devices."
+   }
+  ],
+  "wa-switch": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The value of the switch, submitted as a name/value pair with form data."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The switch's size."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the switch."
+   },
+   {
+    "name": "checked",
+    "values": "on / off",
+    "standard": "",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the switch a required field."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The switch's hint."
+   }
+  ],
+  "wa-tab": [
+   {
+    "name": "panel",
+    "values": "text",
+    "standard": "",
+    "text": "The name of the tab panel this tab is associated with."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the tab and prevents selection."
+   }
+  ],
+  "wa-tab-group": [
+   {
+    "name": "active",
+    "values": "text",
+    "standard": "",
+    "text": "Sets the active tab."
+   },
+   {
+    "name": "placement",
+    "values": "top | bottom | start | end",
+    "standard": "top",
+    "text": "The placement of the tabs."
+   },
+   {
+    "name": "activation",
+    "values": "auto | manual",
+    "standard": "auto",
+    "text": "When set to auto, navigating tabs with the arrow keys will instantly show the corresponding tab panel."
+   },
+   {
+    "name": "without-scroll-controls",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the scroll arrows that appear when tabs overflow."
+   }
+  ],
+  "wa-tab-panel": [
+   {
+    "name": "active",
+    "values": "on / off",
+    "standard": "false",
+    "text": "When true, the tab panel will be shown."
+   }
+  ],
+  "wa-tag": [
+   {
+    "name": "variant",
+    "values": "brand | neutral | success | warning | danger",
+    "standard": "neutral",
+    "text": "The tag's theme variant."
+   },
+   {
+    "name": "appearance",
+    "values": "accent | filled | outlined | filled-outlined",
+    "standard": "filled-outlined",
+    "text": "The tag's visual appearance."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The tag's size."
+   },
+   {
+    "name": "pill",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws a pill-style tag with rounded edges."
+   },
+   {
+    "name": "with-remove",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the tag removable and shows a remove button."
+   }
+  ],
+  "wa-tag-input": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The default value of the form control as a delimiter-separated string."
+   },
+   {
+    "name": "delimiter",
+    "values": "text",
+    "standard": ",",
+    "text": "The characters that turn typed text into a tag."
+   },
+   {
+    "name": "max-tags",
+    "values": "number",
+    "standard": "",
+    "text": "The maximum number of tags that can be added."
+   },
+   {
+    "name": "min-tags",
+    "values": "number",
+    "standard": "",
+    "text": "The minimum number of tags required for the control to be valid."
+   },
+   {
+    "name": "allow-duplicates",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Allows the same tag to be added more than once."
+   },
+   {
+    "name": "with-clear",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Adds a clear button that removes all tags."
+   },
+   {
+    "name": "placeholder",
+    "values": "text",
+    "standard": "",
+    "text": "Placeholder text to show in the text box."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The tag input's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The tag input's hint."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The tag input's size."
+   },
+   {
+    "name": "appearance",
+    "values": "filled | outlined | filled-outlined",
+    "standard": "outlined",
+    "text": "The tag input's visual appearance."
+   },
+   {
+    "name": "pill",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws a pill-style tag input, and pill-style tags, with rounded edges."
+   },
+   {
+    "name": "readonly",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the tag input readonly."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the tag input a required field, so at least one tag must be added."
+   },
+   {
+    "name": "autocapitalize",
+    "values": "off | none | on | sentences | words | characters",
+    "standard": "",
+    "text": "Controls whether and how text input is automatically capitalized as it is entered by the user."
+   },
+   {
+    "name": "autocorrect",
+    "values": "on / off",
+    "standard": "",
+    "text": "Indicates whether the browser's autocorrect feature is on or off."
+   },
+   {
+    "name": "autocomplete",
+    "values": "text",
+    "standard": "",
+    "text": "Specifies what permission the browser has to provide assistance in filling out form field values."
+   },
+   {
+    "name": "enterkeyhint",
+    "values": "enter | done | go | next | previous | search | send",
+    "standard": "",
+    "text": "Used to customize the label or icon of the Enter key on virtual keyboards."
+   },
+   {
+    "name": "spellcheck",
+    "values": "on / off",
+    "standard": "true",
+    "text": "Enables spell checking on the text box."
+   },
+   {
+    "name": "inputmode",
+    "values": "none | text | decimal | numeric | tel | search | email | url",
+    "standard": "",
+    "text": "Tells the browser what type of data will be entered by the user, allowing it to display the appropriate virtual keyboard on supportive devices."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the form control."
+   }
+  ],
+  "wa-textarea": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The textarea's size."
+   },
+   {
+    "name": "appearance",
+    "values": "filled | outlined | filled-outlined",
+    "standard": "outlined",
+    "text": "The textarea's visual appearance."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The textarea's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The textarea's hint."
+   },
+   {
+    "name": "placeholder",
+    "values": "text",
+    "standard": "",
+    "text": "Placeholder text to show as a hint when the input is empty."
+   },
+   {
+    "name": "rows",
+    "values": "number",
+    "standard": "4",
+    "text": "The number of rows to display by default."
+   },
+   {
+    "name": "resize",
+    "values": "none | vertical | horizontal | both | auto",
+    "standard": "vertical",
+    "text": "Controls how the textarea can be resized."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the textarea."
+   },
+   {
+    "name": "readonly",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the textarea readonly."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the textarea a required field."
+   },
+   {
+    "name": "minlength",
+    "values": "number",
+    "standard": "",
+    "text": "The minimum length of input that will be considered valid."
+   },
+   {
+    "name": "maxlength",
+    "values": "number",
+    "standard": "",
+    "text": "The maximum length of input that will be considered valid."
+   },
+   {
+    "name": "autocapitalize",
+    "values": "off | none | on | sentences | words | characters",
+    "standard": "",
+    "text": "Controls whether and how text input is automatically capitalized as it is entered by the user."
+   },
+   {
+    "name": "autocorrect",
+    "values": "on / off",
+    "standard": "",
+    "text": "Indicates whether the browser's autocorrect feature is on or off."
+   },
+   {
+    "name": "autocomplete",
+    "values": "text",
+    "standard": "",
+    "text": "Specifies what permission the browser has to provide assistance in filling out form field values."
+   },
+   {
+    "name": "autofocus",
+    "values": "on / off",
+    "standard": "",
+    "text": "Indicates that the input should receive focus on page load."
+   },
+   {
+    "name": "enterkeyhint",
+    "values": "enter | done | go | next | previous | search | send",
+    "standard": "",
+    "text": "Used to customize the label or icon of the Enter key on virtual keyboards."
+   },
+   {
+    "name": "spellcheck",
+    "values": "on / off",
+    "standard": "true",
+    "text": "Enables spell checking on the textarea."
+   },
+   {
+    "name": "inputmode",
+    "values": "none | text | decimal | numeric | tel | search | email | url",
+    "standard": "",
+    "text": "Tells the browser what type of data will be entered by the user, allowing it to display the appropriate virtual keyboard on supportive devices."
+   },
+   {
+    "name": "with-count",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Shows a character count below the textarea."
+   }
+  ],
+  "wa-time-input": [
+   {
+    "name": "value",
+    "values": "text",
+    "standard": "",
+    "text": "The default value of the form control."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the time picker."
+   },
+   {
+    "name": "required",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the time picker required for form submission."
+   },
+   {
+    "name": "readonly",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Makes the input non-editable."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The time picker's size."
+   },
+   {
+    "name": "appearance",
+    "values": "filled | outlined | filled-outlined",
+    "standard": "outlined",
+    "text": "The time picker's visual appearance."
+   },
+   {
+    "name": "pill",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws a pill-style time picker with rounded edges."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "The time picker's label."
+   },
+   {
+    "name": "hint",
+    "values": "text",
+    "standard": "",
+    "text": "The time picker's hint."
+   },
+   {
+    "name": "autocomplete",
+    "values": "text",
+    "standard": "",
+    "text": "Forwarded to the hidden form input to enable browser autofill (on/off/custom tokens)."
+   },
+   {
+    "name": "with-clear",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Shows a clear button when the time picker has a value."
+   },
+   {
+    "name": "with-now",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Renders a \"Now\" button in the popup footer."
+   },
+   {
+    "name": "min",
+    "values": "text",
+    "standard": "",
+    "text": "The earliest selectable time in wire format."
+   },
+   {
+    "name": "max",
+    "values": "text",
+    "standard": "",
+    "text": "The latest selectable time in wire format."
+   },
+   {
+    "name": "step",
+    "values": "any",
+    "standard": "60",
+    "text": "The granularity, in seconds, matching HTML <input type=\"time\">."
+   },
+   {
+    "name": "hour-format",
+    "values": "text",
+    "standard": "auto",
+    "text": "Whether the UI uses a 12-hour or 24-hour clock."
+   },
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Whether the popup is open."
+   },
+   {
+    "name": "placement",
+    "values": "text",
+    "standard": "bottom-start",
+    "text": "Preferred popup placement."
+   },
+   {
+    "name": "distance",
+    "values": "number",
+    "standard": "0",
+    "text": "Distance in pixels between the popup and the input."
+   }
+  ],
+  "wa-timeline": [
+   {
+    "name": "orientation",
+    "values": "horizontal | vertical | auto",
+    "standard": "vertical",
+    "text": "The timeline's layout direction."
+   },
+   {
+    "name": "marker-placement",
+    "values": "start | end | alternate",
+    "standard": "start",
+    "text": "Which side of each item's content the marker sits on."
+   },
+   {
+    "name": "marker-alignment",
+    "values": "start | center",
+    "standard": "start",
+    "text": "Where the marker sits along its item."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "A label that describes the timeline to assistive devices."
+   }
+  ],
+  "wa-timeline-item": [
+   {
+    "name": "variant",
+    "values": "neutral | brand | success | warning | danger",
+    "standard": "neutral",
+    "text": "Colors the item's marker."
+   }
+  ],
+  "wa-toast": [
+   {
+    "name": "placement",
+    "values": "top-start | top-center | top-end | bottom-start | bottom-center | bottom-end",
+    "standard": "top-end",
+    "text": "The placement of the toast stack on the screen."
+   }
+  ],
+  "wa-toast-item": [
+   {
+    "name": "variant",
+    "values": "brand | success | warning | danger | neutral",
+    "standard": "neutral",
+    "text": "The toast item's variant."
+   },
+   {
+    "name": "size",
+    "values": "xs | s | m | l | xl",
+    "standard": "m",
+    "text": "The toast item's size."
+   },
+   {
+    "name": "duration",
+    "values": "number",
+    "standard": "5000",
+    "text": "The length of time in milliseconds before the toast item is automatically dismissed."
+   }
+  ],
+  "wa-tooltip": [
+   {
+    "name": "placement",
+    "values": "top | top-start | top-end | right | right-start | right-end | bottom | bottom-start | bottom-end | left | left-start | left-end",
+    "standard": "top",
+    "text": "The preferred placement of the tooltip."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the tooltip so it won't show when triggered."
+   },
+   {
+    "name": "distance",
+    "values": "number",
+    "standard": "8",
+    "text": "The distance in pixels from which to offset the tooltip away from its target."
+   },
+   {
+    "name": "open",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Indicates whether or not the tooltip is open."
+   },
+   {
+    "name": "skidding",
+    "values": "number",
+    "standard": "0",
+    "text": "The distance in pixels from which to offset the tooltip along its target."
+   },
+   {
+    "name": "show-delay",
+    "values": "number",
+    "standard": "150",
+    "text": "The amount of time to wait before showing the tooltip when the user mouses in."
+   },
+   {
+    "name": "hide-delay",
+    "values": "number",
+    "standard": "0",
+    "text": "The amount of time to wait before hiding the tooltip when the user mouses out."
+   },
+   {
+    "name": "trigger",
+    "values": "text",
+    "standard": "hover focus",
+    "text": "Controls how the tooltip is activated."
+   },
+   {
+    "name": "without-arrow",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Removes the arrow from the tooltip."
+   },
+   {
+    "name": "for",
+    "values": "text",
+    "standard": "",
+    "text": "The id of the element the tooltip is attached to."
+   }
+  ],
+  "wa-tree": [
+   {
+    "name": "selection",
+    "values": "single | multiple | leaf | leaf-multiple",
+    "standard": "single",
+    "text": "The selection behavior of the tree."
+   }
+  ],
+  "wa-tree-item": [
+   {
+    "name": "expanded",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Expands the tree item."
+   },
+   {
+    "name": "selected",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Draws the tree item in a selected state."
+   },
+   {
+    "name": "disabled",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables the tree item."
+   },
+   {
+    "name": "lazy",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Enables lazy loading behavior."
+   }
+  ],
+  "wa-zoomable-frame": [
+   {
+    "name": "src",
+    "values": "text",
+    "standard": "",
+    "text": "The URL of the content to display."
+   },
+   {
+    "name": "srcdoc",
+    "values": "text",
+    "standard": "",
+    "text": "Inline HTML to display."
+   },
+   {
+    "name": "allow",
+    "values": "text",
+    "standard": "",
+    "text": "A Permissions Policy that controls which features the embedded content can use, e.g. clipboard-write; fullscreen."
+   },
+   {
+    "name": "allowfullscreen",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Allows fullscreen mode."
+   },
+   {
+    "name": "loading",
+    "values": "eager | lazy",
+    "standard": "eager",
+    "text": "Controls iframe loading behavior."
+   },
+   {
+    "name": "referrerpolicy",
+    "values": "text",
+    "standard": "",
+    "text": "Controls referrer information."
+   },
+   {
+    "name": "sandbox",
+    "values": "text",
+    "standard": "",
+    "text": "Security restrictions for the iframe."
+   },
+   {
+    "name": "label",
+    "values": "text",
+    "standard": "",
+    "text": "An accessible name for the frame."
+   },
+   {
+    "name": "zoom",
+    "values": "number",
+    "standard": "1",
+    "text": "The current zoom of the frame, e.g. 0 = 0% and 1 = 100%."
+   },
+   {
+    "name": "zoom-levels",
+    "values": "text",
+    "standard": "25% 50% 75% 100% 125% 150% 175% 200%",
+    "text": "The zoom levels to step through when using zoom controls."
+   },
+   {
+    "name": "without-controls",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Removes the zoom controls."
+   },
+   {
+    "name": "without-interaction",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Disables interaction when present."
+   },
+   {
+    "name": "with-theme-sync",
+    "values": "on / off",
+    "standard": "false",
+    "text": "Enables automatic theme syncing (light/dark mode and theme selector classes) from the host document to the iframe."
+   }
+  ]
+ }
+}

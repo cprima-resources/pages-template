@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="definitions" targetNamespace="urn:example:workshop">
+  <bpmn:category id="categories">
+    <bpmn:categoryValue id="money_value" value="Money"/>
+  </bpmn:category>
+  <bpmn:collaboration id="together" name="Lend a machine, with everything">
+    <bpmn:participant id="workshop" name="Workshop" processRef="lending"/>
+    <bpmn:participant id="customer" name="Customer"/>
+    <bpmn:messageFlow id="asks" name="Request" sourceRef="customer" targetRef="request"/>
+    <bpmn:messageFlow id="receipt" name="Receipt" sourceRef="gone" targetRef="customer"/>
+  </bpmn:collaboration>
+  <bpmn:process id="lending" name="Lend a machine" isExecutable="false">
+    <bpmn:laneSet id="lanes">
+      <bpmn:lane id="counter" name="Counter">
+        <bpmn:flowNodeRef>request</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>late</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>remind</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>told</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>known</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>papers</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>waits</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>came</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>week</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>given</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>price</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>offer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ready</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>both</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>deposit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>done</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>wants</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>print</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>show</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>all</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gone</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="store" name="Store">
+        <bpmn:flowNodeRef>low</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>oil</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ordered</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>calm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>reserve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>prepare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>broken</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>repair</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>off</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>stock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>order</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="request" name="Request comes in">
+      <bpmn:messageEventDefinition id="request_message"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="check" name="Check the request">
+      <bpmn:documentation>Name, machine and dates must be there.</bpmn:documentation>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="late" name="After a day" attachedToRef="check" cancelActivity="false">
+      <bpmn:timerEventDefinition id="late_timer"/>
+    </bpmn:boundaryEvent>
+    <bpmn:manualTask id="remind" name="Remind the clerk"/>
+    <bpmn:endEvent id="told" name="Chief is told">
+      <bpmn:escalationEventDefinition id="told_escalation"/>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="known" name="Known customer?" default="known_to_price"/>
+    <bpmn:sendTask id="papers" name="Ask for papers"/>
+    <bpmn:eventBasedGateway id="waits"/>
+    <bpmn:intermediateCatchEvent id="came" name="Papers came">
+      <bpmn:messageEventDefinition id="came_message"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="week" name="After a week">
+      <bpmn:timerEventDefinition id="week_timer"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="given" name="Given up">
+      <bpmn:terminateEventDefinition id="given_terminate"/>
+    </bpmn:endEvent>
+    <bpmn:businessRuleTask id="price" name="Work out the price"/>
+    <bpmn:scriptTask id="offer" name="Write the offer"/>
+    <bpmn:exclusiveGateway id="ready"/>
+    <bpmn:parallelGateway id="both"/>
+    <bpmn:callActivity id="deposit" name="Take the deposit"/>
+    <bpmn:parallelGateway id="done"/>
+    <bpmn:inclusiveGateway id="wants" name="What is wanted?"/>
+    <bpmn:task id="print" name="Print the papers">
+      <bpmn:multiInstanceLoopCharacteristics/>
+    </bpmn:task>
+    <bpmn:receiveTask id="show" name="Wait for the signature">
+      <bpmn:standardLoopCharacteristics/>
+    </bpmn:receiveTask>
+    <bpmn:inclusiveGateway id="all"/>
+    <bpmn:endEvent id="gone" name="Machine is lent">
+      <bpmn:messageEventDefinition id="gone_message"/>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="low" name="Oil is low" isInterrupting="true">
+      <bpmn:conditionalEventDefinition id="low_conditional"/>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="oil" name="Order oil">
+      <bpmn:dataInputAssociation id="reads">
+        <bpmn:sourceRef>stock</bpmn:sourceRef>
+        <bpmn:targetRef>oil</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="writes">
+        <bpmn:sourceRef>oil</bpmn:sourceRef>
+        <bpmn:targetRef>order</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="ordered" name="Oil ordered">
+      <bpmn:signalEventDefinition id="ordered_signal"/>
+    </bpmn:intermediateThrowEvent>
+    <bpmn:endEvent id="calm"/>
+    <bpmn:dataStoreReference id="stock" name="Stock"/>
+    <bpmn:dataObject id="order_data" isCollection="true"/>
+    <bpmn:dataObjectReference id="order" name="Order" dataObjectRef="order_data">
+      <bpmn:dataState name="sent"/>
+    </bpmn:dataObjectReference>
+    <bpmn:textAnnotation id="why">
+      <bpmn:text>Only when fewer than five litres are left.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:group id="money" categoryValueRef="money_value"/>
+    <bpmn:choreographyTask id="meeting" name="Meet at the gate"/>
+    <bpmn:serviceTask id="reserve" name="Reserve the machine"/>
+    <bpmn:subProcess id="prepare" name="Get the machine ready">
+      <bpmn:startEvent id="begin"/>
+      <bpmn:task id="clean" name="Clean it"/>
+      <bpmn:adHocSubProcess id="test" name="Test everything"/>
+      <bpmn:endEvent id="fine"/>
+      <bpmn:sequenceFlow id="begin_to_clean" sourceRef="begin" targetRef="clean"/>
+      <bpmn:sequenceFlow id="clean_to_test" sourceRef="clean" targetRef="test"/>
+      <bpmn:sequenceFlow id="test_to_fine" sourceRef="test" targetRef="fine"/>
+    </bpmn:subProcess>
+    <bpmn:boundaryEvent id="broken" name="It is broken" attachedToRef="prepare">
+      <bpmn:errorEventDefinition id="broken_error"/>
+    </bpmn:boundaryEvent>
+    <bpmn:subProcess id="repair" name="Repair">
+      <bpmn:startEvent id="seen"/>
+      <bpmn:manualTask id="mend" name="Mend it"/>
+      <bpmn:endEvent id="mended"/>
+      <bpmn:sequenceFlow id="seen_to_mend" sourceRef="seen" targetRef="mend"/>
+      <bpmn:sequenceFlow id="mend_to_mended" sourceRef="mend" targetRef="mended"/>
+    </bpmn:subProcess>
+    <bpmn:endEvent id="off" name="Not lent">
+      <bpmn:errorEventDefinition id="off_error"/>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="request_to_check" sourceRef="request" targetRef="check"/>
+    <bpmn:sequenceFlow id="check_to_known" sourceRef="check" targetRef="known"/>
+    <bpmn:sequenceFlow id="late_to_remind" sourceRef="late" targetRef="remind"/>
+    <bpmn:sequenceFlow id="remind_to_told" sourceRef="remind" targetRef="told"/>
+    <bpmn:sequenceFlow id="known_to_papers" name="no" sourceRef="known" targetRef="papers">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">known = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="known_to_price" sourceRef="known" targetRef="price"/>
+    <bpmn:sequenceFlow id="papers_to_waits" sourceRef="papers" targetRef="waits"/>
+    <bpmn:sequenceFlow id="waits_to_came" sourceRef="waits" targetRef="came"/>
+    <bpmn:sequenceFlow id="waits_to_week" sourceRef="waits" targetRef="week"/>
+    <bpmn:sequenceFlow id="week_to_given" sourceRef="week" targetRef="given"/>
+    <bpmn:sequenceFlow id="came_to_ready" sourceRef="came" targetRef="ready"/>
+    <bpmn:sequenceFlow id="price_to_offer" sourceRef="price" targetRef="offer"/>
+    <bpmn:sequenceFlow id="offer_to_ready" sourceRef="offer" targetRef="ready"/>
+    <bpmn:sequenceFlow id="ready_to_both" sourceRef="ready" targetRef="both"/>
+    <bpmn:sequenceFlow id="both_to_deposit" sourceRef="both" targetRef="deposit"/>
+    <bpmn:sequenceFlow id="both_to_reserve" sourceRef="both" targetRef="reserve"/>
+    <bpmn:sequenceFlow id="reserve_to_prepare" sourceRef="reserve" targetRef="prepare"/>
+    <bpmn:sequenceFlow id="prepare_to_done" sourceRef="prepare" targetRef="done"/>
+    <bpmn:sequenceFlow id="deposit_to_done" sourceRef="deposit" targetRef="done"/>
+    <bpmn:sequenceFlow id="done_to_wants" sourceRef="done" targetRef="wants"/>
+    <bpmn:sequenceFlow id="wants_to_print" name="papers" sourceRef="wants" targetRef="print">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">papers = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="wants_to_show" sourceRef="wants" targetRef="show"/>
+    <bpmn:sequenceFlow id="print_to_all" sourceRef="print" targetRef="all"/>
+    <bpmn:sequenceFlow id="show_to_all" sourceRef="show" targetRef="all"/>
+    <bpmn:sequenceFlow id="all_to_gone" sourceRef="all" targetRef="gone"/>
+    <bpmn:sequenceFlow id="broken_to_repair" sourceRef="broken" targetRef="repair"/>
+    <bpmn:sequenceFlow id="repair_to_off" sourceRef="repair" targetRef="off"/>
+    <bpmn:sequenceFlow id="low_to_oil" sourceRef="low" targetRef="oil"/>
+    <bpmn:sequenceFlow id="oil_to_ordered" sourceRef="oil" targetRef="ordered"/>
+    <bpmn:sequenceFlow id="ordered_to_calm" sourceRef="ordered" targetRef="calm"/>
+    <bpmn:association id="hint" sourceRef="why" targetRef="order"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="picture" name="Lend a machine">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="together">
+      <bpmndi:BPMNShape id="workshop_shape" bpmnElement="workshop" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1740" height="760"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="counter_shape" bpmnElement="counter" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1710" height="360"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="store_shape" bpmnElement="store" isHorizontal="true">
+        <dc:Bounds x="190" y="440" width="1710" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="customer_shape" bpmnElement="customer" isHorizontal="true">
+        <dc:Bounds x="160" y="900" width="1740" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="request_shape" bpmnElement="request">
+        <dc:Bounds x="250" y="242" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="218" y="205" width="100" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="check_shape" bpmnElement="check">
+        <dc:Bounds x="330" y="220" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="late_shape" bpmnElement="late">
+        <dc:Bounds x="362" y="282" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="290" y="330" width="80" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="remind_shape" bpmnElement="remind">
+        <dc:Bounds x="430" y="340" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="told_shape" bpmnElement="told">
+        <dc:Bounds x="590" y="362" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="known_shape" bpmnElement="known">
+        <dc:Bounds x="480" y="235" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="papers_shape" bpmnElement="papers">
+        <dc:Bounds x="580" y="100" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="waits_shape" bpmnElement="waits">
+        <dc:Bounds x="730" y="115" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="came_shape" bpmnElement="came">
+        <dc:Bounds x="840" y="122" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="week_shape" bpmnElement="week">
+        <dc:Bounds x="840" y="182" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="given_shape" bpmnElement="given">
+        <dc:Bounds x="910" y="182" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="price_shape" bpmnElement="price">
+        <dc:Bounds x="580" y="220" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="offer_shape" bpmnElement="offer">
+        <dc:Bounds x="710" y="220" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ready_shape" bpmnElement="ready" isMarkerVisible="false">
+        <dc:Bounds x="950" y="235" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="both_shape" bpmnElement="both">
+        <dc:Bounds x="1050" y="235" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="deposit_shape" bpmnElement="deposit">
+        <dc:Bounds x="1170" y="220" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="done_shape" bpmnElement="done">
+        <dc:Bounds x="1340" y="235" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="wants_shape" bpmnElement="wants">
+        <dc:Bounds x="1440" y="235" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="print_shape" bpmnElement="print">
+        <dc:Bounds x="1560" y="100" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="show_shape" bpmnElement="show">
+        <dc:Bounds x="1560" y="220" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="all_shape" bpmnElement="all">
+        <dc:Bounds x="1710" y="235" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gone_shape" bpmnElement="gone">
+        <dc:Bounds x="1810" y="242" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1778" y="205" width="100" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="low_shape" bpmnElement="low">
+        <dc:Bounds x="300" y="502" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="oil_shape" bpmnElement="oil">
+        <dc:Bounds x="390" y="480" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ordered_shape" bpmnElement="ordered">
+        <dc:Bounds x="540" y="502" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="calm_shape" bpmnElement="calm">
+        <dc:Bounds x="620" y="502" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="stock_shape" bpmnElement="stock">
+        <dc:Bounds x="415" y="620" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="order_shape" bpmnElement="order">
+        <dc:Bounds x="540" y="620" width="36" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="why_shape" bpmnElement="why">
+        <dc:Bounds x="690" y="620" width="190" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="money_shape" bpmnElement="money">
+        <dc:Bounds x="565" y="196" width="260" height="116"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="meeting_shape" bpmnElement="meeting">
+        <dc:Bounds x="940" y="600" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="reserve_shape" bpmnElement="reserve">
+        <dc:Bounds x="1120" y="480" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="begin_shape" bpmnElement="begin">
+        <dc:Bounds x="1295" y="552" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="clean_shape" bpmnElement="clean">
+        <dc:Bounds x="1360" y="530" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="test_shape" bpmnElement="test">
+        <dc:Bounds x="1490" y="530" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fine_shape" bpmnElement="fine">
+        <dc:Bounds x="1630" y="552" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="prepare_shape" bpmnElement="prepare" isExpanded="true">
+        <dc:Bounds x="1270" y="460" width="420" height="220"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="broken_shape" bpmnElement="broken">
+        <dc:Bounds x="1462" y="662" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1380" y="704" width="90" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="repair_shape" bpmnElement="repair" isExpanded="false">
+        <dc:Bounds x="1560" y="720" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="off_shape" bpmnElement="off">
+        <dc:Bounds x="1740" y="742" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="begin_to_clean_edge" bpmnElement="begin_to_clean">
+        <di:waypoint x="1331" y="570"/>
+        <di:waypoint x="1360" y="570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="clean_to_test_edge" bpmnElement="clean_to_test">
+        <di:waypoint x="1460" y="570"/>
+        <di:waypoint x="1490" y="570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="test_to_fine_edge" bpmnElement="test_to_fine">
+        <di:waypoint x="1590" y="570"/>
+        <di:waypoint x="1630" y="570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="request_to_check_edge" bpmnElement="request_to_check">
+        <di:waypoint x="286" y="260"/>
+        <di:waypoint x="330" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="check_to_known_edge" bpmnElement="check_to_known">
+        <di:waypoint x="430" y="260"/>
+        <di:waypoint x="480" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="late_to_remind_edge" bpmnElement="late_to_remind">
+        <di:waypoint x="380" y="318"/>
+        <di:waypoint x="380" y="380"/>
+        <di:waypoint x="430" y="380"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="remind_to_told_edge" bpmnElement="remind_to_told">
+        <di:waypoint x="530" y="380"/>
+        <di:waypoint x="590" y="380"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="known_to_papers_edge" bpmnElement="known_to_papers">
+        <di:waypoint x="505" y="235"/>
+        <di:waypoint x="505" y="140"/>
+        <di:waypoint x="580" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="known_to_price_edge" bpmnElement="known_to_price">
+        <di:waypoint x="530" y="260"/>
+        <di:waypoint x="580" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="papers_to_waits_edge" bpmnElement="papers_to_waits">
+        <di:waypoint x="680" y="140"/>
+        <di:waypoint x="730" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="waits_to_came_edge" bpmnElement="waits_to_came">
+        <di:waypoint x="780" y="140"/>
+        <di:waypoint x="840" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="waits_to_week_edge" bpmnElement="waits_to_week">
+        <di:waypoint x="755" y="165"/>
+        <di:waypoint x="755" y="200"/>
+        <di:waypoint x="840" y="200"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="week_to_given_edge" bpmnElement="week_to_given">
+        <di:waypoint x="876" y="200"/>
+        <di:waypoint x="910" y="200"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="came_to_ready_edge" bpmnElement="came_to_ready">
+        <di:waypoint x="876" y="140"/>
+        <di:waypoint x="975" y="140"/>
+        <di:waypoint x="975" y="235"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="price_to_offer_edge" bpmnElement="price_to_offer">
+        <di:waypoint x="680" y="260"/>
+        <di:waypoint x="710" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="offer_to_ready_edge" bpmnElement="offer_to_ready">
+        <di:waypoint x="810" y="260"/>
+        <di:waypoint x="950" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ready_to_both_edge" bpmnElement="ready_to_both">
+        <di:waypoint x="1000" y="260"/>
+        <di:waypoint x="1050" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="both_to_deposit_edge" bpmnElement="both_to_deposit">
+        <di:waypoint x="1100" y="260"/>
+        <di:waypoint x="1170" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="both_to_reserve_edge" bpmnElement="both_to_reserve">
+        <di:waypoint x="1075" y="285"/>
+        <di:waypoint x="1075" y="520"/>
+        <di:waypoint x="1120" y="520"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="reserve_to_prepare_edge" bpmnElement="reserve_to_prepare">
+        <di:waypoint x="1220" y="520"/>
+        <di:waypoint x="1245" y="520"/>
+        <di:waypoint x="1245" y="570"/>
+        <di:waypoint x="1270" y="570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="prepare_to_done_edge" bpmnElement="prepare_to_done">
+        <di:waypoint x="1480" y="460"/>
+        <di:waypoint x="1480" y="420"/>
+        <di:waypoint x="1365" y="420"/>
+        <di:waypoint x="1365" y="285"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="deposit_to_done_edge" bpmnElement="deposit_to_done">
+        <di:waypoint x="1270" y="260"/>
+        <di:waypoint x="1340" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="done_to_wants_edge" bpmnElement="done_to_wants">
+        <di:waypoint x="1390" y="260"/>
+        <di:waypoint x="1440" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="wants_to_print_edge" bpmnElement="wants_to_print">
+        <di:waypoint x="1465" y="235"/>
+        <di:waypoint x="1465" y="140"/>
+        <di:waypoint x="1560" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="wants_to_show_edge" bpmnElement="wants_to_show">
+        <di:waypoint x="1490" y="260"/>
+        <di:waypoint x="1560" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="print_to_all_edge" bpmnElement="print_to_all">
+        <di:waypoint x="1660" y="140"/>
+        <di:waypoint x="1735" y="140"/>
+        <di:waypoint x="1735" y="235"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="show_to_all_edge" bpmnElement="show_to_all">
+        <di:waypoint x="1660" y="260"/>
+        <di:waypoint x="1710" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="all_to_gone_edge" bpmnElement="all_to_gone">
+        <di:waypoint x="1760" y="260"/>
+        <di:waypoint x="1810" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="broken_to_repair_edge" bpmnElement="broken_to_repair">
+        <di:waypoint x="1480" y="698"/>
+        <di:waypoint x="1480" y="760"/>
+        <di:waypoint x="1560" y="760"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="repair_to_off_edge" bpmnElement="repair_to_off">
+        <di:waypoint x="1660" y="760"/>
+        <di:waypoint x="1740" y="760"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="low_to_oil_edge" bpmnElement="low_to_oil">
+        <di:waypoint x="336" y="520"/>
+        <di:waypoint x="390" y="520"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="oil_to_ordered_edge" bpmnElement="oil_to_ordered">
+        <di:waypoint x="490" y="520"/>
+        <di:waypoint x="540" y="520"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ordered_to_calm_edge" bpmnElement="ordered_to_calm">
+        <di:waypoint x="576" y="520"/>
+        <di:waypoint x="620" y="520"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="reads_edge" bpmnElement="reads">
+        <di:waypoint x="440" y="620"/>
+        <di:waypoint x="440" y="560"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="writes_edge" bpmnElement="writes">
+        <di:waypoint x="490" y="550"/>
+        <di:waypoint x="558" y="620"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="hint_edge" bpmnElement="hint">
+        <di:waypoint x="690" y="645"/>
+        <di:waypoint x="576" y="645"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="asks_edge" bpmnElement="asks">
+        <di:waypoint x="268" y="900"/>
+        <di:waypoint x="268" y="278"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="receipt_edge" bpmnElement="receipt">
+        <di:waypoint x="1828" y="278"/>
+        <di:waypoint x="1828" y="900"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="picture_2" name="Repair">
+    <bpmndi:BPMNPlane id="plane_2" bpmnElement="repair">
+      <bpmndi:BPMNShape id="seen_shape" bpmnElement="seen">
+        <dc:Bounds x="60" y="82" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="mend_shape" bpmnElement="mend">
+        <dc:Bounds x="150" y="60" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="mended_shape" bpmnElement="mended">
+        <dc:Bounds x="310" y="82" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="seen_to_mend_edge" bpmnElement="seen_to_mend">
+        <di:waypoint x="96" y="100"/>
+        <di:waypoint x="150" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mend_to_mended_edge" bpmnElement="mend_to_mended">
+        <di:waypoint x="250" y="100"/>
+        <di:waypoint x="310" y="100"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,35 @@
+{
+ "title": "Chairs repaired",
+ "summary": "Most chairs come in spring, before the gardens open.",
+ "source": "invented figures, made for this example",
+ "kind": "bar",
+ "x": {
+  "label": "Season"
+ },
+ "y": {
+  "label": "Chairs"
+ },
+ "series": [
+  {
+   "label": "Chairs",
+   "points": [
+    {
+     "x": "Spring",
+     "y": 34
+    },
+    {
+     "x": "Summer",
+     "y": 21
+    },
+    {
+     "x": "Autumn",
+     "y": 17
+    },
+    {
+     "x": "Winter",
+     "y": 0
+    }
+   ]
+  }
+ ]
+}

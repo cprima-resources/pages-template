@@ -1,0 +1,132 @@
+<page-content id="breadcrumb" tags="wa-breadcrumb wa-breadcrumb-item">
+<p class="ui-lead">The way from the start page to this one.</p>
+<live-example title="Path">
+<wa-breadcrumb label="You are here">
+  <wa-breadcrumb-item href="#/start">Start</wa-breadcrumb-item>
+  <wa-breadcrumb-item href="#/all-components">UI elements</wa-breadcrumb-item>
+  <wa-breadcrumb-item>Breadcrumb</wa-breadcrumb-item>
+</wa-breadcrumb>
+</live-example>
+<live-example title="Icon and other separator">
+<wa-breadcrumb label="You are here">
+  <wa-icon slot="separator" name="slash"></wa-icon>
+  <wa-breadcrumb-item href="#/start"><wa-icon slot="start" name="house"></wa-icon>Start</wa-breadcrumb-item>
+  <wa-breadcrumb-item href="#/example-screen">Orders</wa-breadcrumb-item>
+  <wa-breadcrumb-item>Order 1042</wa-breadcrumb-item>
+</wa-breadcrumb>
+</live-example>
+</page-content>
+
+<page-content id="pagination" tags="wa-pagination">
+<p class="ui-lead">Moves through a long list, page by page.</p>
+<live-example title="Pages">
+<wa-pagination id="list-pages" total="120" page-size="10" page="4" label="Pages of the list"></wa-pagination>
+<output id="list-page">Page 4</output>
+<script type="module">
+  const pagination = document.getElementById("list-pages");
+  pagination.addEventListener("wa-page-change", () => setTimeout(() => {
+    document.getElementById("list-page").textContent = `Page ${pagination.page}`;
+  }));
+</script>
+</live-example>
+<live-example title="Compact, with a summary" layout="stack">
+<wa-pagination total="120" page-size="10" page="2" format="compact" label="Compact"></wa-pagination>
+<wa-pagination total="45" page-size="10" page="1" with-summary with-edges label="With summary"></wa-pagination>
+</live-example>
+<live-example title="Looks and sizes" layout="stack">
+<wa-pagination total="50" page-size="10" page="2" appearance="filled" label="Filled"></wa-pagination>
+<wa-pagination total="50" page-size="10" page="2" appearance="plain" size="s" label="Plain and small"></wa-pagination>
+</live-example>
+</page-content>
+
+<page-content id="tab-group" tags="wa-tab-group wa-tab wa-tab-panel">
+<p class="ui-lead">Several contents in one place, one visible at a time.</p>
+<live-example title="Tabs above" layout="block">
+<wa-tab-group active="work">
+  <wa-tab panel="work">Work</wa-tab>
+  <wa-tab panel="price">Price</wa-tab>
+  <wa-tab panel="later" disabled>Later</wa-tab>
+  <wa-tab-panel name="work">A new seat for the chair, and oil for the wood.</wa-tab-panel>
+  <wa-tab-panel name="price">65 €, with the material.</wa-tab-panel>
+  <wa-tab-panel name="later">Nothing yet.</wa-tab-panel>
+</wa-tab-group>
+</live-example>
+<live-example title="Tabs at the side" layout="block">
+<wa-tab-group placement="start">
+  <wa-tab panel="profile">Profile</wa-tab>
+  <wa-tab panel="notices">Notices</wa-tab>
+  <wa-tab-panel name="profile">Name and picture</wa-tab-panel>
+  <wa-tab-panel name="notices">When we may write to you</wa-tab-panel>
+</wa-tab-group>
+</live-example>
+<live-example title="Many tabs" text="Arrows appear when there is no room." layout="block">
+<wa-tab-group>
+  <wa-tab panel="m1">January</wa-tab><wa-tab panel="m2">February</wa-tab><wa-tab panel="m3">March</wa-tab>
+  <wa-tab panel="m4">April</wa-tab><wa-tab panel="m5">May</wa-tab><wa-tab panel="m6">June</wa-tab>
+  <wa-tab panel="m7">July</wa-tab><wa-tab panel="m8">August</wa-tab><wa-tab panel="m9">September</wa-tab>
+  <wa-tab-panel name="m1">31 days</wa-tab-panel><wa-tab-panel name="m2">28 days</wa-tab-panel><wa-tab-panel name="m3">31 days</wa-tab-panel>
+  <wa-tab-panel name="m4">30 days</wa-tab-panel><wa-tab-panel name="m5">31 days</wa-tab-panel><wa-tab-panel name="m6">30 days</wa-tab-panel>
+  <wa-tab-panel name="m7">31 days</wa-tab-panel><wa-tab-panel name="m8">31 days</wa-tab-panel><wa-tab-panel name="m9">30 days</wa-tab-panel>
+</wa-tab-group>
+</live-example>
+</page-content>
+
+<page-content id="stepper" tags="wa-stepper wa-step">
+<p class="ui-lead">Shows the steps of a task and which one is next.</p>
+<live-example title="Steps" layout="block">
+<wa-stepper active="address">
+  <wa-step name="basket" completed>Basket</wa-step>
+  <wa-step name="address">Address</wa-step>
+  <wa-step name="pay">Payment</wa-step>
+</wa-stepper>
+</live-example>
+<live-example title="Upright, with descriptions" layout="block">
+<wa-stepper active="saw" orientation="vertical">
+  <wa-step name="measure" completed>Measure<span slot="description">Twice</span></wa-step>
+  <wa-step name="saw">Saw<span slot="description">Once</span></wa-step>
+  <wa-step name="smooth">Smooth<span slot="description">Along the grain</span></wa-step>
+</wa-stepper>
+</live-example>
+<live-example title="Icons, and going there by a click" layout="block">
+<wa-stepper active="one" clickable>
+  <wa-step name="one"><wa-icon slot="icon" name="user"></wa-icon>Person</wa-step>
+  <wa-step name="two"><wa-icon slot="icon" name="truck"></wa-icon>Delivery</wa-step>
+  <wa-step name="three" variant="success"><wa-icon slot="icon" name="flag"></wa-icon>Ready</wa-step>
+</wa-stepper>
+</live-example>
+</page-content>
+
+<page-content id="tree" tags="wa-tree wa-tree-item">
+<p class="ui-lead">Things inside other things, to open and to choose.</p>
+<live-example title="Folders" layout="block">
+<wa-tree>
+  <wa-tree-item expanded>Workshop
+    <wa-tree-item expanded>Orders
+      <wa-tree-item selected>Chair</wa-tree-item>
+      <wa-tree-item>Table</wa-tree-item>
+    </wa-tree-item>
+    <wa-tree-item>Bills
+      <wa-tree-item>2026</wa-tree-item>
+      <wa-tree-item>2027</wa-tree-item>
+    </wa-tree-item>
+  </wa-tree-item>
+</wa-tree>
+</live-example>
+<live-example title="Choose several" layout="block">
+<wa-tree selection="multiple">
+  <wa-tree-item expanded>Wood
+    <wa-tree-item selected>Oak</wa-tree-item>
+    <wa-tree-item>Beech</wa-tree-item>
+  </wa-tree-item>
+  <wa-tree-item disabled>Metal</wa-tree-item>
+</wa-tree>
+</live-example>
+<live-example title="Icons and lines" layout="block">
+<wa-tree style="--indent-guide-width: 1px; --indent-guide-color: var(--theme-border)">
+  <wa-tree-item expanded><wa-icon name="folder-open"></wa-icon>&nbsp;Pictures
+    <wa-tree-item><wa-icon name="image"></wa-icon>&nbsp;Hills</wa-tree-item>
+    <wa-tree-item><wa-icon name="image"></wa-icon>&nbsp;Sea</wa-tree-item>
+  </wa-tree-item>
+</wa-tree>
+</live-example>
+</page-content>

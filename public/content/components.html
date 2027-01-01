@@ -1,0 +1,149 @@
+<!-- The reference of single components. -->
+
+<page-content id="all-components">
+<p class="ui-lead">The reference of single components by group. The field above the navigation finds them by name.</p>
+<div id="all-elements"></div>
+<style>
+  #all-elements h2 { margin-top: 2rem; }
+  #all-elements h2 i { width: 1.75rem; color: var(--theme-accent); font-size: 1.1rem; }
+  #all-elements ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr)); gap: .6rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+  #all-elements li { margin: 0; }
+  #all-elements a { display: block; padding: .6rem .9rem; border: 1px solid var(--theme-border); border-radius: .4rem; text-decoration: none; }
+  #all-elements a:hover { border-color: var(--theme-accent); background: var(--theme-surface); }
+</style>
+<script type="module">
+  import { groups, slug } from "./site.js";
+  document.getElementById("all-elements").innerHTML = groups.filter((group) => group.under === "Single components" && !group.plain).map((group) => `
+    <h2><i class="fa-solid fa-${group.icon}" aria-hidden="true"></i>${group.title}</h2><p>${group.text}</p>
+    <ul>${group.pages.map((title) => `<li><a href="#/${slug(title)}">${title}</a></li>`).join("")}</ul>`).join("");
+</script>
+</page-content>
+
+<page-content id="example-screen">
+<p class="ui-lead">An example screen, built from the elements. The figures are invented, and nothing is sent or kept.</p>
+
+<div class="figures">
+  <wa-card><p>Open orders</p><strong id="open-orders">3</strong><wa-badge variant="warning" appearance="filled" pill>1 is late</wa-badge></wa-card>
+  <wa-card><p>Finished this month</p><strong>28</strong><wa-badge variant="success" appearance="filled" pill>4 more than last month</wa-badge></wa-card>
+  <wa-card><p>Income this month</p><strong><wa-format-number type="currency" currency="EUR" value="7420" maximum-fraction-digits="0" lang="en"></wa-format-number></strong><wa-progress-bar value="74" label="Share of the monthly goal"></wa-progress-bar><small>74 % of the goal</small></wa-card>
+</div>
+
+<wa-tab-group active="orders">
+  <wa-tab panel="orders">Orders</wa-tab>
+  <wa-tab panel="history">History</wa-tab>
+  <wa-tab panel="settings">Settings</wa-tab>
+
+  <wa-tab-panel name="orders">
+    <div class="tools">
+      <wa-input id="order-search" type="search" label="Find an order" placeholder="Name or work" with-clear><wa-icon slot="start" name="magnifying-glass"></wa-icon></wa-input>
+      <wa-select id="order-state" label="State" value="all">
+        <wa-option value="all">All</wa-option>
+        <wa-option value="open">Open</wa-option>
+        <wa-option value="late">Late</wa-option>
+        <wa-option value="done">Done</wa-option>
+      </wa-select>
+      <wa-button id="order-new" variant="brand"><wa-icon slot="start" name="plus"></wa-icon>New order</wa-button>
+    </div>
+    <div class="ui-table" tabindex="0" role="region" aria-label="Orders">
+      <table>
+        <thead><tr><th scope="col">Customer</th><th scope="col">Work</th><th scope="col">Due</th><th scope="col">State</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table>
+    </div>
+    <p id="order-count" role="status"></p>
+  </wa-tab-panel>
+
+  <wa-tab-panel name="history">
+    <wa-timeline>
+      <wa-timeline-item variant="success"><wa-icon slot="icon" name="check"></wa-icon><strong>Chair repaired</strong><br>Collected by Kim at 14:10</wa-timeline-item>
+      <wa-timeline-item variant="brand"><wa-icon slot="icon" name="truck"></wa-icon><strong>Oak boards delivered</strong><br>12 boards, all in order</wa-timeline-item>
+      <wa-timeline-item variant="warning"><wa-icon slot="icon" name="clock"></wa-icon><strong>Table postponed</strong><br>The varnish needs two more days</wa-timeline-item>
+    </wa-timeline>
+  </wa-tab-panel>
+
+  <wa-tab-panel name="settings">
+    <form id="settings-form" class="settings">
+      <wa-input label="Name of the workshop" value="Workshop at the mill" required></wa-input>
+      <wa-number-input label="Orders per week" hint="New orders beyond this number get a later date." value="8" min="1" max="40"></wa-number-input>
+      <wa-radio-group label="Remind customers" value="day" orientation="horizontal">
+        <wa-radio value="never">Never</wa-radio>
+        <wa-radio value="day">One day before</wa-radio>
+        <wa-radio value="week">One week before</wa-radio>
+      </wa-radio-group>
+      <wa-switch checked>Show prices including tax</wa-switch>
+      <wa-button type="submit" variant="brand">Save</wa-button>
+    </form>
+  </wa-tab-panel>
+</wa-tab-group>
+
+<wa-dialog id="order-dialog" label="New order">
+  <form id="order-form" class="settings">
+    <wa-input name="customer" label="Customer" required autofocus></wa-input>
+    <wa-input name="work" label="Work" required></wa-input>
+    <wa-slider name="days" label="Due in days" min="1" max="30" value="7" with-tooltip></wa-slider>
+  </form>
+  <wa-button slot="footer" appearance="outlined" data-dialog="close">Cancel</wa-button>
+  <wa-button slot="footer" variant="brand" type="submit" form="order-form">Add</wa-button>
+</wa-dialog>
+<wa-toast id="example-toast" placement="bottom-end"></wa-toast>
+
+<style>
+  .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+  .figures p { margin: 0; color: var(--theme-quiet); }
+  .figures strong { display: block; margin: .25rem 0 .6rem; font-size: 2rem; line-height: 1.1; }
+  .figures small { display: block; margin-top: .4rem; }
+  .tools { display: grid; grid-template-columns: 1fr 10rem auto; align-items: end; gap: 1rem; margin: 1rem 0; }
+  .settings { display: grid; gap: 1.5rem; justify-items: start; max-width: 32rem; margin: 1rem 0; }
+  .settings > :is(wa-input, wa-number-input, wa-slider) { width: 100%; }
+  @media (max-width: 599px) { .tools { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script type="module">
+  const orders = [
+    { customer: "Kim", work: "Chair, new seat", days: 2, state: "open" },
+    { customer: "Alex", work: "Bookshelf, 2 m", days: 9, state: "open" },
+    { customer: "Robin", work: "Table, new varnish", days: -1, state: "late" },
+    { customer: "Sam", work: "Picture frame", days: -6, state: "done" },
+    { customer: "Jo", work: "Drawer, new handle", days: -8, state: "done" },
+  ];
+  const looks = { open: ["brand", "Open"], late: ["warning", "Late"], done: ["success", "Done"] };
+  const part = (id) => document.getElementById(id);
+  const dialog = part("order-dialog");
+
+  function show() {
+    const words = (part("order-search").value ?? "").toLowerCase();
+    const state = part("order-state").value ?? "all";
+    const rows = orders.filter((order) => `${order.customer} ${order.work}`.toLowerCase().includes(words)
+      && (state === "all" || order.state === state));
+    part("orders").replaceChildren(...rows.map((order) => {
+      const row = document.createElement("tr");
+      const due = Object.assign(document.createElement("wa-relative-time"), { lang: "en" });
+      due.setAttribute("date", new Date(Date.now() + order.days * 86400000).toISOString());
+      due.setAttribute("numeric", "auto");
+      const tag = document.createElement("wa-tag");
+      tag.setAttribute("variant", looks[order.state][0]);
+      tag.setAttribute("size", "s");
+      tag.textContent = looks[order.state][1];
+      for (const content of [order.customer, order.work, due, tag]) row.insertCell().append(content);
+      return row;
+    }));
+    part("order-count").textContent = rows.length ? `${rows.length} of ${orders.length} orders` : "No order fits.";
+    part("open-orders").textContent = orders.filter((order) => order.state !== "done").length;
+  }
+
+  part("order-search").addEventListener("input", show);
+  part("order-search").addEventListener("wa-clear", () => setTimeout(show));
+  part("order-state").addEventListener("change", show);
+  part("order-new").addEventListener("click", () => { dialog.open = true; });
+  part("order-form").addEventListener("submit", (event) => {
+    const data = new FormData(event.target);
+    orders.unshift({ customer: data.get("customer"), work: data.get("work"), days: Number(data.get("days")), state: "open" });
+    event.target.reset();
+    dialog.open = false;
+    show();
+    part("example-toast").create("The order was added.", { variant: "success", icon: "check" });
+  });
+  part("settings-form").addEventListener("submit", () =>
+    part("example-toast").create("The settings were saved.", { variant: "success", icon: "check" }));
+  show();
+</script>
+</page-content>

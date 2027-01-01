@@ -1,0 +1,42 @@
+{
+ "title": "Who repairs what",
+ "summary": "Six people, sorted by name.",
+ "source": "invented people",
+ "entries": [
+  {
+   "name": "Tansy Quill",
+   "what": "Books and paper",
+   "place": "Room 1",
+   "contact": "quill@example.com"
+  },
+  {
+   "name": "Orrin Vale",
+   "what": "Chairs and tables",
+   "place": "Room 2",
+   "contact": "vale@example.com"
+  },
+  {
+   "name": "Linnet Marsh",
+   "what": "Lamps",
+   "place": "Room 2",
+   "contact": "marsh@example.com"
+  },
+  {
+   "name": "Corbin Ashwood",
+   "what": "Doors and windows",
+   "place": "Yard",
+   "contact": "ashwood@example.com"
+  },
+  {
+   "name": "Wren Hollis",
+   "what": "Clocks, by appointment",
+   "contact": "hollis@example.com"
+  },
+  {
+   "name": "Bram Tolliver",
+   "what": "Baskets",
+   "place": "Yard",
+   "contact": "tolliver@example.com"
+  }
+ ]
+}

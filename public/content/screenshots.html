@@ -1,0 +1,53 @@
+<!-- Pictures with metadata. -->
+
+<page-content id="picture-metadata">
+<p class="ui-lead">Reads what a PNG says about itself, and calculates the checksum of its pixels again. The format is a draft. The <a href="screenshots.html">page with screenshots</a> uses it.</p>
+<live-example title="A picture that matches" text="The schema of a version is given by the page." layout="stack">
+<ui-artifact id="artifact-good"></ui-artifact>
+<script type="module">
+  import "ui";
+  const folder = "fixtures/screenshots/";
+  const reader = document.getElementById("artifact-good");
+  reader.schemas = { "0.1.1-draft": await (await fetch(`${folder}artifact-metadata-0.1.1-draft.schema.json`)).json() };
+  await reader.load(`${folder}form-1.0.0.png`);
+</script>
+</live-example>
+<live-example title="A picture that is refused" text="Without the schema its version is not known. Damaged files and metadata above 1 MiB are refused too." layout="stack">
+<ui-artifact src="fixtures/screenshots/form-1.0.0.png"></ui-artifact>
+</live-example>
+</page-content>
+
+<page-content id="picture-with-marks">
+<p class="ui-lead">Dimming, rectangles and highlights that lie over a picture. They are data; the pixels stay as they are.</p>
+<live-example title="A dialog in focus" text="Each kind of mark can be switched off." layout="stack">
+<ui-annotated id="annotated"></ui-annotated>
+<script type="module">
+  import "ui";
+  document.getElementById("annotated").show({
+    src: "fixtures/screenshots/dialog-1.0.0.png", alt: "Made-up dialog: Remove this item?", width: 960, height: 540,
+    annotations: [
+      { kind: "dim", strength: 0.7, holes: [{ shape: "rounded-rectangle", box: { x: 256, y: 146, width: 448, height: 228 } }] },
+      { kind: "highlight", box: { x: 284, y: 172, width: 210, height: 38 }, role: "accent" },
+      { kind: "rectangle", box: { x: 550, y: 300, width: 128, height: 46 }, label: "Cannot be undone", role: "danger" },
+    ],
+  });
+</script>
+</live-example>
+<wa-callout variant="warning"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong>Dimming hides nothing.</strong> Everyone can switch it off and see what is below. Private data must be removed from the pixels.</wa-callout>
+<h2>On a slide</h2>
+<p>These marks are not written in the page: the pictures carry them in themselves, and the page reads them. The words stand beside the picture, where they cover nothing. The last picture carries no marks, and says so. The switch shows the same content as slides.</p>
+<ui-frames embedded>
+<section class="ui-frame" id="marks-table">
+<h3>What is new in the table</h3>
+<ui-marked-picture src="fixtures/screenshots/table-1.1.0.png" schema="fixtures/screenshots/artifact-metadata-0.1.1-draft.schema.json" alt="Made-up program with a table of things" data-steps></ui-marked-picture>
+</section>
+<section class="ui-frame" id="marks-dialog">
+<h3>Before you press the button</h3>
+<ui-marked-picture src="fixtures/screenshots/dialog-1.0.0.png" schema="fixtures/screenshots/artifact-metadata-0.1.1-draft.schema.json" alt="Made-up dialog: Remove this item?" data-steps></ui-marked-picture>
+</section>
+<section class="ui-frame" id="marks-none">
+<h3>A picture without marks</h3>
+<ui-marked-picture src="fixtures/screenshots/slide-1.0.0.png" schema="fixtures/screenshots/artifact-metadata-0.1.1-draft.schema.json" alt="Made-up slide" data-steps></ui-marked-picture>
+</section>
+</ui-frames>
+</page-content>

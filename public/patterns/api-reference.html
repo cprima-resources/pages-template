@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="api-reference">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference – cprima styleguide</title>
+<meta name="description" content="The layout api-reference: a library of some hundred entries as a tree. The library is made up.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<nav data-region="sidebar" aria-label="Entries">
+  <ui-search for="entries" label="Find an entry"></ui-search>
+  <ui-tree id="entries"></ui-tree>
+</nav>
+
+<main id="main" data-region="main">
+  <ui-breadcrumbs></ui-breadcrumbs>
+  <ui-symbols></ui-symbols>
+</main>
+
+<aside data-region="aside" aria-label="Outline"><ui-toc for="main" label="In this entry"></ui-toc></aside>
+
+<footer data-region="footer">
+<site-footer></site-footer>
+</footer>
+
+<script type="module">
+  import { startApiReference } from "ui";
+  startApiReference({ src: "../fixtures/data/symbols.json" });
+</script>
+</body>
+</html>

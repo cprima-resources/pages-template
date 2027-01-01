@@ -1,0 +1,26 @@
+{
+ "title": "Before the workshop opens",
+ "summary": "One person asks, another looks and answers.",
+ "source": "an invented list",
+ "mode": "challenge-response",
+ "code": "List 1",
+ "revision": "second version",
+ "items": [
+  {
+   "challenge": "Floor",
+   "response": "Dry"
+  },
+  {
+   "challenge": "Windows",
+   "response": "Open"
+  },
+  {
+   "challenge": "First-aid box",
+   "response": "Full"
+  },
+  {
+   "challenge": "Machines",
+   "response": "Off"
+  }
+ ]
+}

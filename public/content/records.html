@@ -1,0 +1,88 @@
+<page-content id="genealogy">
+<p class="ui-lead">Who descends from whom: one origin, its children, and their children.</p>
+<live-example title="Ten programs" text="A line that has ended says so in words." layout="stack">
+<ui-genealogy src="fixtures/data/genealogy.json"></ui-genealogy>
+</live-example>
+<h2>Rules</h2>
+<ul>
+<li>Each member has one parent. When two lines come together again, use a <a href="#/git-graph">git graph</a>.</li>
+<li>What has ended is said in words; the dashed line only repeats it.</li>
+<li>More than 60 members are refused with a sentence.</li>
+</ul>
+</page-content>
+
+<page-content id="topology-map">
+<p class="ui-lead">What stands where, and what is connected with what.</p>
+<live-example title="Three zones" text="The kind of line says the state, and the table below says it in words." layout="stack">
+<ui-topology src="fixtures/data/topology.json"></ui-topology>
+</live-example>
+<live-example title="Wrong data" text="A link to something that is in no zone." layout="stack">
+<ui-topology id="topology-wrong"></ui-topology>
+<script type="module">
+  import "ui";
+  document.getElementById("topology-wrong").data = {"title": "A map", "summary": "One link leads nowhere.", "zones": [{"id": "a", "label": "Here", "nodes": [{"id": "x", "label": "Box"}]}], "links": [{"from": "x", "to": "y", "label": "letters"}]};
+</script>
+</live-example>
+<h2>Rules</h2>
+<ul>
+<li>A zone is a place or a responsibility, never decoration.</li>
+<li>Every link says what goes there. “Connected” is not enough.</li>
+<li>For what needs what, use the <a href="#/dependency-graph">dependency graph</a>.</li>
+</ul>
+</page-content>
+
+<page-content id="market-report">
+<p class="ui-lead">Many values that change, each with its course, and one of them large.</p>
+<live-example title="Five packages in one week" text="A missing value leaves a gap in the line, and is no zero." layout="stack">
+<ui-market src="fixtures/data/market.json"></ui-market>
+</live-example>
+<h2>Rules</h2>
+<ul>
+<li>Each small line has a scale of its own: it shows the course, not the size. The numbers show the size.</li>
+<li>More and less are said with a sign and an arrow, and not with a colour: more is not always better.</li>
+<li>The large chart names its lowest and its highest value.</li>
+</ul>
+</page-content>
+
+<page-content id="certificate">
+<p class="ui-lead">What was tried, by whom, when, and for what it does not hold.</p>
+<live-example title="A test that was passed" text="The limits stand on the certificate itself, not in small print elsewhere." layout="stack">
+<article class="ui-certificate" aria-labelledby="certificate-one">
+  <p class="ui-certificate-kind">Certificate of a test</p>
+  <h3 id="certificate-one">stock-reader 1.3.0</h3>
+  <p>read all 241 made-up files of the test set without a wrong line.</p>
+  <dl>
+    <div><dt>Tried on</dt><dd><time datetime="2026-12-04">4 December 2026</time></dd></div>
+    <div><dt>Tried by</dt><dd>Tansy Quill</dd></div>
+    <div><dt>Holds for</dt><dd>version 1.3.0 only</dd></div>
+    <div><dt>Number</dt><dd><code>T-2026-118</code></dd></div>
+  </dl>
+  <p class="ui-certificate-limit"><strong>Not tried:</strong> files over 2 GB, and text that is written from right to left.</p>
+</article>
+</live-example>
+<h2>Rules</h2>
+<ul>
+<li>Say for which version it holds, and what was not tried.</li>
+<li>No seal and no signature that looks real. This is a record, and no proof.</li>
+<li>Results with findings belong into <a href="#/example-to-download">Where it was tried</a>.</li>
+</ul>
+</page-content>
+
+<page-content id="transcript">
+<p class="ui-lead">Who said what, and when.</p>
+<live-example title="Fourteen minutes at night" text="People, a program, and a time of which nothing is known." layout="stack">
+<ol class="ui-transcript" aria-label="Talk in the workshop">
+  <li><p><time>03:17</time> <strong>Orrin Vale</strong></p><p>The labels have stopped. The printer says nothing.</p></li>
+  <li><p><time>03:19</time> <strong>Linnet Marsh</strong></p><p>The server still sends. I see forty labels waiting.</p></li>
+  <li data-kind="machine"><p><time>03:20</time> <strong>File server</strong> <small>program</small></p><p><code>queue: 40 waiting, last answer 03:11</code></p></li>
+  <li data-kind="gap"><p><time>03:20</time> to <time>03:31</time>: nothing was written down.</p></li>
+  <li><p><time>03:31</time> <strong>Orrin Vale</strong></p><p>The cable was loose. It prints again.</p></li>
+</ol>
+</live-example>
+<h2>Rules</h2>
+<ul>
+<li>Words stay as they were said. What was left out is marked as a gap.</li>
+<li>A program is called a program.</li>
+<li>For times and distances, use the <a href="#/incident-timeline">incident timeline</a>.</li>
+</ul>
+</page-content>

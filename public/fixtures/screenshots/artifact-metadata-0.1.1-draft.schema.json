@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "artifact-metadata 0.1.1-draft (PROPOSAL, not approved): what a screenshot says about itself",
+  "description": "Stored as JSON (UTF-8) in one iTXt chunk with the keyword artifact-metadata. Difference to the draft 0.1.0: a screenshot names the version of the thing it shows, its layout, theme, language and size, and the picture it replaces, and marks to lay over it. The reference to a capture document, required in 0.1.0, is optional here. Only the kind screenshot is described.",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "kind", "id", "title", "createdAt", "producer", "image", "details"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "artifact-metadata" },
+    "schemaVersion": { "const": "0.1.1-draft" },
+    "kind": { "const": "screenshot" },
+    "id": { "type": "string", "format": "uuid" },
+    "title": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "producer": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" } }
+    },
+    "image": {
+      "type": "object",
+      "description": "pixelsSha256 covers the decoded 8-bit RGB pixels, row by row, so that embedding does not change it.",
+      "required": ["width", "height", "pixelsSha256"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "pixelsSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "details": {
+      "type": "object",
+      "required": ["subject", "layout", "theme", "language", "viewport", "scale", "masking"],
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "type": "object",
+          "description": "What is shown, and the version of it. Not the version of this format.",
+          "required": ["name", "version"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$" }
+          }
+        },
+        "layout": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "An id of layouts.json." },
+        "theme": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "language": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" },
+        "viewport": {
+          "type": "object",
+          "description": "Size of the window in CSS pixels. Times scale, it is the size of the picture.",
+          "required": ["width", "height"],
+          "additionalProperties": false,
+          "properties": { "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 } }
+        },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "masking": { "enum": ["off", "values", "strict"] },
+        "capture": {
+          "type": "object",
+          "description": "The ui-capture document the picture belongs to, when there is one. The fields are those of 0.1.0.",
+          "required": ["captureSchemaVersion", "captureId", "snapshotId", "windowId", "screenshotId"],
+          "additionalProperties": false,
+          "properties": {
+            "captureSchemaVersion": { "type": "string" },
+            "captureId": { "type": "string" },
+            "snapshotId": { "type": "string" },
+            "windowId": { "type": "string" },
+            "screenshotId": { "type": "string" }
+          }
+        },
+        "annotations": {
+          "type": "array",
+          "description": "Marks a viewer draws over the picture; the pixels stay unmarked. Boxes are in pixels of the picture and lie inside it. A dimming, at most one, is the lower layer, and its holes never touch the rectangles and highlights above. Dimming hides nothing: it is not masking of private data.",
+          "items": { "$ref": "#/$defs/annotation" }
+        },
+        "replaces": {
+          "type": "object",
+          "description": "The picture of the version before.",
+          "required": ["id", "version", "pixelsSha256"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "version": { "type": "string" },
+            "pixelsSha256": { "$ref": "#/$defs/sha256" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "annotation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "dim" },
+            "strength": { "type": "number", "minimum": 0, "maximum": 1, "description": "0.7 when it is missing." },
+            "holes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["box"],
+                "additionalProperties": false,
+                "properties": { "shape": { "$ref": "#/$defs/shape" }, "box": { "$ref": "#/$defs/box" }, "target": { "$ref": "#/$defs/target" } }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "box"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["rectangle", "highlight"] },
+            "shape": { "$ref": "#/$defs/shape" },
+            "box": { "$ref": "#/$defs/box" },
+            "target": { "$ref": "#/$defs/target" },
+            "label": { "type": "string", "minLength": 1 },
+            "labelAt": { "enum": ["top", "bottom", "left", "right"], "description": "The side of the mark where the label covers nothing that matters. top when it is missing." },
+            "role": { "enum": ["brand", "accent", "success", "warning", "danger"], "description": "What the colour is used for; the theme gives the value. brand when it is missing." }
+          }
+        }
+      ]
+    },
+    "shape": { "enum": ["rounded-rectangle", "ellipse"], "description": "rounded-rectangle when it is missing." },
+    "box": {
+      "type": "object",
+      "required": ["x", "y", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer", "minimum": 0 }, "y": { "type": "integer", "minimum": 0 },
+        "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "target": {
+      "type": "object",
+      "description": "The element of the capture document that is meant.",
+      "required": ["elementId"],
+      "additionalProperties": false,
+      "properties": { "elementId": { "type": "string", "minLength": 1 } }
+    }
+  }
+}

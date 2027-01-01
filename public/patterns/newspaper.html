@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="newspaper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sample Paper – cprima styleguide</title>
+<meta name="description" content="The layout newspaper: front page, sections and articles. The texts are Latin filler, the figures are invented.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main"><noscript><p>This example builds its pages with JavaScript, from the files in fixtures/articles.</p></noscript></main>
+
+<footer data-region="footer">
+<site-footer></site-footer>
+</footer>
+
+<script type="module">
+  import { startNewspaper } from "ui";
+  startNewspaper({ issue: "../fixtures/articles/issue.json" });
+</script>
+</body>
+</html>

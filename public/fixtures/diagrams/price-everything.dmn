@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definitions" name="Price of a loan, with everything" namespace="urn:example:workshop">
+  <itemDefinition name="season">
+    <typeRef>string</typeRef>
+    <allowedValues>
+      <text>"summer", "winter"</text>
+    </allowedValues>
+  </itemDefinition>
+  <inputData id="days" name="Days">
+    <variable name="Days" typeRef="number"/>
+  </inputData>
+  <inputData id="season" name="Season">
+    <variable name="Season" typeRef="season"/>
+  </inputData>
+  <inputData id="damage" name="Damage">
+    <variable name="Damage" typeRef="string"/>
+  </inputData>
+  <inputData id="training" name="Training">
+    <variable name="Training" typeRef="boolean"/>
+  </inputData>
+  <decision id="basic" name="Basic price">
+    <description>For one machine, without extras.</description>
+    <variable name="Basic price" typeRef="number"/>
+    <informationRequirement id="days_to_basic">
+      <requiredInput href="#days"/>
+    </informationRequirement>
+    <informationRequirement id="season_to_basic">
+      <requiredInput href="#season"/>
+    </informationRequirement>
+    <decisionTable id="basic_table" hitPolicy="FIRST">
+      <input id="basic_in1" label="Days">
+        <inputExpression typeRef="number">
+          <text>Days</text>
+        </inputExpression>
+      </input>
+      <input id="basic_in2" label="Season">
+        <inputExpression typeRef="season">
+          <text>Season</text>
+        </inputExpression>
+        <inputValues>
+          <text>"summer", "winter"</text>
+        </inputValues>
+      </input>
+      <output id="basic_out1" name="Basic price" typeRef="number"/>
+      <output id="basic_out2" name="Why" typeRef="string">
+        <outputValues>
+          <text>"short", "long", "cheap season"</text>
+        </outputValues>
+      </output>
+      <annotation name="Note"/>
+      <rule id="basic_rule1">
+        <inputEntry>
+          <text>&lt;= 2</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>30</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"short"</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>The machine is hardly used.</text>
+        </annotationEntry>
+      </rule>
+      <rule id="basic_rule2">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"winter"</text>
+        </inputEntry>
+        <outputEntry>
+          <text>12 * Days</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"cheap season"</text>
+        </outputEntry>
+        <annotationEntry>
+          <text/>
+        </annotationEntry>
+      </rule>
+      <rule id="basic_rule3">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>18 * Days</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"long"</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Everything else.</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="extras" name="Extras">
+    <variable name="Extras" typeRef="number"/>
+    <informationRequirement id="damage_to_extras">
+      <requiredInput href="#damage"/>
+    </informationRequirement>
+    <informationRequirement id="training_to_extras">
+      <requiredInput href="#training"/>
+    </informationRequirement>
+    <authorityRequirement id="terms_to_extras">
+      <requiredAuthority href="#terms"/>
+    </authorityRequirement>
+    <decisionTable id="extras_table" hitPolicy="COLLECT" aggregation="SUM">
+      <input id="extras_in1" label="Damage">
+        <inputExpression typeRef="string">
+          <text>Damage</text>
+        </inputExpression>
+        <inputValues>
+          <text>"none", "small", "large"</text>
+        </inputValues>
+      </input>
+      <input id="extras_in2" label="Training">
+        <inputExpression typeRef="boolean">
+          <text>Training</text>
+        </inputExpression>
+      </input>
+      <output id="extras_out1" name="Extras" typeRef="number"/>
+      <rule id="extras_rule1">
+        <inputEntry>
+          <text>"small"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>15</text>
+        </outputEntry>
+      </rule>
+      <rule id="extras_rule2">
+        <inputEntry>
+          <text>"large"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>90</text>
+        </outputEntry>
+      </rule>
+      <rule id="extras_rule3">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <outputEntry>
+          <text>25</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <knowledgeSource id="terms" name="Terms of the workshop"/>
+  <businessKnowledgeModel id="rounding" name="Round to whole coins">
+    <encapsulatedLogic>
+      <formalParameter name="amount" typeRef="number"/>
+      <literalExpression>
+        <text>floor(amount + 0.5)</text>
+      </literalExpression>
+    </encapsulatedLogic>
+  </businessKnowledgeModel>
+  <decision id="price" name="Price">
+    <question>What does the customer pay?</question>
+    <variable name="Price" typeRef="number"/>
+    <informationRequirement id="basic_to_price">
+      <requiredDecision href="#basic"/>
+    </informationRequirement>
+    <informationRequirement id="extras_to_price">
+      <requiredDecision href="#extras"/>
+    </informationRequirement>
+    <knowledgeRequirement id="rounding_to_price">
+      <requiredKnowledge href="#rounding"/>
+    </knowledgeRequirement>
+    <context>
+      <contextEntry>
+        <variable name="Sum"/>
+        <literalExpression>
+          <text>Basic price + Extras</text>
+        </literalExpression>
+      </contextEntry>
+      <contextEntry>
+        <variable name="Least"/>
+        <literalExpression>
+          <text>30</text>
+        </literalExpression>
+      </contextEntry>
+      <contextEntry>
+        <literalExpression>
+          <text>if Sum &lt; Least
+then Least
+else Round to whole coins(Sum)</text>
+        </literalExpression>
+      </contextEntry>
+    </context>
+  </decision>
+  <textAnnotation id="why">
+    <text>Taxes are not part of this example.</text>
+  </textAnnotation>
+  <association id="why_to_price">
+    <sourceRef href="#why"/>
+    <targetRef href="#price"/>
+  </association>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="picture">
+      <dmndi:DMNShape id="days_shape" dmnElementRef="days">
+        <dc:Bounds x="60" y="430" width="140" height="50"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="season_shape" dmnElementRef="season">
+        <dc:Bounds x="240" y="430" width="140" height="50"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="damage_shape" dmnElementRef="damage">
+        <dc:Bounds x="440" y="430" width="140" height="50"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="training_shape" dmnElementRef="training">
+        <dc:Bounds x="620" y="430" width="140" height="50"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="basic_shape" dmnElementRef="basic">
+        <dc:Bounds x="130" y="250" width="180" height="70"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="extras_shape" dmnElementRef="extras">
+        <dc:Bounds x="510" y="250" width="180" height="70"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="terms_shape" dmnElementRef="terms">
+        <dc:Bounds x="760" y="250" width="160" height="70"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="rounding_shape" dmnElementRef="rounding">
+        <dc:Bounds x="620" y="70" width="170" height="70"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="price_shape" dmnElementRef="price">
+        <dc:Bounds x="320" y="70" width="180" height="70"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="why_shape" dmnElementRef="why">
+        <dc:Bounds x="70" y="75" width="170" height="60"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="days_to_basic_edge" dmnElementRef="days_to_basic">
+        <di:waypoint x="130" y="430"/>
+        <di:waypoint x="220" y="320"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="season_to_basic_edge" dmnElementRef="season_to_basic">
+        <di:waypoint x="310" y="430"/>
+        <di:waypoint x="220" y="320"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="damage_to_extras_edge" dmnElementRef="damage_to_extras">
+        <di:waypoint x="510" y="430"/>
+        <di:waypoint x="600" y="320"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="training_to_extras_edge" dmnElementRef="training_to_extras">
+        <di:waypoint x="690" y="430"/>
+        <di:waypoint x="600" y="320"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="terms_to_extras_edge" dmnElementRef="terms_to_extras">
+        <di:waypoint x="760" y="285"/>
+        <di:waypoint x="690" y="285"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="basic_to_price_edge" dmnElementRef="basic_to_price">
+        <di:waypoint x="220" y="250"/>
+        <di:waypoint x="410" y="140"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="extras_to_price_edge" dmnElementRef="extras_to_price">
+        <di:waypoint x="600" y="250"/>
+        <di:waypoint x="410" y="140"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="rounding_to_price_edge" dmnElementRef="rounding_to_price">
+        <di:waypoint x="620" y="105"/>
+        <di:waypoint x="500" y="105"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="why_to_price_edge" dmnElementRef="why_to_price">
+        <di:waypoint x="240" y="105"/>
+        <di:waypoint x="320" y="105"/>
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

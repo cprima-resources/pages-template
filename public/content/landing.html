@@ -1,0 +1,51 @@
+<page-content id="choosing-a-landing-page">
+<p class="ui-lead">A landing page says what something is and for whom, and leads to one action. Which page it is follows from what is presented, not from where it is hosted or whether it costs money.</p>
+<div class="ui-table" tabindex="0" role="region" aria-label="The eight landing pages"><table>
+<thead><tr><th scope="col">Page</th><th scope="col">For</th><th scope="col">The one action</th><th scope="col">Layout</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="patterns/landing-project.html">Project page</a></th><td>an open project</td><td>Open the repository</td><td><code>landing-project</code></td></tr>
+<tr><th scope="row"><a href="patterns/landing-tool.html">Tool page</a></th><td>something to use at once</td><td>Use it, in the page itself</td><td><code>landing-tool</code></td></tr>
+<tr><th scope="row"><a href="patterns/landing-concept.html">Concept page</a></th><td>one idea</td><td>Explore it</td><td><code>landing-concept</code></td></tr>
+<tr><th scope="row"><a href="patterns/landing-presentation.html">Presentation page</a></th><td>a talk</td><td>Open the slides</td><td><code>landing-presentation</code></td></tr>
+<tr><th scope="row"><a href="patterns/landing-resource.html">Resource page</a></th><td>files to take away</td><td>Get the files</td><td><code>landing-resource</code></td></tr>
+<tr><th scope="row"><a href="patterns/landing-event.html">Event page</a></th><td>something on one day</td><td>Sign up, or view the programme</td><td><code>landing-event</code></td></tr>
+<tr><th scope="row"><a href="patterns/landing-product.html">Product page</a></th><td>something that is sold</td><td>Buy it or try it</td><td><code>landing-product</code></td></tr>
+<tr><th scope="row"><a href="patterns/landing-profile.html">Profile page</a></th><td>a person or a company</td><td>Look at the work</td><td><code>landing-profile</code></td></tr>
+</tbody></table></div>
+<h2>The same page as slides</h2>
+<p>The product page, the project page and the event page are made of frames in the shape 16:9. The switch “Page / Slides” shows the same frames in the other form; nothing is written twice. On a wide screen a frame is at least as high as 16:9 and grows with its content. On a phone held upright it is an ordinary section.</p>
+<code-block label="Frames for both forms">
+<ui-frames>
+  <section class="ui-frame" id="start">One message</section>
+  <section class="ui-frame" id="what">The next one <aside class="notes">Only for the speaker</aside></section>
+</ui-frames>
+</code-block>
+<h2>Blocks</h2>
+<p>Only the opening and the next step are needed. Everything else is there when it has something to say.</p>
+<live-example title="Resources" text="A heading that is a link, one sentence, and what kind of thing it is." layout="stack">
+<ul class="ui-resources">
+  <li><h3><a href="patterns/learning.html">Exercises</a></h3><p>A short course with questions.</p><p class="ui-quiet">21 lessons</p></li>
+  <li><h3><a href="#/dictionary">Words</a></h3><p>What the words on this website mean.</p><p class="ui-quiet">Dictionary</p></li>
+</ul>
+</live-example>
+<live-example title="Evidence" text="A claim, its number, and where the number can be looked up. Without a source, leave it out." layout="stack">
+<dl class="ui-evidence">
+  <div><dt>No line runs through a foreign dot</dt><dd><strong>60</strong> made-up histories were measured; the drawing is on the page <a href="#/git-graph">Git graph</a></dd></div>
+  <div><dt>Nothing was typed by hand</dt><dd><strong>2</strong> files were measured by a tool; see <a href="#/example-to-download">Example to download</a></dd></div>
+</dl>
+</live-example>
+<live-example title="Pictures of a program" text="Each picture says in one line what it shows." layout="stack">
+<ul class="ui-showcase">
+  <li><figure><img src="fixtures/screenshots/table-2.0.0.png" width="1280" height="720" alt="A table with all things and their places" loading="lazy"><figcaption>The list</figcaption></figure></li>
+  <li><figure><img src="fixtures/screenshots/form-1.0.0.png" width="1280" height="720" alt="A form for a new thing" loading="lazy"><figcaption>Something new</figcaption></figure></li>
+</ul>
+</live-example>
+<h2>Rules</h2>
+<ul>
+<li>The first screen says what it is, for whom, and has the one action.</li>
+<li>One main action. It may stand there twice, at the top and at the end, with the same words and the same address.</li>
+<li>A link says where it leads. “Learn more” does not.</li>
+<li>A demonstration works. A picture of a program is a picture, and says so.</li>
+<li>Placeholders for logos and quotes are called placeholders until a real one is there, with permission.</li>
+</ul>
+</page-content>

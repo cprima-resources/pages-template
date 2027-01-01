@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="pricing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prices – cprima styleguide</title>
+<meta name="description" content="The layout pricing: price tiers, comparison, questions. Product and prices are invented.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+<nav class="ui-product" aria-label="Tidy Shelf"><strong>Tidy Shelf</strong> <a href="landing-product.html">Product</a> <a href="pricing.html" aria-current="page">Prices</a></nav>
+<h1>What Tidy Shelf costs</h1>
+<ui-prices currency="EUR" tax="including 19 % tax">
+  <ul class="ui-tiers">
+    <li class="ui-tier">
+      <h2>Single</h2>
+      <p>For one person.</p>
+      <p class="ui-price" data-month="0" data-year="0">0 € per month, including 19 % tax</p>
+      <ul><li>50 entries</li><li>One list</li></ul>
+      <wa-button appearance="outlined" variant="neutral">Start with Single</wa-button>
+    </li>
+    <li class="ui-tier" data-highlight>
+      <p class="ui-tier-mark">Our suggestion for teams</p>
+      <h2>Team</h2>
+      <p>For up to ten people.</p>
+      <p class="ui-price" data-month="12" data-year="120">12 € per month, including 19 % tax</p>
+      <ul><li>Any number of entries</li><li>Shared lists</li><li>Reminders</li></ul>
+      <wa-button variant="brand">Choose Team</wa-button>
+    </li>
+    <li class="ui-tier">
+      <h2>House</h2>
+      <p>For more than ten people.</p>
+      <p class="ui-price" data-month="39" data-year="390">39 € per month, including 19 % tax</p>
+      <ul><li>Everything in Team</li><li>Several places</li><li>Help by telephone</li></ul>
+      <wa-button appearance="outlined" variant="neutral">Choose House</wa-button>
+    </li>
+  </ul>
+</ui-prices>
+<section aria-labelledby="compare">
+<h2 id="compare">Compare the tiers</h2>
+<ui-compare><table>
+  <thead><tr><th scope="col">Feature</th><th scope="col">Single</th><th scope="col">Team</th><th scope="col">House</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Entries</th><td>50</td><td>any number</td><td>any number</td></tr>
+    <tr><th scope="row">Shared lists</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Places</th><td>1</td><td>1</td><td>up to 20</td></tr>
+  </tbody>
+</table></ui-compare>
+</section>
+<section aria-labelledby="questions">
+<h2 id="questions">Questions and answers</h2>
+<div class="ui-questions">
+  <details open><summary>Can I stop at any time?</summary><p>Yes. A monthly tier ends with the month, a yearly one with the year. Money for a year that has begun is not paid back.</p></details>
+  <details><summary>What happens to my list then?</summary><p>You can save it as a file before and after the end.</p></details>
+</div>
+</section>
+</main>
+
+<footer data-region="footer">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "An example page. The product, its prices and the quote are invented; nothing can be bought here."
+}
+</script></site-footer>
+</footer>
+</body>
+</html>

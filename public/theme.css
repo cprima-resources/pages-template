@@ -14,11 +14,34 @@
   --theme-on-brand: #ffffff;
 }
 
-/* The page itself. */
-header { padding: .75rem 1.25rem; background: var(--theme-brand); color: var(--theme-on-brand); }
-main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem; }
-.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1rem 0; }
-#checks { padding: 0; list-style: none; }
-#checks li { padding: .4rem 0; border-bottom: 1px solid var(--theme-border); }
-#checks [data-state="good"] strong { color: var(--theme-success); }
-#checks [data-state="bad"] strong { color: var(--theme-danger); }
+/* The frame that stands in for the window of another program; see window-frame.js. */
+window-frame { display: block; min-width: 0; }
+window-frame > div:last-child { min-width: 280px; max-width: 100%; margin-top: 1rem; padding-bottom: 14px; overflow: hidden; border: 1px solid var(--theme-border); background: var(--theme-surface); resize: horizontal; }
+window-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.window-pair { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.window-pair > window-frame { max-width: 100%; }
+
+/* The drawing of an editor window; see editor-frame.js. The view itself never moves in the document, or it would load again. */
+editor-frame { display: block; min-width: 0; }
+.editor-window { display: grid; grid-template-areas: "bar side editor" "bar side panel"; width: 100%; box-sizing: border-box; margin-top: 1rem; overflow: auto; border: 1px solid var(--theme-border); background: var(--theme-surface); color: var(--theme-quiet); font-family: var(--ui-font-control); }
+.editor-window[data-place="side"] { grid-template-columns: 2.5rem var(--view-width) minmax(14rem, 1fr); grid-template-rows: minmax(8rem, var(--view-height)) 4rem; }
+.editor-window[data-place="panel"] { grid-template-columns: 2.5rem 6rem minmax(var(--view-width), 1fr); grid-template-rows: 8rem var(--view-height); }
+.editor-window[data-place="editor"] { grid-template-columns: 2.5rem 6rem minmax(var(--view-width), 1fr); grid-template-rows: var(--view-height) 4rem; }
+.editor-part { box-sizing: border-box; padding: .4rem .6rem; border: 0 solid var(--theme-border); border-width: 0 1px 1px 0; }
+.editor-part-bar { grid-area: bar; }
+.editor-part-side { grid-area: side; }
+.editor-part-editor { grid-area: editor; }
+.editor-part-panel { grid-area: panel; }
+.editor-window > iframe { z-index: 1; display: block; align-self: start; width: var(--view-width); height: var(--view-height); border: 0; }
+.editor-window[data-place="side"] > iframe { grid-area: side; }
+.editor-window[data-place="panel"] > iframe { grid-area: panel; }
+.editor-window[data-place="editor"] > iframe { grid-area: editor; }
+/* While the view loads, a turning ring lies over it; editor-frame.js sets and takes away data-loading. */
+.editor-window > .editor-loading { z-index: 2; display: none; place-items: center; align-self: start; width: var(--view-width); height: var(--view-height); background: var(--theme-surface); }
+.editor-window[data-loading] > .editor-loading { display: grid; }
+.editor-window[data-place="side"] > .editor-loading { grid-area: side; }
+.editor-window[data-place="panel"] > .editor-loading { grid-area: panel; }
+.editor-window[data-place="editor"] > .editor-loading { grid-area: editor; }
+.editor-loading::before { content: ""; width: 1.5rem; height: 1.5rem; box-sizing: border-box; border: 3px solid var(--theme-border); border-top-color: currentColor; border-radius: 50%; animation: editor-loading .8s linear infinite; }
+@keyframes editor-loading { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .editor-loading::before { animation-duration: 4s; } }

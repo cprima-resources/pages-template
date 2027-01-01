@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="documentation">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation – cprima styleguide</title>
+<meta name="description" content="The layout documentation, in one plain page: navigation tree, content, outline.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<nav data-region="sidebar" aria-label="Chapters">
+  <ui-search for="chapters" label="Find a chapter"></ui-search>
+  <ui-tree id="chapters"></ui-tree>
+</nav>
+
+<main id="main" data-region="main">
+  <ui-breadcrumbs></ui-breadcrumbs>
+  <h1>Care of wood</h1>
+  <p class="ui-lead">This is the layout “documentation” without the script that loads pages: one plain file, as a manual may have many.</p>
+  <section id="cleaning">
+    <h2>Cleaning</h2>
+    <p>Wipe along the grain with a cloth that is damp, not wet. Dry the surface at once.</p>
+    <p>Stronger means are rarely needed. Try them first where nobody looks.</p>
+  </section>
+  <section id="oiling">
+    <h2>Oiling</h2>
+    <p>Oil a table twice a year. Put on little, wait for twenty minutes, and wipe off what is left.</p>
+    <wa-callout variant="warning"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon>Spread used cloths out to dry. Crumpled up, they can catch fire by themselves.</wa-callout>
+  </section>
+  <section id="repairs">
+    <h2>Small repairs</h2>
+    <p>A dent often rises again under a damp cloth and a warm iron. A scratch needs fine sandpaper and new oil.</p>
+  </section>
+<p class="ui-page-note">An example page of the <a href="../index.html#/all-layouts">layouts</a>.</p>
+</main>
+
+<aside data-region="aside" aria-label="Outline"><ui-toc for="main" label="On this page"></ui-toc></aside>
+
+<footer data-region="footer">
+<site-footer></site-footer>
+</footer>
+
+<script type="module">
+  import "ui";
+  const tree = document.getElementById("chapters");
+  tree.items = [
+    { title: "Wood", items: [{ title: "Care of wood", href: "documentation.html" }] },
+    { title: "Other layouts", items: [{ title: "Web page", href: "webpage.html" }, { title: "Explorer", href: "explorer.html" }, { title: "Workbench", href: "workbench.html" }, { title: "Presentation", href: "presentation.html" }] },
+  ];
+  tree.current = "documentation.html";
+  document.querySelector("ui-breadcrumbs").items = [{ title: "Manual", href: "../index.html#/all-layouts" }, { title: "Wood" }, { title: "Care of wood" }];
+</script>
+</body>
+</html>

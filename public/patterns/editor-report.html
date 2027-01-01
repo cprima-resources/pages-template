@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="editor-report" data-host="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor report – cprima styleguide</title>
+<meta name="description" content="A report about a whole project, in an editor of VS Code. The project is made up.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js" data-only="editor-panel"></script>
+<link rel="stylesheet" href="editor-host.css"> <!-- stands in for the editor: in VS Code these values come from the theme of the reader -->
+</head>
+<body>
+<main data-region="main"><editor-report icon="../images/icon.svg"></editor-report></main>
+<script type="module">
+  import { host } from "./editor-host.js";
+  await customElements.whenDefined("editor-report");
+  const view = document.querySelector("editor-report");
+  await host(view, "editor-report", "../fixtures/data/project.json", () => view.nothing("There is no project here.", { id: "choose", label: "Choose a folder" }));
+</script>
+</body>
+</html>

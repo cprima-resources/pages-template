@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="package-registry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package registry – cprima styleguide</title>
+<meta name="description" content="The layout package-registry: three registries in the same page. The packages are made up.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<ui-toolbar data-region="toolbar" label="Registry">
+  <label>Registry <select></select></label>
+  <span>The packages are made up; the files have the form of the real answers.</span>
+</ui-toolbar>
+
+<div class="ui-beside">
+  <main id="main" data-region="main">
+    <ui-breadcrumbs></ui-breadcrumbs>
+    <h1>Packages</h1>
+  </main>
+  <aside data-region="aside" aria-label="Facts"></aside>
+</div>
+
+<footer data-region="footer">
+<site-footer></site-footer>
+</footer>
+
+<script type="module">
+  import { startRegistry } from "ui";
+  startRegistry({ sources: [
+    { title: "NuGet", src: "../fixtures/data/packages-nuget.json" },
+    { title: "npm", src: "../fixtures/data/packages-npm.json" },
+    { title: "PyPI", src: "../fixtures/data/packages-pypi.json" },
+  ] });
+</script>
+</body>
+</html>

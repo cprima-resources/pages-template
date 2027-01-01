@@ -1,0 +1,197 @@
+<!-- Layouts for extensions of VS Code. The editor around them is a drawing, and all entries are made up. -->
+
+<page-content id="sidebar-tree">
+<p class="ui-lead">A filter, a tree, and below it the details of what was chosen. For things that stand inside each other.</p>
+<live-example title="In the editor" text="Choose a step, then another place or width: it stays chosen. The line between tree and details can be moved with the pointer and with the arrow keys." layout="block">
+<editor-frame title="Sidebar tree" src="patterns/sidebar-tree.html" place="side"></editor-frame>
+</live-example>
+<h2>What the size does</h2>
+<ul>
+<li>The details stand below the tree. Where there is width but little height, as in the panel, they stand beside it.</li>
+<li>Below 400 pixels of width and 260 of height there is no room for details; Enter opens the entry.</li>
+<li>Lower than 170 pixels, the filter moves into the title row.</li>
+<li>Nothing is moved sideways. Long names end in dots, and the details have them whole.</li>
+</ul>
+<h2>When not to use it</h2>
+<ul>
+<li>When the tree of the editor itself will do: it is faster, and readers know it. This one is for a tree with a filter for fields, or with details.</li>
+<li>For a list without branches: <a href="#/sidebar-list">Sidebar list</a>.</li>
+<li>For a wizard with steps. Short questions belong into the input box of the editor.</li>
+</ul>
+<h2>Keys</h2>
+<div class="ui-table" tabindex="0" role="region" aria-label="Keys"><table>
+<thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd></th><td>chooses the entry above or below</td></tr>
+<tr><th scope="row"><kbd>→</kbd></th><td>opens an entry, then goes into it</td></tr>
+<tr><th scope="row"><kbd>←</kbd></th><td>closes an entry, then goes to the one above it</td></tr>
+<tr><th scope="row"><kbd>Home</kbd> <kbd>End</kbd> <kbd>Page ↑</kbd> <kbd>Page ↓</kbd></th><td>the first, the last, a screen further</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd></th><td>opens the entry in the editor</td></tr>
+<tr><th scope="row"><kbd>Tab</kbd></th><td>goes to the actions of the chosen row, and on</td></tr>
+<tr><th scope="row"><kbd>Esc</kbd></th><td>from an action back to the row; in the filter, clears it</td></tr>
+</tbody></table></div>
+<h2>Use</h2>
+<code-block label="The view and its data">
+<editor-records form="tree" heading="Steps" note="kind"></editor-records>
+<script type="module">
+  const vscode = acquireVsCodeApi();
+  const view = document.querySelector("editor-records");
+  view.actions = { row: [{ id: "copy", label: "Copy the name", icon: "copy" }], more: [{ id: "report", label: "Write a report" }] };
+  view.state = vscode.getState(); // a hidden view loses its content, and gets it back here
+  view.addEventListener("editor-state", ({ detail }) => vscode.setState(detail.state));
+  view.addEventListener("editor-open", ({ detail }) => vscode.postMessage(detail));
+  view.data = entries; // contract records/1, contracts/records.schema.json
+</script>
+</code-block>
+</page-content>
+
+<page-content id="sidebar-list">
+<p class="ui-lead">A filter, the number of entries, and two lines for each. For entries that are all of one kind.</p>
+<live-example title="In the editor" text="Type severity == error, or just a word. The first line is the name, the second says where." layout="block">
+<editor-frame title="Sidebar list" src="patterns/sidebar-list.html" place="side"></editor-frame>
+</live-example>
+<h2>What the size does</h2>
+<ul>
+<li>It looks the same in every width; there is only more room for the second line.</li>
+<li>Lower than 170 pixels, the filter moves into the title row.</li>
+</ul>
+<h2>When not to use it</h2>
+<ul>
+<li>For problems in files: the editor has its own list for them, and it marks the lines, too.</li>
+<li>When entries have to be compared by their fields: <a href="#/panel-table">Panel table</a>.</li>
+<li>For settings or a log. The editor has places for both.</li>
+</ul>
+<h2>Keys</h2>
+<div class="ui-table" tabindex="0" role="region" aria-label="Keys"><table>
+<thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd></th><td>chooses the entry above or below</td></tr>
+<tr><th scope="row"><kbd>Home</kbd> <kbd>End</kbd> <kbd>Page ↑</kbd> <kbd>Page ↓</kbd></th><td>the first, the last, a screen further</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd></th><td>opens the entry in the editor</td></tr>
+<tr><th scope="row"><kbd>Tab</kbd></th><td>goes to the actions of the chosen row, and on</td></tr>
+<tr><th scope="row"><kbd>Esc</kbd></th><td>from an action back to the row; in the filter, clears it</td></tr>
+</tbody></table></div>
+<h2>Use</h2>
+<code-block label="The view and its data">
+<editor-records form="list" heading="Problems" note="path"></editor-records>
+<script type="module">
+  const vscode = acquireVsCodeApi();
+  const view = document.querySelector("editor-records");
+  view.actions = { row: [{ id: "copy", label: "Copy the name", icon: "copy" }], more: [{ id: "report", label: "Write a report" }] };
+  view.state = vscode.getState(); // a hidden view loses its content, and gets it back here
+  view.addEventListener("editor-state", ({ detail }) => vscode.setState(detail.state));
+  view.addEventListener("editor-open", ({ detail }) => vscode.postMessage(detail));
+  view.data = entries; // contract records/1, contracts/records.schema.json
+</script>
+</code-block>
+</page-content>
+
+<page-content id="panel-table">
+<p class="ui-lead">A filter, a dense table, and to its right the details. For many entries with the same fields.</p>
+<live-example title="In the editor" text="A click on the head of a column sorts. Make it narrow: the table becomes a list with two lines." layout="block">
+<editor-frame title="Panel table" src="patterns/panel-table.html" place="panel"></editor-frame>
+</live-example>
+<h2>What the size does</h2>
+<ul>
+<li>Below 560 pixels the details stand below the table, or go when there is no height for them; Enter opens the entry.</li>
+<li>Below 400 pixels of width the columns go: the first field is the first line, the others follow in the second.</li>
+<li>At 77 pixels, the lowest a panel can be, the filter and the rows are left.</li>
+</ul>
+<h2>When not to use it</h2>
+<ul>
+<li>When the list of problems of the editor will do.</li>
+<li>For something that must always be seen: the panel is often closed.</li>
+<li>For things inside each other: <a href="#/sidebar-tree">Sidebar tree</a>.</li>
+</ul>
+<h2>Keys</h2>
+<div class="ui-table" tabindex="0" role="region" aria-label="Keys"><table>
+<thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd></th><td>chooses the entry above or below</td></tr>
+<tr><th scope="row"><kbd>Home</kbd> <kbd>End</kbd> <kbd>Page ↑</kbd> <kbd>Page ↓</kbd></th><td>the first, the last, a screen further</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd></th><td>opens the entry in the editor</td></tr>
+<tr><th scope="row"><kbd>Tab</kbd></th><td>goes to the actions of the chosen row, and on</td></tr>
+<tr><th scope="row"><kbd>Esc</kbd></th><td>from an action back to the row; in the filter, clears it</td></tr>
+</tbody></table></div>
+<h2>Use</h2>
+<code-block label="The view and its data">
+<editor-records form="table" heading="Problems" columns="name severity rule path line"></editor-records>
+<script type="module">
+  const vscode = acquireVsCodeApi();
+  const view = document.querySelector("editor-records");
+  view.actions = { row: [{ id: "copy", label: "Copy the name", icon: "copy" }], more: [{ id: "report", label: "Write a report" }] };
+  view.state = vscode.getState(); // a hidden view loses its content, and gets it back here
+  view.addEventListener("editor-state", ({ detail }) => vscode.setState(detail.state));
+  view.addEventListener("editor-open", ({ detail }) => vscode.postMessage(detail));
+  view.data = entries; // contract records/1, contracts/records.schema.json
+</script>
+</code-block>
+</page-content>
+
+<page-content id="editor-report">
+<p class="ui-lead">A text with headings about a whole project: what it is, what was found, and what belongs to it. Every file leads back to the code.</p>
+<live-example title="In the editor" text="It opens beside the code, as a file does. The icon of the extension stands beside the title, and nowhere else." layout="block">
+<editor-frame title="Editor report" src="patterns/editor-report.html" place="editor"></editor-frame>
+</live-example>
+<h2>What belongs into it</h2>
+<ul>
+<li>First one sentence, then the facts, then what was found, and details last.</li>
+<li>Every place in the code is a link with file and line.</li>
+<li>Below 400 pixels of width, long paths break into lines; nothing is moved sideways.</li>
+</ul>
+<h2>When not to use it</h2>
+<ul>
+<li>For something that changes while it is read. A report is a picture of one moment; say of which.</li>
+<li>For a single message. The editor has notices for that.</li>
+</ul>
+<h2>Use</h2>
+<code-block label="The report and its data">
+<editor-report icon="icon.svg"></editor-report>
+<script type="module">
+  const vscode = acquireVsCodeApi();
+  const report = document.querySelector("editor-report");
+  report.wait("Reading the project…");
+  report.addEventListener("editor-open", ({ detail }) => vscode.postMessage(detail)); // { path, line }
+  report.data = project; // contract project/1, contracts/project.schema.json
+</script>
+</code-block>
+</page-content>
+
+<page-content id="view-in-vs-code">
+<p class="ui-lead">One program, read in three ways. It looks like a part of the editor, because every colour and typeface comes from the editor.</p>
+<live-example title="Rows, tree, source" text="Choose a step, then another view: the step stays chosen, and the filter stays as it is. The program is made up." layout="block">
+<window-frame title="A program in the viewer" src="patterns/editor-panel.html" width="700" height="640" choices='{"host": ["light", "dark", "contrast"], "state": ["ready", "loading", "empty", "failed", "broken"]}'></window-frame>
+</live-example>
+<live-example title="With a filter" text="What was found is whole. What leads to it is a quiet line, and everything else is gone." layout="block">
+<window-frame title="The viewer with a filter" src="patterns/editor-panel.html" width="420" height="420" given='{"filter": "oak board"}' choices='{"view": ["rows", "tree", "source"], "host": ["light", "dark", "contrast"]}'></window-frame>
+</live-example>
+<p>The report about a whole project is a layout of its own: <a href="#/editor-report">Editor report</a>.</p>
+<h2>Use</h2>
+<code-block label="A view and its program">
+<editor-view></editor-view>
+<script type="module">
+  const view = document.querySelector("editor-view");
+  view.wait("Reading the file…");
+  view.data = program; // contract program/1, contracts/program.schema.json
+  view.addEventListener("editor-select", ({ detail }) => console.log(detail.id, detail.from, detail.to));
+  view.addEventListener("editor-open", ({ detail }) => console.log(detail.path));
+</script>
+</code-block>
+<h2>Keys</h2>
+<div class="ui-table" tabindex="0" role="region" aria-label="Keys"><table>
+<thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd></th><td>the step above or below</td></tr>
+<tr><th scope="row"><kbd>→</kbd></th><td>opens a step, then goes into it</td></tr>
+<tr><th scope="row"><kbd>←</kbd></th><td>closes a step, then goes to the one above</td></tr>
+<tr><th scope="row"><kbd>Home</kbd> <kbd>End</kbd></th><td>the first and the last step</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd></th><td>opens the file that a step calls</td></tr>
+</tbody></table></div>
+<h2>Rules</h2>
+<ul>
+<li>A step is a row, never a box in a box. What belongs to it stands below it, behind a line.</li>
+<li>A colour is chosen for what it means. Purple is the edge of another file, and a state is always a word, too.</li>
+<li>Content is never cut off. Only the folder in the band at the top may end in dots; its tooltip has the rest.</li>
+<li>What is chosen is always visible: the steps above it open by themselves.</li>
+</ul>
+</page-content>

@@ -1,0 +1,63 @@
+{
+ "title": "Wood in store",
+ "summary": "The points stand below each other, so that sizes can be compared at a glance.",
+ "source": "invented figures, made for this example",
+ "sum": "Together",
+ "columns": [
+  {
+   "id": "boards",
+   "label": "Boards"
+  },
+  {
+   "id": "volume",
+   "label": "Volume",
+   "unit": "m³"
+  },
+  {
+   "id": "dry",
+   "label": "Dry since"
+  }
+ ],
+ "rows": [
+  {
+   "label": "Ash",
+   "values": {
+    "boards": 48,
+    "volume": 1.25,
+    "dry": "2024"
+   }
+  },
+  {
+   "label": "Beech",
+   "values": {
+    "boards": 112,
+    "volume": 3.5,
+    "dry": "2025"
+   }
+  },
+  {
+   "label": "Larch",
+   "values": {
+    "boards": 9,
+    "volume": 0.375,
+    "dry": "2026"
+   }
+  },
+  {
+   "label": "Oak",
+   "values": {
+    "boards": 1030,
+    "volume": 18,
+    "dry": "2022"
+   }
+  },
+  {
+   "label": "Pear",
+   "values": {
+    "boards": null,
+    "volume": null,
+    "dry": "not counted"
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "contract": "definitions/1",
+  "title": "Words of a workshop",
+  "terms": [
+    {
+      "id": "wip",
+      "term": "WIP",
+      "long": "Work in progress",
+      "kind": "own wording",
+      "text": "Everything that has been begun and is not finished yet. It takes up room, and nobody can use it.",
+      "distinct": { "term": "stock", "text": "that is finished, and waits." },
+      "example": "Three chairs without seats are work in progress. Six seats on the shelf are stock."
+    },
+    {
+      "id": "stock",
+      "term": "Stock",
+      "kind": "own wording",
+      "text": "What is finished, or was bought, and waits until somebody needs it.",
+      "distinct": { "term": "wip", "text": "nobody is working on it." },
+      "image": { "src": "../../images/drawing-05.svg", "alt": "A drawing made by a program", "credit": "own drawing", "license": "Apache-2.0", "place": "half", "focus": { "x": 50, "y": 50 } }
+    },
+    {
+      "id": "flow",
+      "term": "Flow",
+      "kind": "own wording",
+      "text": "Work that moves from one step to the next without waiting.",
+      "image": { "src": "../../images/sea.svg", "alt": "The sea under an evening sky, a drawing", "credit": "own drawing", "license": "Apache-2.0", "place": "background", "focus": { "x": 75, "y": 50 } }
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "wip-or-stock",
+      "title": "Begun or finished?",
+      "sides": [
+        { "label": "WIP", "kind": "own wording", "text": "Begun, and not finished." },
+        { "label": "Stock", "kind": "own wording", "text": "Finished, and not needed yet." }
+      ],
+      "text": "Both take up room. Only one of them can be given to somebody today."
+    }
+  ]
+}

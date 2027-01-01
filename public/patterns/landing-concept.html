@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="landing-concept">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept page – cprima styleguide</title>
+<meta name="description" content="The layout landing-concept: explains one idea, shows it, and leads to the place where it can be tried.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+<section class="ui-hero">
+  <div>
+    <h1>A branch keeps its lane</h1>
+    <p>How to draw the history of a repository so that people can follow it with a finger. For everybody who has to explain what was merged, and when.</p>
+    <div class="ui-hero-actions"><wa-button variant="brand" size="l" href="../index.html#/git-graph">Explore a history with its lanes</wa-button><a href="#rules">The three rules</a></div>
+  </div>
+  <img src="../images/night.svg" width="800" height="450" alt="Hills at night, a drawing">
+</section>
+<section aria-labelledby="problem">
+<h2 id="problem">The problem</h2>
+<p>A list of changes has one order: the day. A history with branches has two: the day, and what builds on what. A list cannot show the second one, and a drawing with crossing lines shows neither.</p>
+</section>
+<section aria-labelledby="rules">
+<h2 id="rules">Three rules</h2>
+<ul class="ui-features">
+  <li><i class="fa-solid fa-grip-lines-vertical" aria-hidden="true"></i><h3>One lane for one branch</h3><p>From its first commit to the merge, the line never leaves its lane.</p></li>
+  <li><i class="fa-solid fa-recycle" aria-hidden="true"></i><h3>Free lanes are used again</h3><p>So the drawing stays narrow, after one empty row.</p></li>
+  <li><i class="fa-solid fa-ban" aria-hidden="true"></i><h3>No line through a foreign dot</h3><p>If one is in the way, the line takes a lane of its own.</p></li>
+</ul>
+</section>
+<section aria-labelledby="see">
+<h2 id="see">See it</h2>
+<p>Choose a commit. The strong line is everything it builds on.</p>
+<ui-commits src="../fixtures/data/git-history.json" max-height="22rem"></ui-commits>
+</section>
+<section aria-labelledby="proof">
+<h2 id="proof">Does it hold?</h2>
+<dl class="ui-evidence">
+  <div><dt>No line runs through a foreign dot</dt><dd><strong>60</strong> made-up histories were measured. The test is part of the <a href="https://github.com/cprima-resources/web-assets">repository of web-assets</a></dd></div>
+  <div><dt>It stays narrow</dt><dd><strong>13</strong> lanes are enough for a made-up history of 1000 commits. The same test says so. <a href="../index.html#/git-graph">The page about the drawing</a></dd></div>
+</dl>
+</section>
+<section aria-labelledby="not">
+<h2 id="not">When it is the wrong picture</h2>
+<p>For who did how much, use a <a href="../index.html#/ranked-table">ranked table</a>. For what is new for readers, write a list.</p>
+</section>
+</main>
+
+<footer data-region="footer">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "An example page. The history is made up; the rules are those of the element on this page."
+}
+</script></site-footer>
+</footer>
+</body>
+</html>

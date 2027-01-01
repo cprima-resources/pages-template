@@ -1,0 +1,364 @@
+<!-- Each <page-content> is one page. The text of the brand guide is brand.md, so that it exists only once. -->
+
+<page-content id="brand-guide">
+<p class="ui-lead">Colours, typefaces, where the patterns come from, dos and don'ts. This page shows the file <a href="brand.md">brand.md</a>.</p>
+<div id="brand-text"><ui-state kind="loading" heading="Loading the brand guide"></ui-state></div>
+<style>
+  #brand-text table { display: block; max-width: 100%; overflow-x: auto; }
+  #brand-text h2 { margin-top: 2.5rem; }
+  #brand-text :is(th, td) { text-align: start; }
+</style>
+<script type="module">
+  const place = document.getElementById("brand-text");
+  try {
+    const answer = await fetch("brand.md");
+    if (!answer.ok) throw new Error(`brand.md: ${answer.status}`);
+    const text = (await answer.text()).replace(/^# .*\n/, "").replace(/<!--.*?-->\n?/g, "");
+    const source = Object.assign(document.createElement("script"), { type: "text/markdown", textContent: text });
+    const shown = document.createElement("wa-markdown");
+    shown.append(source);
+    place.replaceChildren(shown);
+  } catch (error) {
+    console.error(error);
+    place.firstElementChild.setAttribute("kind", "error");
+    place.firstElementChild.setAttribute("heading", "The brand guide could not be loaded");
+  }
+</script>
+</page-content>
+
+<page-content id="solarized-orange">
+<p class="ui-lead">What can be read on solarized-orange (#cb4b16), and what cannot. The numbers are calculated while you look at this page.</p>
+<live-example title="The bar" text="White (#ffffff) text, of any size. This is the header of every page." layout="stack">
+<div class="bar"><strong>Short heading</strong><span>Ordinary text</span></div>
+<style>.bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; padding: .9rem 1.25rem; background: var(--theme-brand); color: var(--theme-on-brand); } .bar strong { font-size: 1.4rem; }</style>
+</live-example>
+<live-example title="solarized-base3" text="Only large and bold, in the bar and on labels (#fdf6e3)." layout="stack">
+<div class="base3-bar"><strong>Large and bold</strong><strong class="label">Label</strong></div>
+<style>
+  .base3-bar { display: flex; align-items: center; gap: 1.25rem; padding: .9rem 1.25rem; background: var(--solarized-orange); color: var(--solarized-base3); font-size: 1.5rem; }
+  .base3-bar .label { padding: 0 .5rem; background: var(--solarized-base3); color: var(--solarized-orange); }
+</style>
+</live-example>
+<section id="section-measured">
+  <h2>Measured</h2>
+  <p>Contrast of solarized-orange with white, black and every base tone. From <a href="tokens.json">tokens.json</a>.</p>
+  <div class="ui-table" tabindex="0" role="region" aria-label="Contrast of solarized-orange"><table>
+    <thead><tr><th scope="col">With</th><th scope="col">Value</th><th scope="col">Contrast</th><th scope="col">Allowed for</th></tr></thead>
+    <tbody id="orange-rows"></tbody>
+  </table></div>
+</section>
+<style>#orange-rows i { display: inline-block; width: 1rem; height: 1rem; margin-right: .5rem; border: 1px solid var(--theme-border); vertical-align: -.15rem; }</style>
+<script type="module">
+  const light = (colour) => [1, 3, 5].map((at) => parseInt(colour.slice(at, at + 2), 16) / 255)
+    .map((c) => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).reduce((sum, c, at) => sum + c * [.2126, .7152, .0722][at], 0);
+  const { "solarized-orange": orange } = await (await fetch("tokens.json")).json();
+  document.getElementById("orange-rows").innerHTML = orange.contrast.map((row) => {
+    const [high, low] = [light(orange.value), light(row.value)].sort((a, b) => b - a);
+    const ratio = (high + .05) / (low + .05);
+    return `<tr><th scope="row"><i style="background: ${row.value}"></i>${row.with}</th><td><code>${row.value}</code></td>
+      <td>${ratio.toFixed(3)}</td><td>${ratio >= 4.5 ? "any text" : ratio >= 3 ? "large or bold text only" : "no text"}</td></tr>`;
+  }).join("");
+</script>
+</page-content>
+
+<page-content id="colours">
+<p class="ui-lead">Eleven names carry every colour of a page; a theme gives them values, and the page uses only the names.</p>
+<section id="section-names">
+  <h2>The names and their present values</h2>
+  <p>They belong to the theme chosen at the top of the page.</p>
+  <ul class="tiles" id="theme-colours"></ul>
+</section>
+<live-example title="Text colours" text="Body text, quieter text, and the four colours with a meaning. All are readable on the ground and on the surface." layout="stack">
+<p>Ordinary text, <span style="color: var(--theme-quiet)">quieter text</span>, and <span style="color: var(--theme-accent)">accent</span>.</p>
+<p>
+  <strong style="color: var(--theme-success)">Saved.</strong>
+  <strong style="color: var(--theme-warning)">Nearly full.</strong>
+  <strong style="color: var(--theme-danger)">Not sent.</strong>
+</p>
+</live-example>
+<live-example title="Areas" text="Ground, surface and brand, each with its own text colour." layout="stack">
+<div style="padding: 1rem; border: 1px solid var(--theme-border); background: var(--theme-ground); color: var(--theme-text)">Ground: the page itself</div>
+<div style="padding: 1rem; background: var(--theme-surface); color: var(--theme-text)">Surface: areas that stand out a little</div>
+<div style="padding: 1rem; background: var(--theme-brand); color: var(--theme-on-brand)">Brand: the header of a page</div>
+</live-example>
+<section id="section-solarized">
+  <h2>The 16 Solarized colours</h2>
+  <p>They are the same in every theme. Use them for drawings and charts, not for text: some are too faint.</p>
+  <ul class="tiles small-tiles" id="solarized-colours"></ul>
+</section>
+<style>.small-tiles { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }</style>
+<script type="module">
+  const uses = {
+    ground: "The page itself", surface: "Areas that stand out", border: "Lines and frames", text: "Ordinary text",
+    quiet: "Less important text", accent: "Links and main actions", success: "It worked", warning: "Take care",
+    danger: "It failed, or cannot be undone", brand: "Header of the page", "on-brand": "Text on the brand colour",
+  };
+  const shades = ["base03", "base02", "base01", "base00", "base0", "base1", "base2", "base3",
+    "yellow", "orange", "red", "magenta", "violet", "blue", "cyan", "green"];
+  const tile = (name, use) => `<li class="tile"><div class="swatch" style="background: var(--${name})"></div>
+    <strong>${name.replace(/^\w+-/, "")}</strong><code data-name="--${name}"></code>${use ? `<br><span>${use}</span>` : ""}</li>`;
+  document.getElementById("theme-colours").innerHTML = Object.entries(uses).map(([name, use]) => tile(`theme-${name}`, use)).join("");
+  document.getElementById("solarized-colours").innerHTML = shades.map((name) => tile(`solarized-${name}`)).join("");
+  function values() {
+    const style = getComputedStyle(document.documentElement);
+    const fields = document.querySelectorAll("code[data-name]");
+    if (!fields.length) return document.removeEventListener("theme-change", values); // the page was left
+    for (const field of fields) field.textContent = style.getPropertyValue(field.dataset.name);
+  }
+  document.addEventListener("theme-change", values);
+  values();
+</script>
+</page-content>
+
+<page-content id="typography">
+<p class="ui-lead">Linux Libertine for text, Linux Biolinum for headings and controls, Noto Sans Mono for code.</p>
+<section id="section-typefaces">
+  <h2>The typefaces</h2>
+  <div class="faces">
+    <div style="font-family: var(--ui-font-text)"><strong>Linux Libertine</strong><p>Long text. <em>Italic</em>, <b>bold</b>, <b><em>bold italic</em></b>.<br>Käse, Öl, Übung, Straße. 0123456789</p></div>
+    <div style="font-family: var(--ui-font-heading)"><strong>Linux Biolinum</strong><p>Headings, controls, tables. <em>Italic</em>, <b>bold</b>.<br>Käse, Öl, Übung, Straße. 0123456789</p></div>
+    <div><strong style="font-family: var(--ui-font-code)">Noto Sans Mono</strong><p><code>const place = "drawer 4"; // 0O 1lI</code></p></div>
+    <div style="font-family: var(--ui-font-text)"><strong lang="hy">ՍՈՆԱ</strong><p>Armenian letters are in none of the three. They come from Sylfaen, Noto Serif Armenian, or what the device has.</p></div>
+  </div>
+  <p>The files come from <a href="https://assets.cprima.net/">assets.cprima.net</a>, with their licences beside them.</p>
+  <style>
+    .faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; margin: 1rem 0; }
+    .faces > div { padding: 1.25rem; border: 1px solid var(--theme-border); border-radius: .5rem; }
+    .faces strong { font-size: 2rem; line-height: 1.2; } .faces p { margin: .5rem 0 0; }
+  </style>
+</section>
+<live-example title="Headings" text="One first-level heading per page, then without leaving a level out." layout="block">
+<div class="headings">
+  <strong class="wa-heading-3xl">Largest heading</strong>
+  <strong class="wa-heading-2xl">Heading of a page</strong>
+  <strong class="wa-heading-xl">Heading of a section</strong>
+  <strong class="wa-heading-l">Heading of a part</strong>
+  <strong class="wa-heading-m">Small heading</strong>
+</div>
+<style>.headings strong { display: block; margin-bottom: .75rem; }</style>
+</live-example>
+<live-example title="Text" text="Running text is Linux Libertine; captions are for remarks." layout="block">
+<p class="ui-lead">Large body text introduces a page and says in one sentence what it is about.</p>
+<p>Ordinary body text is for everything that is really read. Keep lines below about 75 characters.</p>
+<p class="wa-body-s">Small body text suits side remarks.</p>
+<p class="wa-caption-m">A caption is quieter and goes below pictures and fields.</p>
+</live-example>
+<live-example title="Inside a line" text="Each of these has a meaning, not only a look." layout="block">
+<p>
+  <strong>Important</strong>, <em>stressed</em>, <mark>marked</mark>, <del>removed</del> and <ins>added</ins>,
+  <small>small print</small>, <abbr title="for example">e.g.</abbr>, H<sub>2</sub>O, 20 m<sup>2</sup>,
+  press <kbd>Ctrl</kbd> + <kbd>S</kbd>, and a <a href="#/typography">link</a>.
+</p>
+</live-example>
+</page-content>
+
+<page-content id="spacing">
+<p class="ui-lead">Ten steps of distance, so that things belonging together stand together.</p>
+<section id="section-steps">
+  <h2>The steps</h2>
+  <p>Use the names instead of numbers of your own.</p>
+  <div id="steps"></div>
+</section>
+<live-example title="Side by side" text="A cluster puts things in a row and wraps when there is no room." layout="block">
+<div class="wa-cluster wa-gap-m">
+  <wa-button>Back</wa-button>
+  <wa-button variant="brand">Next</wa-button>
+  <span>Step 2 of 4</span>
+</div>
+</live-example>
+<live-example title="One below the other" text="A stack keeps the same distance between all its parts." layout="block">
+<div class="wa-stack wa-gap-s">
+  <div class="box">First</div>
+  <div class="box">Second</div>
+  <div class="box">Third</div>
+</div>
+<style>.box { padding: .75rem 1rem; border: 1px solid var(--theme-border); background: var(--theme-surface); }</style>
+</live-example>
+<live-example title="Grid" text="As many columns as fit; on a phone it becomes one." layout="block">
+<div class="wa-grid wa-gap-m" style="--min-column-size: 9rem">
+  <div class="cell">One</div>
+  <div class="cell">Two</div>
+  <div class="cell">Three</div>
+  <div class="cell">Four</div>
+  <div class="cell">Five</div>
+</div>
+<style>.cell { padding: 1rem; background: var(--theme-surface); border-left: 4px solid var(--theme-accent); }</style>
+</live-example>
+<style>
+  #steps div { display: flex; align-items: center; gap: 1rem; padding: .25rem 0; }
+  #steps code { flex: 0 0 9rem; }
+  #steps span { height: 1rem; background: var(--theme-accent); border-radius: 2px; }
+</style>
+<script type="module">
+  const steps = document.getElementById("steps");
+  const style = getComputedStyle(document.documentElement);
+  steps.innerHTML = ["3xs", "2xs", "xs", "s", "m", "l", "xl", "2xl", "3xl", "4xl"]
+    .filter((step) => style.getPropertyValue(`--wa-space-${step}`))
+    .map((step) => `<div><code>--wa-space-${step}</code><span style="width: var(--wa-space-${step})"></span></div>`).join("");
+</script>
+</page-content>
+
+<page-content id="icon-set">
+<p class="ui-lead">A sensible selection of the free icons; choose one to copy its name.</p>
+<section id="section-find">
+  <h2>Find an icon</h2>
+  <wa-input id="icon-search" type="search" label="Name or purpose" placeholder="For instance: save" with-clear><wa-icon slot="start" name="magnifying-glass"></wa-icon></wa-input>
+  <p id="icon-count" role="status"></p>
+  <div id="icon-list"></div>
+</section>
+<live-example title="As a font" text="In the running text. The icon takes the colour and size of the text around it.">
+<span><i class="fa-solid fa-house" aria-hidden="true"></i> Start</span>
+<span style="font-size: 1.5rem"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Post</span>
+<span><i class="fa-regular fa-heart" aria-hidden="true"></i> Keep</span>
+<i class="fa-solid fa-lock" role="img" aria-label="Locked"></i>
+</live-example>
+<live-example title="Colours" text="One class each; without it an icon keeps the colour of the text.">
+<i class="fa-solid fa-circle-info fa-2x icon-accent" aria-hidden="true"></i>
+<i class="fa-solid fa-circle-check fa-2x icon-success" aria-hidden="true"></i>
+<i class="fa-solid fa-triangle-exclamation fa-2x icon-warning" aria-hidden="true"></i>
+<i class="fa-solid fa-circle-xmark fa-2x icon-danger" aria-hidden="true"></i>
+<i class="fa-solid fa-circle-question fa-2x icon-quiet" aria-hidden="true"></i>
+</live-example>
+<p>Inside components use the component <a href="#/icon">Icon</a> instead.</p>
+<style>
+  #icon-search { max-width: 24rem; }
+  #icon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .5rem; }
+  #icon-list button {
+    display: grid; justify-items: center; align-content: start; gap: .6rem; height: auto; min-height: 5.5rem; margin: 0; padding: .9rem .3rem .5rem;
+    border: 1px solid var(--theme-border); border-radius: .4rem; background: var(--theme-ground); color: var(--theme-text);
+    font: inherit; font-size: .8rem; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; cursor: pointer;
+  }
+  #icon-list button:hover { border-color: var(--theme-accent); background: var(--theme-surface); }
+  #icon-list i { font-size: 1.5rem; color: var(--theme-accent); }
+  #icon-list [hidden] { display: none; }
+</style>
+<script type="module">
+  const icons = {
+    house: "start home", bars: "menu", "magnifying-glass": "search find", gear: "settings options", user: "person account",
+    users: "people team group", "right-to-bracket": "sign in login", "right-from-bracket": "sign out logout", lock: "secure closed",
+    unlock: "open", key: "password access", shield: "safe protection", bell: "notice reminder", envelope: "mail post message",
+    phone: "call", comment: "talk remark", "paper-plane": "send", "share-nodes": "share", link: "address", globe: "world language web",
+    "location-dot": "place map", calendar: "date day", clock: "time", stopwatch: "duration", "pen-to-square": "edit change write",
+    pen: "write edit", trash: "delete remove", plus: "add new", minus: "less remove", check: "done yes ok", xmark: "close no",
+    "floppy-disk": "save", download: "fetch", upload: "send file", print: "paper", copy: "duplicate", paste: "insert",
+    scissors: "cut", "rotate-left": "undo back", "rotate-right": "redo again", "arrows-rotate": "refresh reload sync", file: "document",
+    "file-lines": "document text", folder: "directory", "folder-open": "directory", "box-archive": "archive store", database: "data store",
+    table: "rows columns", list: "lines", "chart-line": "figures trend", "chart-column": "figures bars", "chart-pie": "figures share",
+    image: "picture photo", camera: "photo", video: "film", music: "sound", microphone: "record speak", play: "start", pause: "wait",
+    stop: "end", "volume-high": "loud sound", "circle-info": "information note", "circle-question": "help question",
+    "circle-check": "done success", "circle-xmark": "failed error", "triangle-exclamation": "warning care", bug: "error fault",
+    wrench: "repair tool", hammer: "build tool", code: "program source", terminal: "command line", cloud: "online", wifi: "network",
+    plug: "power connect", "power-off": "switch off", "mobile-screen": "phone device", laptop: "computer device", desktop: "computer screen",
+    truck: "delivery", "cart-shopping": "buy shop", "credit-card": "pay money", receipt: "bill", tag: "price label", gift: "present",
+    star: "rating favourite", heart: "like keep", bookmark: "remember", flag: "mark report", lightbulb: "idea hint", book: "read learn",
+    "graduation-cap": "learn school", palette: "colour theme", sun: "light day", moon: "dark night", eye: "show see", "eye-slash": "hide",
+    filter: "narrow down", sort: "order", "arrow-left": "back", "arrow-right": "forward next", "arrow-up": "up", "arrow-down": "down",
+    "arrow-up-right-from-square": "open outside new window", ellipsis: "more",
+  };
+  const list = document.getElementById("icon-list");
+  const count = document.getElementById("icon-count");
+  const search = document.getElementById("icon-search");
+  list.innerHTML = Object.entries(icons).map(([name, words]) =>
+    `<button type="button" data-words="${name} ${words}"><i class="fa-solid fa-${name}" aria-hidden="true"></i>${name}</button>`).join("");
+  function filter() {
+    const words = (search.value ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    let found = 0;
+    for (const button of list.children) {
+      button.hidden = !words.every((word) => button.dataset.words.includes(word));
+      found += !button.hidden;
+    }
+    count.textContent = `${found} of ${list.children.length} icons`;
+  }
+  search.addEventListener("input", filter);
+  search.addEventListener("wa-clear", () => setTimeout(filter));
+  list.addEventListener("click", async (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const name = button.textContent;
+    try { await navigator.clipboard.writeText(name); count.textContent = `"${name}" was copied`; }
+    catch { count.textContent = `The name is "${name}"; the browser did not allow copying it`; }
+  });
+  filter();
+</script>
+</page-content>
+
+<page-content id="themes">
+<p class="ui-lead">Solarized light, Solarized dark, a website's own themes, and "automatic", which follows the device.</p>
+<live-example title="Switcher" text="One element. Two of them on a page stay in step: this one also changes the one at the top.">
+<theme-switcher label="Theme of this website"></theme-switcher>
+</live-example>
+<live-example title="Themes side by side" text="A theme can also hold for a part of a page." layout="block">
+<div class="wa-grid wa-gap-m" style="--min-column-size: 11rem">
+  <div class="sample" data-theme="solarized-light"><strong>Solarized light</strong><p>Text, <span>accent</span></p></div>
+  <div class="sample" data-theme="solarized-dark"><strong>Solarized dark</strong><p>Text, <span>accent</span></p></div>
+  <div class="sample" data-theme="own"><strong>This website's own</strong><p>Text, <span>accent</span></p></div>
+</div>
+<style>
+  .sample { padding: 1rem; border: 1px solid var(--theme-border); border-top: .75rem solid var(--theme-brand); background: var(--theme-ground); color: var(--theme-text); }
+  .sample p { margin: .5rem 0 0; }
+  .sample span { color: var(--theme-accent); font-weight: 600; }
+</style>
+</live-example>
+<section id="section-own-theme">
+  <h2>Add a theme of your own</h2>
+  <p>First its values, in a stylesheet of the website. Leave no name out. Text needs a contrast of at least 4.5 to 1 on the ground and on the surface.</p>
+<code-block label="Values of a theme">
+[data-theme="mine"] {
+  color-scheme: light;
+  --theme-ground: #ffffff;
+  --theme-surface: #f0f2f4;
+  --theme-border: #9aa5ae;
+  --theme-text: #1b2227;
+  --theme-quiet: #55616a;
+  --theme-accent: #7a2e8f;
+  --theme-success: #256b34;
+  --theme-warning: #7a5600;
+  --theme-danger: #a92a22;
+  --theme-brand: #7a2e8f;
+  --theme-on-brand: #ffffff;
+}
+</code-block>
+  <p>Then its name for the list, directly after the line that loads <code>theme.js</code>.</p>
+<code-block label="Name of a theme">
+<script>themes.add({ id: "mine", label: "My theme", scheme: "light" });</script>
+</code-block>
+</section>
+<section id="section-automatic">
+  <h2>Change what "automatic" chooses</h2>
+  <p>It takes one theme for light and one for dark devices.</p>
+<code-block label="Themes for automatic">
+<script>themes.automatic({ light: "mine", dark: "solarized-dark" });</script>
+</code-block>
+</section>
+<section id="section-event">
+  <h2>React to a change</h2>
+  <p>Needed only for what does not use the names, for instance a drawing made by a script.</p>
+<code-block label="Reacting to a change">
+<script>
+  document.addEventListener("theme-change", (event) => console.log(event.detail.theme));
+</script>
+</code-block>
+</section>
+</page-content>
+
+<page-content id="domains">
+<p class="ui-lead">Four kinds of work, each with a coloured dot. The dot never stands alone.</p>
+<live-example title="The four" text="The idea of these four comes from TOGAF. No conformity is claimed." layout="row">
+<span class="ui-domain" data-domain="biz">Business</span>
+<span class="ui-domain" data-domain="dat">Data</span>
+<span class="ui-domain" data-domain="app">Application</span>
+<span class="ui-domain" data-domain="tec">Technology</span>
+</live-example>
+<section id="section-values">
+  <h2>Values</h2>
+  <div class="ui-table" tabindex="0" role="region" aria-label="Domains"><table>
+    <thead><tr><th scope="col">Domain</th><th scope="col">Token</th><th scope="col">Colour</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="ui-domain" data-domain="biz">Business</span></th><td><code>--ui-domain-biz</code></td><td>solarized-blue (#268bd2)</td></tr>
+      <tr><th scope="row"><span class="ui-domain" data-domain="dat">Data</span></th><td><code>--ui-domain-dat</code></td><td>solarized-red (#dc322f)</td></tr>
+      <tr><th scope="row"><span class="ui-domain" data-domain="app">Application</span></th><td><code>--ui-domain-app</code></td><td>solarized-yellow (#b58900)</td></tr>
+      <tr><th scope="row"><span class="ui-domain" data-domain="tec">Technology</span></th><td><code>--ui-domain-tec</code></td><td>solarized-green (#859900)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</page-content>

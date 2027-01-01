@@ -1,0 +1,105 @@
+<!-- Each <page-content> is one page. Plain HTML; <live-example> shows its content live and as code. See README.md. -->
+
+<page-content id="start">
+<div class="ui-title-block start-title">
+  <p>One look for every website: a bar in solarized-orange, Linux Libertine to read, and plain HTML underneath.</p>
+  <ul><li><a href="#/brand-guide">Brand guide</a></li><li><a href="#/all-layouts">Layouts</a></li><li><a href="patterns/presentation.html">Slides</a></li><li><a href="screenshots.html">Screenshots</a></li></ul>
+</div>
+<p class="ui-statement">First the brand, then the layouts, and the single components last.</p>
+
+<section>
+  <h2 class="ui-dash">Colours</h2>
+  <p>A role says what a colour is for; the name beside it is its name in Solarized.</p>
+  <ul class="tiles" id="start-colours"></ul>
+</section>
+
+<section>
+  <h2 class="ui-dash">Typefaces</h2>
+  <div class="start-faces">
+    <p style="font-family: var(--ui-font-text)"><span>Linux Libertine</span>carries long text, calm and easy to follow over many lines.</p>
+    <p style="font-family: var(--ui-font-heading)"><span>Linux Biolinum</span>stands in headings, controls and tables.</p>
+    <p><span><code>Noto Sans Mono</code></span><code>tidy list --place "drawer 4"</code></p>
+  </div>
+</section>
+
+<section>
+  <h2 class="ui-dash">Whole pages</h2>
+  <p>Each layout has a permanent name, and a page that shows it.</p>
+  <ul class="tiles">
+    <li><a class="tile" href="patterns/webpage.html"><strong>Web page</strong><span>To read from top to bottom</span></a></li>
+    <li><a class="tile" href="patterns/minimal.html"><strong>Minimal page</strong><span>A name, a sentence, a link</span></a></li>
+    <li><a class="tile" href="patterns/documentation.html"><strong>Documentation</strong><span>Chapters that belong together</span></a></li>
+    <li><a class="tile" href="patterns/explorer.html"><strong>Explorer</strong><span>Search and inspect records</span></a></li>
+    <li><a class="tile" href="patterns/workbench.html"><strong>Workbench</strong><span>Change something, see the result</span></a></li>
+    <li><a class="tile" href="patterns/presentation.html"><strong>Slides</strong><span>A deck of twelve</span></a></li>
+    <li><a class="tile" href="patterns/landing-product.html"><strong>Product page</strong><span>One product, one action</span></a></li>
+    <li><a class="tile" href="patterns/pricing.html"><strong>Prices</strong><span>Tiers and their comparison</span></a></li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="ui-dash">What is here</h2>
+  <ul class="tiles" id="start-groups"></ul>
+</section>
+<style>
+  .start-title { margin: 0 0 1.75rem; }
+  .start-title p { font-size: var(--ui-text-l); }
+  .start-faces p { max-width: none; margin: 0; padding: .9rem 0; border-top: 1px solid var(--theme-border); font-size: 1.25rem; }
+  .start-faces span { display: inline-block; min-width: 15rem; margin-right: 1rem; font-size: 1.7rem; font-weight: 700; }
+</style>
+
+<section>
+  <h2 class="ui-dash">Use it in a page</h2>
+  <p>These lines in the head of a page are all it takes. Components load by themselves when a page uses them.</p>
+<code-block label="Lines for the head of a page">
+<script src="https://assets.cprima.net/theme/0.1.0/theme.js"></script>
+<script src="https://assets.cprima.net/ui/0.1.0-alpha.1/width.js"></script>
+<link rel="stylesheet" href="https://assets.cprima.net/webawesome/3.16.0/styles/webawesome.css">
+<link rel="stylesheet" href="https://assets.cprima.net/fontawesome/7.3.1/css/all.min.css">
+<link rel="stylesheet" href="https://assets.cprima.net/theme/0.1.0/theme.css">
+<link rel="stylesheet" href="https://assets.cprima.net/theme/0.1.0/fontawesome.css">
+<link rel="stylesheet" href="https://assets.cprima.net/theme/0.1.0/webawesome.css">
+<link rel="stylesheet" href="https://assets.cprima.net/ui/0.1.0-alpha.1/ui.css">
+<script type="importmap">{ "imports": { "ui": "https://assets.cprima.net/ui/0.1.0-alpha.1/ui.js" } }</script>
+<script type="module" src="https://assets.cprima.net/ui/0.1.0-alpha.1/ui.js"></script>
+</code-block>
+</section>
+<script type="module">
+  import { groups, slug } from "./site.js";
+  document.getElementById("start-groups").innerHTML = groups.filter((group) => !group.plain && group.under !== "Single components").map((group) => `
+    <li><a class="tile" href="#/${slug(group.pages[0])}"><i class="fa-solid fa-${group.icon}" aria-hidden="true"></i>
+      <strong>${group.title}</strong><span>${group.text}</span></a></li>`).join("")
+    + `<li><a class="tile" href="#/all-components"><i class="fa-solid fa-list" aria-hidden="true"></i><strong>Single components</strong><span>The reference, at the end.</span></a></li>`;
+  const { roles } = await (await fetch("tokens.json")).json();
+  const show = () => {
+    if (!document.getElementById("start-colours")) return document.removeEventListener("theme-change", show); // another page is open
+    const theme = ["solarized-light", "solarized-dark"].includes(themes.shown) ? themes.shown : "solarized-light";
+    document.getElementById("start-colours").innerHTML = roles.filter((role) => ["ground", "text", "brand", "accent"].includes(role.token.slice(8))).map((role) => `
+      <li><div class="tile"><div class="swatch" style="background: ${role[theme].value}"></div><strong>${role.role}</strong>
+        <span>${role[theme].solarized ?? "not Solarized"} <code>${role[theme].value}</code></span></div></li>`).join("");
+  };
+  show();
+  document.addEventListener("theme-change", show);
+</script>
+</page-content>
+
+<page-content id="checks">
+<p class="ui-lead">This page tests in your browser whether the brand facts, themes, icons, components and patterns are what this website says they are.</p>
+<div class="ui-demo row" id="check-sample">
+  <wa-button variant="brand">Main</wa-button>
+  <wa-button variant="neutral" appearance="outlined"><wa-icon slot="start" name="gear"></wa-icon>Settings</wa-button>
+  <span><i class="fa-solid fa-house icon-accent" aria-hidden="true"></i> Icon from the icon font</span>
+</div>
+<ul id="checks" aria-live="polite"></ul>
+<style>
+  #check-sample { border-radius: .5rem; }
+  #checks { margin: 1.5rem 0; padding: 0; list-style: none; }
+  #checks li { margin: 0; padding: .5rem 0; border-bottom: 1px solid var(--theme-border); }
+  #checks [data-state="good"] strong { color: var(--theme-success); }
+  #checks [data-state="bad"] strong { color: var(--theme-danger); }
+</style>
+<script type="module">
+  import { runChecks } from "./checks.js";
+  runChecks(document.getElementById("checks"), document.getElementById("check-sample"));
+</script>
+</page-content>

@@ -1,0 +1,153 @@
+<page-content id="icon" tags="wa-icon">
+<p class="ui-lead">A single icon, loaded on its own instead of a whole font.</p>
+<live-example title="Families" text="The free icons come solid, in part regular, and as brands.">
+<wa-icon name="heart" style="font-size: 2rem"></wa-icon>
+<wa-icon name="heart" variant="regular" style="font-size: 2rem"></wa-icon>
+<wa-icon name="github" family="brands" style="font-size: 2rem"></wa-icon>
+</live-example>
+<live-example title="Size and colour" text="Both come from the text around it.">
+<wa-icon name="star"></wa-icon>
+<wa-icon name="star" style="font-size: 1.5rem; color: var(--theme-warning)"></wa-icon>
+<wa-icon name="star" style="font-size: 2.5rem; color: var(--theme-accent)"></wa-icon>
+</live-example>
+<live-example title="Turned, mirrored and moving">
+<wa-icon name="arrow-right" rotate="45" style="font-size: 2rem"></wa-icon>
+<wa-icon name="truck" flip="x" style="font-size: 2rem"></wa-icon>
+<wa-icon name="gear" animation="spin" style="font-size: 2rem"></wa-icon>
+<wa-icon name="bell" animation="shake" style="font-size: 2rem"></wa-icon>
+</live-example>
+<live-example title="With a meaning" text="An icon that stands alone needs a label; without one, screen readers pass over it.">
+<wa-icon name="lock" label="Locked" style="font-size: 1.5rem"></wa-icon>
+<span><wa-icon name="lock"></wa-icon> Locked</span>
+</live-example>
+</page-content>
+
+<page-content id="avatar" tags="wa-avatar">
+<p class="ui-lead">Stands for a person: a picture, letters, or an icon.</p>
+<live-example title="Contents">
+<wa-avatar image="images/person.svg" label="Kim"></wa-avatar>
+<wa-avatar initials="AL" label="Alex"></wa-avatar>
+<wa-avatar label="Unknown"></wa-avatar>
+<wa-avatar label="Team"><wa-icon slot="icon" name="users"></wa-icon></wa-avatar>
+</live-example>
+<live-example title="Shapes">
+<wa-avatar shape="circle" initials="A" label="Circle"></wa-avatar>
+<wa-avatar shape="rounded" initials="B" label="Rounded"></wa-avatar>
+<wa-avatar shape="square" initials="C" label="Square"></wa-avatar>
+</live-example>
+<live-example title="Sizes and groups">
+<wa-avatar initials="S" label="Small" style="--size: 2rem"></wa-avatar>
+<wa-avatar initials="L" label="Large" style="--size: 5rem"></wa-avatar>
+<div class="team">
+  <wa-avatar image="images/person.svg" label="Kim"></wa-avatar>
+  <wa-avatar initials="AL" label="Alex"></wa-avatar>
+  <wa-avatar initials="RO" label="Robin"></wa-avatar>
+</div>
+<style>.team { display: flex; } .team wa-avatar:not(:first-child) { margin-left: -.75rem; } .team wa-avatar::part(base) { border: 2px solid var(--theme-ground); }</style>
+</live-example>
+</page-content>
+
+<page-content id="carousel" tags="wa-carousel wa-carousel-item">
+<p class="ui-lead">Several pictures or cards in one place, one after the other.</p>
+<live-example title="Arrows and dots" layout="block">
+<wa-carousel navigation pagination loop label="Landscapes">
+  <wa-carousel-item><img src="images/hills.svg" width="800" height="450" alt="Green hills in the morning"></wa-carousel-item>
+  <wa-carousel-item><img src="images/sea.svg" width="800" height="450" alt="The sea in the evening"></wa-carousel-item>
+  <wa-carousel-item><img src="images/night.svg" width="800" height="450" alt="Mountains at night"></wa-carousel-item>
+</wa-carousel>
+</live-example>
+<live-example title="Several at once" text="Can also be pulled with the mouse." layout="block">
+<wa-carousel navigation slides-per-page="2" slides-per-move="1" mouse-dragging label="Days" style="--aspect-ratio: 4 / 1; --slide-gap: 1rem">
+  <wa-carousel-item class="slide">Monday</wa-carousel-item>
+  <wa-carousel-item class="slide">Tuesday</wa-carousel-item>
+  <wa-carousel-item class="slide">Wednesday</wa-carousel-item>
+  <wa-carousel-item class="slide">Thursday</wa-carousel-item>
+</wa-carousel>
+<style>.slide { background: var(--theme-surface); font-size: 1.25rem; }</style>
+</live-example>
+</page-content>
+
+<page-content id="lightbox" tags="wa-lightbox wa-lightbox-item">
+<p class="ui-lead">Small pictures that open large, with arrows to the next one.</p>
+<live-example title="Gallery" text="Choose a picture." layout="block">
+<wa-lightbox loop with-thumbnails label="Drawings" class="ui-gallery">
+  <wa-lightbox-item src="images/drawing-01.svg" alt="Circles, drawing 1" caption="Circles, light"><figure><img src="images/drawing-01.svg" width="800" height="600" alt="Circles, drawing 1"><figcaption>Circles, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-02.svg" alt="Waves, drawing 2" caption="Waves, light"><figure><img src="images/drawing-02.svg" width="800" height="600" alt="Waves, drawing 2"><figcaption>Waves, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-03.svg" alt="Quarter circles, drawing 3" caption="Quarter circles, light"><figure><img src="images/drawing-03.svg" width="800" height="600" alt="Quarter circles, drawing 3"><figcaption>Quarter circles, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-04.svg" alt="Strips, drawing 4" caption="Strips, light"><figure><img src="images/drawing-04.svg" width="800" height="600" alt="Strips, drawing 4"><figcaption>Strips, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-05.svg" alt="Rings, drawing 5" caption="Rings, light"><figure><img src="images/drawing-05.svg" width="800" height="600" alt="Rings, drawing 5"><figcaption>Rings, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-06.svg" alt="Rays, drawing 6" caption="Rays, light"><figure><img src="images/drawing-06.svg" width="800" height="600" alt="Rays, drawing 6"><figcaption>Rays, light</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-07.svg" alt="Circles, drawing 7" caption="Circles, dark"><figure><img src="images/drawing-07.svg" width="800" height="600" alt="Circles, drawing 7"><figcaption>Circles, dark</figcaption></figure></wa-lightbox-item>
+  <wa-lightbox-item src="images/drawing-08.svg" alt="Waves, drawing 8" caption="Waves, dark"><figure><img src="images/drawing-08.svg" width="800" height="600" alt="Waves, drawing 8"><figcaption>Waves, dark</figcaption></figure></wa-lightbox-item>
+</wa-lightbox>
+</live-example>
+<live-example title="One picture" text="Without arrows and counter." layout="block">
+<wa-lightbox without-navigation without-counter label="Sea">
+  <wa-lightbox-item src="images/sea.svg" alt="The sea in the evening"><img src="images/sea.svg" width="240" height="135" alt="The sea in the evening"></wa-lightbox-item>
+</wa-lightbox>
+</live-example>
+</page-content>
+
+<page-content id="comparison" tags="wa-comparison">
+<p class="ui-lead">Two pictures on top of each other, with a border to move: before and after.</p>
+<live-example title="Before and after" layout="block">
+<wa-comparison>
+  <img slot="before" class="grey" src="images/hills.svg" width="800" height="450" alt="Hills without colour">
+  <img slot="after" src="images/hills.svg" width="800" height="450" alt="Hills in colour">
+</wa-comparison>
+<style>.grey { filter: grayscale(1); }</style>
+</live-example>
+<live-example title="Another start" text="The border begins at a quarter." layout="block">
+<wa-comparison position="25">
+  <img slot="before" src="images/sea.svg" width="800" height="450" alt="The sea in the evening">
+  <img slot="after" src="images/night.svg" width="800" height="450" alt="Mountains at night">
+</wa-comparison>
+</live-example>
+<h2>On a slide</h2>
+<p>Both sides have their names, and the arrow keys move the border as long as it has the focus; then they turn the slides again. The switch shows the same content as a slide.</p>
+<ui-frames embedded>
+<section class="ui-frame" id="hills-colour">
+<h3>The same hills, with and without colour</h3>
+<ui-two-pictures before="Without colour" after="In colour" data-steps>
+<img class="grey" src="images/hills.svg" width="800" height="450" alt="Hills without colour">
+<img src="images/hills.svg" width="800" height="450" alt="Hills in colour">
+</ui-two-pictures>
+</section>
+</ui-frames>
+</page-content>
+
+<page-content id="animated-image" tags="wa-animated-image">
+<p class="ui-lead">A moving picture that can be stopped.</p>
+<live-example title="Start and stop" text="A click on the picture.">
+<wa-animated-image src="images/rolling.svg" alt="A wheel rolls over a plane" style="width: 20rem; max-width: 100%"></wa-animated-image>
+</live-example>
+<live-example title="Control by a switch">
+<wa-animated-image id="wheel" src="images/rolling.svg" alt="A wheel rolls over a plane" style="width: 12rem"></wa-animated-image>
+<wa-switch id="wheel-switch">Moving</wa-switch>
+<script type="module">
+  const wheel = document.getElementById("wheel");
+  document.getElementById("wheel-switch").addEventListener("change", (event) => { wheel.play = event.target.checked; });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="zoomable-frame" tags="wa-zoomable-frame">
+<p class="ui-lead">Another page inside this one, which can be made larger and smaller.</p>
+<live-example title="A page" layout="block">
+<wa-zoomable-frame src="examples/page.html" zoom="0.5" title="Example of a page"></wa-zoomable-frame>
+</live-example>
+<live-example title="Written in place, without buttons" layout="block">
+<wa-zoomable-frame srcdoc="&lt;p style='font: 2rem sans-serif; text-align: center'&gt;Hello from inside&lt;/p&gt;" without-controls title="A greeting" style="aspect-ratio: 4 / 1; background: #fff"></wa-zoomable-frame>
+</live-example>
+</page-content>
+
+<page-content id="qr-code" tags="wa-qr-code">
+<p class="ui-lead">An address or a text for the camera of a phone.</p>
+<live-example title="Address" text="Dark on light is read most reliably, in every theme.">
+<wa-qr-code value="https://cprima-resources.github.io/pages-template/" label="Address of this website" fill="#073642" background="#ffffff"></wa-qr-code>
+</live-example>
+<live-example title="Size and round corners">
+<wa-qr-code value="Hello" label="Hello, small" size="80" fill="#073642" background="#ffffff"></wa-qr-code>
+<wa-qr-code value="Hello" label="Hello, round" radius="0.5" fill="#19608f" background="#ffffff" error-correction="H"></wa-qr-code>
+</live-example>
+</page-content>

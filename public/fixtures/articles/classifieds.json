@@ -1,0 +1,66 @@
+{
+ "title": "Small advertisements",
+ "summary": "Three groups; each entry begins with the word people look for.",
+ "source": "invented advertisements",
+ "groups": [
+  {
+   "title": "For sale",
+   "items": [
+    {
+     "title": "Workbench,",
+     "text": "beech, two vices, one of them stubborn.",
+     "price": "140",
+     "contact": "bench@example.com"
+    },
+    {
+     "title": "Chairs,",
+     "text": "six, four alike.",
+     "price": "60 together",
+     "contact": "six@example.com"
+    },
+    {
+     "title": "Lamp,",
+     "text": "brass, works when it wants to.",
+     "price": "15",
+     "contact": "lamp@example.com"
+    },
+    {
+     "title": "Books",
+     "text": "about wood, one shelf full.",
+     "price": "free",
+     "contact": "shelf@example.com"
+    }
+   ]
+  },
+  {
+   "title": "Wanted",
+   "items": [
+    {
+     "title": "Key",
+     "text": "for an old cupboard. Any key. We will try them all.",
+     "contact": "cupboard@example.com"
+    },
+    {
+     "title": "Ladder,",
+     "text": "three metres, to borrow for a weekend.",
+     "contact": "high@example.com"
+    }
+   ]
+  },
+  {
+   "title": "Work",
+   "items": [
+    {
+     "title": "Helper",
+     "text": "for Saturdays, who likes sweeping and silence.",
+     "contact": "saturday@example.com"
+    },
+    {
+     "title": "Painter",
+     "text": "looks for fences.",
+     "contact": "fence@example.com"
+    }
+   ]
+  }
+ ]
+}

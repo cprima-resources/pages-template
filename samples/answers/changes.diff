@@ -1,0 +1,416 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,7 @@
+ # Mill
+ 
+-Reads the records of a workshop.
++Reads the records of a workshop, and says which line is wrong.
++
++## Use
++
++Run `mill read boards.csv`.
+diff --git a/mill/errors.py b/mill/errors.py
+new file mode 100644
+--- /dev/null
++++ b/mill/errors.py
+@@ -0,0 +1,2 @@
++class RecordError(ValueError):
++    """A line that cannot be read."""
+diff --git a/mill/old_names.py b/mill/old_names.py
+deleted file mode 100644
+--- a/mill/old_names.py
++++ /dev/null
+@@ -1 +0,0 @@
+-NAMES = {}
+diff --git a/mill/readers.py b/mill/readers.py
+--- a/mill/readers.py
++++ b/mill/readers.py
+@@ -2,6 +2,7 @@
+ 
+ import csv
+ import datetime
++import logging
+ 
+ LIMIT = 500
+ 
+@@ -15,17 +16,24 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} boards")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+ 
+ 
+ class OrdersReader:
+@@ -37,17 +45,24 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} orders")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+ 
+ 
+ class LoansReader:
+@@ -59,17 +74,24 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} loans")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+ 
+ 
+ class RepairsReader:
+@@ -81,17 +103,24 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} repairs")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+ 
+ 
+ class PriceTablesReader:
+@@ -103,17 +132,24 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} price_tables")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+ 
+ 
+ class CuttingListsReader:
+@@ -125,17 +161,24 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} cutting_lists")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+ 
+ 
+ class InvoicesReader:
+@@ -147,17 +190,24 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} invoices")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+ 
+ 
+ class MachinesReader:
+@@ -169,17 +219,24 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} machines")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+ 
+ 
+ class OpeningHoursReader:
+@@ -191,17 +248,24 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} opening_hours")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+ 
+ 
+ class DeliveriesReader:
+@@ -213,14 +277,21 @@
+         self.entries = []
+ 
+     def read(self):
+-        for row in csv.reader(open(self.path)):
+-            self.entries.append(self.entry(row))
+-        return self
+-
+-    def entry(self, row):
+-        name, amount, day = row[0], row[1], row[2]
+-        amount = int(amount or 0)
+-        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
+-
+-    def total(self):
+-        return sum(one["amount"] for one in self.entries)
++        with open(self.path, encoding="utf-8", newline="") as file:
++            for number, row in enumerate(csv.reader(file), 1):
++                if number > self.limit:
++                    raise ValueError(f"{self.path}: more than {self.limit} deliveries")
++                if not row or not row[0].strip():
++                    logging.warning("%s: line %d is empty", self.path, number)
++                    continue
++                self.entries.append(self.entry(row))
++        return self
++
++    def entry(self, row):
++        name, amount, day = row[0], row[1], row[2]
++        amount = int(amount) if amount else None  # missing is not zero
++        return {"name": name, "amount": amount, "day": datetime.date.fromisoformat(day)}
++
++    def total(self):
++        known = [one["amount"] for one in self.entries if one["amount"] is not None]
++        return sum(known)
+diff --git a/mill/search.py b/mill/search.py
+--- a/mill/search.py
++++ b/mill/search.py
+@@ -16,3 +16,15 @@
+             if len(word) > 3:
+                 found.setdefault(word.lower(), []).append(one)
+     return found
++
++
++def long_words(entries):
++    """What long words means is said in the handbook."""
++    found = {}
++    for one in entries:
++        if one["amount"] is None:
++            continue
++        for word in one["name"].split():
++            if len(word) > 3:
++                found.setdefault(word.lower(), []).append(one)
++    return found
+diff --git a/mill/day.py b/mill/calendar.py
+similarity index 100%
+rename from mill/day.py
+rename to mill/calendar.py

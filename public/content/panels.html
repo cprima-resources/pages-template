@@ -1,0 +1,89 @@
+<page-content id="native-windows">
+<p class="ui-lead">Two layouts for panels that live inside another program. One carries the brand, the other one deliberately does not.</p>
+<live-example title="The same width, two hosts" text="Left a panel in UiPath Studio, right a view in VS Code. Choose a width, or pull a frame at its lower right corner." layout="block">
+<div class="window-pair">
+  <window-frame title="Panel in UiPath Studio, in a small window" src="patterns/studio-panel.html" width="300" height="560" choices='{"scheme": ["light", "dark", "contrast", "contrast-light"]}'></window-frame>
+  <window-frame title="View in VS Code, in a small window" src="patterns/editor-panel.html" width="300" height="560" choices='{"host": ["light", "dark", "contrast"]}'></window-frame>
+</div>
+</live-example>
+<h2>Which one applies</h2>
+<p>The host decides, not the taste. A panel in UiPath Studio is a tool of its own beside the work: it has a name, a state and a version, and the reader has to know whose it is. A view in VS Code shows the reader’s own file in the editor’s own tab: everything that looks different from the editor would only be in the way.</p>
+<div class="ui-table" tabindex="0" role="region" aria-label="Differences"><table>
+<thead><tr><th scope="col">What</th><th scope="col">Panel in UiPath Studio</th><th scope="col">View in VS Code</th></tr></thead>
+<tbody>
+<tr><th scope="row">Layout</th><td><code>studio-panel</code></td><td><code>editor-panel</code></td></tr>
+<tr><th scope="row">Brand</th><td>one bar at the top in solarized-orange</td><td>none</td></tr>
+<tr><th scope="row">Colours</th><td>its own four schemes, because the program only says whether it is light, dark or high contrast</td><td>only the variables of the editor; no value of its own</td></tr>
+<tr><th scope="row">Typefaces</th><td>the one of the system, like the program around it</td><td>the two the reader has set in the editor</td></tr>
+<tr><th scope="row">Size of the text</th><td>13 pixels, nothing below 12</td><td>the size set in the editor; expressions and captions 12 pixels</td></tr>
+<tr><th scope="row">Structure</th><td>one column; lines between the parts</td><td>rows, with a line at the left for what belongs together</td></tr>
+<tr><th scope="row">Long content</th><td>breaks into the next line</td><td>runs on to the right and scrolls, as code does</td></tr>
+<tr><th scope="row">State, version</th><td>in the status line</td><td>the editor has its own places for both</td></tr>
+<tr><th scope="row">Questions, notices</th><td>in the panel</td><td>by the editor itself</td></tr>
+</tbody></table></div>
+<h2>What does not apply to either</h2>
+<ul>
+<li>They have no header and no footer of a website: the window of the program has a title already, and a panel leads nowhere.</li>
+<li>They have no switcher for theme or width. The program decides both.</li>
+<li>They do not use the typefaces of the brand, because text in a panel stands directly beside text of the program.</li>
+<li>They load one stylesheet and one script, and nothing else. An extension carries copies of both and works without a network.</li>
+</ul>
+<h2>Ribbon and dialog in UiPath Studio</h2>
+<wa-callout variant="neutral"><wa-icon slot="icon" name="circle-info"></wa-icon>These two are not web pages: the program draws them itself. So there is no element for them here, only the values to set.</wa-callout>
+<div class="ui-table" tabindex="0" role="region" aria-label="Values for the ribbon"><table>
+<caption>Ribbon</caption>
+<thead><tr><th scope="col">Part</th><th scope="col">Value</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ground</th><td>solarized-orange</td><td>the bar that shows whose it is, as in the panel</td></tr>
+<tr><th scope="row">Text and signs</th><td>white</td><td>4.61 to 1; solarized-base3 reaches only 4.27 to 1, which is too little for small text</td></tr>
+<tr><th scope="row">Chosen tab</th><td>white line, 3 pixels</td><td>not by colour alone</td></tr>
+<tr><th scope="row">What cannot be used now</th><td>white, with the sign crossed out or a word</td><td>a paler colour on solarized-orange cannot be read</td></tr>
+</tbody></table></div>
+<div class="ui-table" tabindex="0" role="region" aria-label="Values for a dialog"><table>
+<caption>Dialog</caption>
+<thead><tr><th scope="col">Part</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ground</th><td>solarized-base3</td><td>solarized-base03</td></tr>
+<tr><th scope="row">Text</th><td>solarized-base02</td><td>solarized-base2</td></tr>
+<tr><th scope="row">Main button</th><td colspan="2">ground solarized-orange, text white; the other buttons have only a border</td></tr>
+<tr><th scope="row">Size of the text</th><td colspan="2">13 pixels, captions 12, nothing below; one large value may have 32</td></tr>
+<tr><th scope="row">Distances</th><td colspan="2">24 pixels at the edge, 12 between groups, 8 between buttons</td></tr>
+<tr><th scope="row">Buttons</th><td colspan="2">at least 80 by 32 pixels, at the lower right, each with a word</td></tr>
+</tbody></table></div>
+</page-content>
+
+<page-content id="panel-in-uipath-studio">
+<p class="ui-lead">A narrow column as high as the window: bar, content, messages, status line. Only the middle scrolls.</p>
+<live-example title="A list of findings" text="The findings are made up. “Read again” at the top right reads them anew, and the cross beside it stops that." layout="block">
+<window-frame title="Panel with findings" src="patterns/studio-panel.html" width="420" height="640" choices='{"state": ["idle", "loading", "unknown", "empty", "failed", "partly", "messages"], "scheme": ["light", "dark", "contrast", "contrast-light"]}'></window-frame>
+</live-example>
+<live-example title="A read that failed" text="Only a failed read has the strip below the bar. “Retry” is there when trying again can help." layout="block">
+<window-frame title="Panel after a failed read" src="patterns/studio-panel.html" width="300" height="420" given='{"state": "failed"}' choices='{"scheme": ["light", "dark", "contrast", "contrast-light"]}'></window-frame>
+</live-example>
+<live-example title="Messages" text="They stand between content and status line, take at most 30 % of the height, and go away one by one." layout="block">
+<window-frame title="Panel with three messages" src="patterns/studio-panel.html" width="420" height="560" given='{"state": "messages"}' choices='{"scheme": ["light", "dark", "contrast", "contrast-light"]}'></window-frame>
+</live-example>
+<h2>What the page sets</h2>
+<code-block label="A panel and its state">
+<studio-panel heading="Findings" version="1.4.0" supports="2025.10, 2026.4">
+  <div data-panel="content">...</div>
+  <button type="button" data-panel="action" data-action="export">Export</button>
+</studio-panel>
+<script type="module">
+  const panel = document.querySelector("studio-panel");
+  panel.summary = "12 errors, 142 findings";
+  panel.read = { state: "reading", what: "files", done: 14, all: 35, cancel: true };
+  panel.messages = [{ id: "version", title: "Version 1.5 is there", text: "It reads large projects faster." }];
+  panel.addEventListener("panel-action", ({ detail }) => console.log(detail.action)); // cancel, reload, retry, diagnostics, export
+  panel.addEventListener("panel-dismiss", ({ detail }) => console.log(detail.id));
+</script>
+</code-block>
+<h2>States</h2>
+<ul>
+<li><strong>Reading</strong>: the status line says how far it is. Without a known total there is no percentage.</li>
+<li><strong>Partly read</strong>: a result, not a failure. The status line says what is missing; there is no strip.</li>
+<li><strong>Failed</strong>: the strip stays until a read works.</li>
+<li><strong>Empty</strong>: one quiet sentence.</li>
+</ul>
+<p>White on solarized-orange reaches 4.61 to 1. solarized-base3 reaches 4.27 to 1, which is enough for large bold text only, so the bar is white.</p>
+</page-content>

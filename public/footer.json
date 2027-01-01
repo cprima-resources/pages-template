@@ -1,0 +1,6 @@
+{
+  "$schema": "https://assets.cprima.net/site/footer-override.schema.json",
+  "schemaVersion": 1,
+  "repository": { "visibility": "public", "url": "https://github.com/cprima-resources/pages-template" },
+  "license": { "name": "Apache-2.0", "href": "https://github.com/cprima-resources/pages-template/blob/exploration/LICENSE" }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="webpage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI/CD – cprima styleguide</title>
+<meta name="description" content="Three terms with their definitions, each one quoted with its source: Continuous Integration, Continuous Delivery, Continuous Deployment.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+<h1>CI/CD, in the words of others</h1>
+<p class="ui-lead">Three terms that are often mixed up. Every definition is a quotation, with its source below it.</p>
+<ui-frames>
+<section class="ui-frame" id="continuous-integration"><ui-definition src="../fixtures/data/ci-cd.json" term="continuous-integration" data-steps></ui-definition></section>
+<section class="ui-frame" id="continuous-delivery"><ui-definition src="../fixtures/data/ci-cd.json" term="continuous-delivery" data-steps></ui-definition></section>
+<section class="ui-frame" id="continuous-deployment"><ui-definition src="../fixtures/data/ci-cd.json" term="continuous-deployment" data-steps></ui-definition></section>
+<section class="ui-frame" id="delivery-or-deployment"><ui-definition src="../fixtures/data/ci-cd.json" comparison="delivery-or-deployment"></ui-definition></section>
+<section class="ui-frame" id="sources"><ui-definition src="../fixtures/data/ci-cd.json" sources></ui-definition></section>
+</ui-frames>
+</main>
+
+<footer data-region="footer"><site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "The people and organizations named here are the authors of the quotations. They have nothing to do with this website."
+}
+</script></site-footer></footer>
+</body>
+</html>

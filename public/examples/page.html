@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example of a page</title>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+<style>
+  html, body { min-height: 100%; margin: 0; padding: 0; }
+  :not(:defined) { visibility: hidden; }
+  header { display: flex; align-items: center; justify-content: flex-start; gap: .5rem; min-height: 3.5rem; padding: 0 1rem; background: var(--theme-brand); color: var(--theme-on-brand); }
+  header wa-button::part(base) { color: inherit; }
+  wa-page[view="desktop"] [data-toggle-nav] { display: none; }
+  nav { display: grid; align-content: start; gap: .25rem; padding: 1rem; }
+  nav a { padding: .5rem; text-decoration: none; }
+  main { padding: 1.5rem; }
+  h1 { margin-top: 0; }
+  footer { padding: 0 1rem; background: var(--theme-surface); }
+</style>
+</head>
+<body>
+<wa-page mobile-breakpoint="700">
+  <header slot="header">
+    <wa-button data-toggle-nav appearance="plain"><wa-icon name="bars" label="Menu"></wa-icon></wa-button>
+    <strong>Workshop</strong>
+  </header>
+  <nav slot="navigation" aria-label="Main">
+    <a href="#orders" aria-current="page">Orders</a>
+    <a href="#customers">Customers</a>
+    <a href="#bills">Bills</a>
+  </nav>
+  <main>
+    <h1>Orders</h1>
+    <p>Three orders are open, and one of them is late.</p>
+    <table>
+      <thead><tr><th>Customer</th><th>Work</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>Kim</td><td>Chair, new seat</td><td><wa-tag size="s" variant="brand">Open</wa-tag></td></tr>
+        <tr><td>Robin</td><td>Table, new varnish</td><td><wa-tag size="s" variant="warning">Late</wa-tag></td></tr>
+        <tr><td>Sam</td><td>Picture frame</td><td><wa-tag size="s" variant="success">Done</wa-tag></td></tr>
+      </tbody>
+    </table>
+  </main>
+  <footer slot="footer"><site-footer variant="minimal"><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "Open from Monday to Friday"
+}
+</script></site-footer></footer>
+</wa-page>
+</body>
+</html>

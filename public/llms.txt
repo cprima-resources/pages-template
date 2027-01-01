@@ -1,0 +1,372 @@
+# cprima styleguide
+
+> Colours, typefaces, layouts, patterns and elements for the websites of the brand. Solarized light is the main theme. solarized-orange (#cb4b16) is the bar at the top of a page, with white text. Everything is plain HTML, CSS and JavaScript and needs no build step.
+
+Rules that always apply:
+
+- Use the names of roles (`--theme-...`), never the values. A Solarized colour is called by its Solarized name only, such as solarized-base3 (#fdf6e3); never invent a name for a colour.
+- Linux Libertine is for text (`--ui-font-text`), Linux Biolinum for headings and controls (`--ui-font-heading`, `--ui-font-control`), Noto Sans Mono for code (`--ui-font-code`). ui.css loads them.
+- No page sets a maximum width; the visitor chooses it, and layouts use `--ui-width`.
+- Text on `--theme-brand` has the colour `--theme-on-brand` (white, 4.608 to 1). solarized-base3 on solarized-orange (4.272 to 1) is for large or bold text only.
+- Links and buttons use `--theme-accent` (#19608f in Solarized light; not Solarized).
+- A published version never changes. Name the version in every address.
+- The icon of the brand is `head-side-gear` (for now); without a kit of its own, a website shows `shapes`. `<site-header>` does this by itself.
+
+The links lead to files that can be read without JavaScript. Addresses after "For people" need JavaScript.
+
+## Brand
+
+- [Brand guide](https://cprima-resources.github.io/pages-template/brand.md): the colours, the use of solarized-orange, typefaces, domains, where the patterns come from, dos and don'ts, what is measured and what is a decision
+- [Design tokens](https://cprima-resources.github.io/pages-template/tokens.json): every colour role with its value in both themes, sizes, the typefaces, and the contrast of solarized-orange with every base tone
+
+## Start a page
+
+Copy these lines into the head of a page, in this order:
+
+```html
+<script src="https://assets.cprima.net/theme/0.1.0/theme.js"></script>
+<script src="https://assets.cprima.net/ui/0.1.0-alpha.1/width.js"></script>
+<link rel="stylesheet" href="https://assets.cprima.net/webawesome/3.16.0/styles/webawesome.css">
+<link rel="stylesheet" href="https://assets.cprima.net/fontawesome/7.3.1/css/all.min.css">
+<link rel="stylesheet" href="https://assets.cprima.net/theme/0.1.0/theme.css">
+<link rel="stylesheet" href="https://assets.cprima.net/theme/0.1.0/fontawesome.css">
+<link rel="stylesheet" href="https://assets.cprima.net/theme/0.1.0/webawesome.css">
+<link rel="stylesheet" href="https://assets.cprima.net/ui/0.1.0-alpha.1/ui.css">
+<script type="importmap">{ "imports": { "ui": "https://assets.cprima.net/ui/0.1.0-alpha.1/ui.js" } }</script>
+<script type="module" src="https://assets.cprima.net/ui/0.1.0-alpha.1/ui.js"></script>
+```
+
+The line with `importmap` lets scripts write `import { notify } from "ui"`, as all examples do.
+
+Then choose a theme; the choice is kept in the browser:
+
+- Solarized light: `themes.choose("solarized-light")`. Solarized dark: `themes.choose("solarized-dark")`. By the device: `themes.choose("automatic")`
+- An own theme: a block `[data-theme="mine"]` in the stylesheet of the website, with the same names as in [theme.css](https://assets.cprima.net/theme/0.1.0/theme.css), and directly after theme.js `themes.add({ id: "mine", label: "My theme", scheme: "light" })`
+- `<theme-switcher></theme-switcher>` lets the reader choose
+
+## Layouts
+
+Set `data-layout="<id>"` on the html element and `data-region="<name>"` on its parts. Each link is a whole page whose HTML can be read and copied.
+
+- [layouts.json](https://assets.cprima.net/ui/0.1.0-alpha.1/layouts.json): all layouts with id, purpose, regions and status
+- [tokens.css](https://assets.cprima.net/ui/0.1.0-alpha.1/tokens.css): sizes and distances, `--ui-...`
+- [Web page](https://cprima-resources.github.io/pages-template/patterns/webpage.html): `webpage`. A page to read from top to bottom. Regions: header, main, footer
+- [Documentation](https://cprima-resources.github.io/pages-template/patterns/documentation.html): `documentation`. Many pages that belong together, with a navigation tree and an outline. Regions: header, sidebar, main, aside, footer
+- [API reference](https://cprima-resources.github.io/pages-template/patterns/api-reference.html): `api-reference`. Everything in a library that has a name, as a tree and one entry at a time. Regions: header, sidebar, main, aside, footer
+- [Package registry](https://cprima-resources.github.io/pages-template/patterns/package-registry.html): `package-registry`. Packages of a registry: the list, one package, and the facts beside it. Regions: header, toolbar, main, aside, footer
+- [Repository](https://cprima-resources.github.io/pages-template/patterns/repository.html): `repository`. The files of a project as a tree, and its changes, history and issues. Regions: header, sidebar, toolbar, main, footer
+- [Learning](https://cprima-resources.github.io/pages-template/patterns/learning.html): `learning`. A course: units in units, lessons, questions, and how far you are. Regions: header, sidebar, main, aside, footer
+- [Explorer](https://cprima-resources.github.io/pages-template/patterns/explorer.html): `explorer`. Search, filter and inspect many records. Regions: header, sidebar, toolbar, main, panel, aside, status
+- [Workbench](https://cprima-resources.github.io/pages-template/patterns/workbench.html): `workbench`. Edit something, see the result at once, and what is wrong with it. Regions: header, toolbar, main, panel, status
+- [Presentation](https://cprima-resources.github.io/pages-template/patterns/presentation.html): `presentation`. A deck of slides of 16 to 9, shown with Reveal.js. Regions: main, footer
+- [Minimal page](https://cprima-resources.github.io/pages-template/patterns/minimal.html): `minimal`. One narrow column: a name, a sentence, a link. Regions: main, footer
+- [Project page](https://cprima-resources.github.io/pages-template/patterns/landing-project.html): `landing-project`. Says what an open project is and for whom. Main action: open the repository. Regions: header, main, footer
+- [Tool page](https://cprima-resources.github.io/pages-template/patterns/landing-tool.html): `landing-tool`. Says what a small tool does. Main action: use it, in the same page if possible. Regions: header, main, footer
+- [Concept page](https://cprima-resources.github.io/pages-template/patterns/landing-concept.html): `landing-concept`. Explains one idea. Main action: explore it. Regions: header, main, footer
+- [Presentation page](https://cprima-resources.github.io/pages-template/patterns/landing-presentation.html): `landing-presentation`. Says what a talk is about. Main action: open the slides. Regions: header, main, footer
+- [Resource page](https://cprima-resources.github.io/pages-template/patterns/landing-resource.html): `landing-resource`. Offers files and says what is in them. Main action: get them. Regions: header, main, footer
+- [Event page](https://cprima-resources.github.io/pages-template/patterns/landing-event.html): `landing-event`. Says what happens, when and where. Main action: sign up or view the programme. Regions: header, main, footer
+- [Product page](https://cprima-resources.github.io/pages-template/patterns/landing-product.html): `landing-product`. Presents one product. Main action: buy it or try it. Regions: header, main, footer
+- [Profile page](https://cprima-resources.github.io/pages-template/patterns/landing-profile.html): `landing-profile`. Says who somebody is and what they do. Main action: look at the work. Regions: header, main, footer
+- [Prices](https://cprima-resources.github.io/pages-template/patterns/pricing.html): `pricing`. Price tiers, their comparison, and answers before buying. Regions: header, main, footer
+- [Newspaper](https://cprima-resources.github.io/pages-template/patterns/newspaper.html): `newspaper`. Front page, sections and articles, from data files. Regions: header, main, footer
+- [Panel in UiPath Studio](https://cprima-resources.github.io/pages-template/patterns/studio-panel.html): `studio-panel`. A narrow column inside UiPath Studio: a bar of the brand, content, messages, status line. Regions: toolbar, main, status
+- [View in VS Code](https://cprima-resources.github.io/pages-template/patterns/editor-panel.html): `editor-panel`. A view inside VS Code that takes colours and typefaces from the editor and has no brand. Regions: toolbar, main
+- [Sidebar tree](https://cprima-resources.github.io/pages-template/patterns/sidebar-tree.html): `sidebar-tree`. Inside VS Code: a filter, a tree, and the details of the chosen entry. Regions: toolbar, main
+- [Sidebar list](https://cprima-resources.github.io/pages-template/patterns/sidebar-list.html): `sidebar-list`. Inside VS Code: a filter, and two lines for each entry. Regions: toolbar, main
+- [Panel table](https://cprima-resources.github.io/pages-template/patterns/panel-table.html): `panel-table`. Inside VS Code: a filter, a dense table, and the details beside it. Regions: toolbar, main
+- [Editor report](https://cprima-resources.github.io/pages-template/patterns/editor-report.html): `editor-report`. Inside VS Code: a text about a whole project, with links back to the code. Regions: main
+
+Planned and not usable yet: `comparison`, `dashboard`, `document`, `forwarder`, `converter`.
+
+## All patterns as data
+
+- [patterns.json](https://assets.cprima.net/ui/0.1.0-alpha.1/patterns.json): purpose, use, files and rules of every pattern
+- Data contracts: what the elements read, as JSON Schema: [assessment](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/assessment.schema.json), [catalog](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/catalog.schema.json), [code](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/code.schema.json), [commits](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/commits.schema.json), [comparison](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/comparison.schema.json), [course](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/course.schema.json), [definitions](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/definitions.schema.json), [dictionary](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/dictionary.schema.json), [files](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/files.schema.json), [graph](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/graph.schema.json), [program](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/program.schema.json), [project](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/project.schema.json), [questions](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/questions.schema.json), [records](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/records.schema.json), [solution](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/solution.schema.json), [symbols](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/symbols.schema.json), [timeline](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/timeline.schema.json), [trace](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/trace.schema.json), [word-cloud](https://assets.cprima.net/ui/0.1.0-alpha.1/contracts/word-cloud.schema.json). Data that breaks its contract is not shown; the page says what is wrong.
+
+## Brand
+
+- [solarized-orange](https://cprima-resources.github.io/pages-template/text/solarized-orange.md): What can be read on solarized-orange (#cb4b16), and what cannot. The numbers are calculated while you look at this page. For people: https://cprima-resources.github.io/pages-template/#/solarized-orange
+- [Colours](https://cprima-resources.github.io/pages-template/text/colours.md): Eleven names carry every colour of a page; a theme gives them values, and the page uses only the names. For people: https://cprima-resources.github.io/pages-template/#/colours
+- [Typography](https://cprima-resources.github.io/pages-template/text/typography.md): Linux Libertine for text, Linux Biolinum for headings and controls, Noto Sans Mono for code. For people: https://cprima-resources.github.io/pages-template/#/typography
+- [Domains](https://cprima-resources.github.io/pages-template/text/domains.md): Four kinds of work, each with a coloured dot. The dot never stands alone. For people: https://cprima-resources.github.io/pages-template/#/domains
+- [Spacing](https://cprima-resources.github.io/pages-template/text/spacing.md): Ten steps of distance, so that things belonging together stand together. For people: https://cprima-resources.github.io/pages-template/#/spacing
+- [Icon set](https://cprima-resources.github.io/pages-template/text/icon-set.md): A sensible selection of the free icons; choose one to copy its name. For people: https://cprima-resources.github.io/pages-template/#/icon-set
+- [Themes](https://cprima-resources.github.io/pages-template/text/themes.md): Solarized light, Solarized dark, a website's own themes, and "automatic", which follows the device. For people: https://cprima-resources.github.io/pages-template/#/themes
+
+## Layouts
+
+- [All layouts](https://cprima-resources.github.io/pages-template/text/all-layouts.md): A layout has a permanent name. A page says which one it follows, and stylesheets, scripts and tests can rely on it. For people: https://cprima-resources.github.io/pages-template/#/all-layouts
+- [Application shell](https://cprima-resources.github.io/pages-template/text/application-shell.md): Header, sidebar, main, outline and footer. This website stands in it; make the window narrow to see the menu button. For people: https://cprima-resources.github.io/pages-template/#/application-shell
+- [Header](https://cprima-resources.github.io/pages-template/text/header.md): One header for all pages of a website. What stands in it is written once; every page has the same. For people: https://cprima-resources.github.io/pages-template/#/header
+- [Width switcher](https://cprima-resources.github.io/pages-template/text/width-switcher.md): You decide how wide a page is. The choice stands beside the theme, and holds for every page of the website. For people: https://cprima-resources.github.io/pages-template/#/width-switcher
+
+## Landing pages
+
+- [Choosing a landing page](https://cprima-resources.github.io/pages-template/text/choosing-a-landing-page.md): A landing page says what something is and for whom, and leads to one action. Which page it is follows from what is presented, not from where it is hosted or whether it costs money. For people: https://cprima-resources.github.io/pages-template/#/choosing-a-landing-page
+
+## For VS Code extensions
+
+- [Sidebar tree](https://cprima-resources.github.io/pages-template/text/sidebar-tree.md): A filter, a tree, and below it the details of what was chosen. For things that stand inside each other. For people: https://cprima-resources.github.io/pages-template/#/sidebar-tree
+- [Sidebar list](https://cprima-resources.github.io/pages-template/text/sidebar-list.md): A filter, the number of entries, and two lines for each. For entries that are all of one kind. For people: https://cprima-resources.github.io/pages-template/#/sidebar-list
+- [Panel table](https://cprima-resources.github.io/pages-template/text/panel-table.md): A filter, a dense table, and to its right the details. For many entries with the same fields. For people: https://cprima-resources.github.io/pages-template/#/panel-table
+- [Editor report](https://cprima-resources.github.io/pages-template/text/editor-report.md): A text with headings about a whole project: what it is, what was found, and what belongs to it. Every file leads back to the code. For people: https://cprima-resources.github.io/pages-template/#/editor-report
+- [View in VS Code](https://cprima-resources.github.io/pages-template/text/view-in-vs-code.md): One program, read in three ways. It looks like a part of the editor, because every colour and typeface comes from the editor. For people: https://cprima-resources.github.io/pages-template/#/view-in-vs-code
+
+## Patterns of the brand
+
+- [Opening block](https://cprima-resources.github.io/pages-template/text/opening-block.md): How a page begins: a block between two lines in the brand colour, or a block filled with it. For people: https://cprima-resources.github.io/pages-template/#/opening-block
+- [Statement and lines](https://cprima-resources.github.io/pages-template/text/statement-and-lines.md): A sentence that carries the page, and lines in the brand colour that lead the eye. For people: https://cprima-resources.github.io/pages-template/#/statement-and-lines
+- [Band for the state](https://cprima-resources.github.io/pages-template/text/band-for-the-state.md): Says above the bar that a website is not finished, and how to help. This website has one. For people: https://cprima-resources.github.io/pages-template/#/band-for-the-state
+- [Long article](https://cprima-resources.github.io/pages-template/text/long-article.md): A text to read: large headings in Linux Biolinum, text in Linux Libertine, short lines. For people: https://cprima-resources.github.io/pages-template/#/long-article
+- [Sources and terms](https://cprima-resources.github.io/pages-template/text/sources-and-terms.md): Where something comes from, and what the words mean. For people: https://cprima-resources.github.io/pages-template/#/sources-and-terms
+- [Example to download](https://cprima-resources.github.io/pages-template/text/example-to-download.md): An example with its files, what is inside, and where it was tried. Everything here is made up. For people: https://cprima-resources.github.io/pages-template/#/example-to-download
+- [Footer](https://cprima-resources.github.io/pages-template/text/footer.md): Every website ends with the same footer without typing it. A website changes only what is different, and a single page may change it again. For people: https://cprima-resources.github.io/pages-template/#/footer
+- [Footer: technical](https://cprima-resources.github.io/pages-template/text/footer-technical.md): Where a page comes from, whose it is, which version it is, and whom to ask. For engineering tools, demos and explainers; this website ends with it. For people: https://cprima-resources.github.io/pages-template/#/footer-technical
+- [Footer: extended](https://cprima-resources.github.io/pages-template/text/footer-extended.md): For marketing and product websites: a few words about the product, then the technical footer. For people: https://cprima-resources.github.io/pages-template/#/footer-extended
+- [Footer: minimal](https://cprima-resources.github.io/pages-template/text/footer-minimal.md): One line, for pages that only send people on: redirects, and the pages behind a QR code. For people: https://cprima-resources.github.io/pages-template/#/footer-minimal
+- [Footer: attribution](https://cprima-resources.github.io/pages-template/text/footer-attribution.md): For slides and other works that are shown elsewhere: the name of the work, whose it is, and the licence. For people: https://cprima-resources.github.io/pages-template/#/footer-attribution
+- [Gallery](https://cprima-resources.github.io/pages-template/text/gallery.md): Many small pictures of equal size. Choose one, and it opens large. For people: https://cprima-resources.github.io/pages-template/#/gallery
+
+## Patterns for tools
+
+- [Navigation tree](https://cprima-resources.github.io/pages-template/text/navigation-tree.md): Links in groups that fold, over any number of levels. The sidebar of this website is one. For people: https://cprima-resources.github.io/pages-template/#/navigation-tree
+- [Search](https://cprima-resources.github.io/pages-template/text/search.md): Filters a navigation tree while typing. Enter opens the first entry that is left. For people: https://cprima-resources.github.io/pages-template/#/search
+- [Filter checkboxes](https://cprima-resources.github.io/pages-template/text/filter-checkboxes.md): Groups of values to tick, with the number of entries for each. For people: https://cprima-resources.github.io/pages-template/#/filter-checkboxes
+- [Table of contents](https://cprima-resources.github.io/pages-template/text/table-of-contents.md): Lists the sections of a page and marks the one being read. On a wide screen it stands at the right of this page. For people: https://cprima-resources.github.io/pages-template/#/table-of-contents
+- [Breadcrumb trail](https://cprima-resources.github.io/pages-template/text/breadcrumb-trail.md): The way to this page. The last entry is the page itself. For people: https://cprima-resources.github.io/pages-template/#/breadcrumb-trail
+- [Code viewer](https://cprima-resources.github.io/pages-template/text/code-viewer.md): Code in colours, with a button that copies it. All code on this website is shown with it. For people: https://cprima-resources.github.io/pages-template/#/code-viewer
+- [Resizable panels](https://cprima-resources.github.io/pages-template/text/resizable-panels.md): Areas whose border can be dragged, also with the arrow keys. The explorer is built from three of them. For people: https://cprima-resources.github.io/pages-template/#/resizable-panels
+- [Command palette](https://cprima-resources.github.io/pages-template/text/command-palette.md): Finds a page or a command by typing. Ctrl+K opens it, on this website too. For people: https://cprima-resources.github.io/pages-template/#/command-palette
+- [Toolbar](https://cprima-resources.github.io/pages-template/text/toolbar.md): Joins actions: one stop for the Tab key, and the arrow keys move inside. For people: https://cprima-resources.github.io/pages-template/#/toolbar
+- [Status bar](https://cprima-resources.github.io/pages-template/text/status-bar.md): A line of short facts about what is on screen. For people: https://cprima-resources.github.io/pages-template/#/status-bar
+- [Console](https://cprima-resources.github.io/pages-template/text/console.md): Collects messages with time and kind. They can be filtered and emptied. For people: https://cprima-resources.github.io/pages-template/#/console
+- [Notifications](https://cprima-resources.github.io/pages-template/text/notifications.md): A short message in the corner. Errors stay until they are closed. For people: https://cprima-resources.github.io/pages-template/#/notifications
+- [Loading and error states](https://cprima-resources.github.io/pages-template/text/loading-and-error-states.md): Stands where content is loading, missing or failed, and says what to do next. For people: https://cprima-resources.github.io/pages-template/#/loading-and-error-states
+- [Own files or kit](https://cprima-resources.github.io/pages-template/text/own-files-or-kit.md): A website with a paid edition of the icons or components names its own address. What does not load is replaced by the free files. For people: https://cprima-resources.github.io/pages-template/#/own-files-or-kit
+
+## Articles
+
+- [Newspaper articles](https://cprima-resources.github.io/pages-template/text/newspaper-articles.md): A newspaper for trying the typefaces with long texts. Every article is a small file of its own; to put a real one in its place, change the file. For people: https://cprima-resources.github.io/pages-template/#/newspaper-articles
+
+## Data and engineering
+
+- [From source to view](https://cprima-resources.github.io/pages-template/text/from-source-to-view.md): A list of packages does not need another layout because it comes from npm and not from NuGet. So four things are kept apart. For people: https://cprima-resources.github.io/pages-template/#/from-source-to-view
+- [Filter expression](https://cprima-resources.github.io/pages-template/text/filter-expression.md): One line in the display-filter style instead of a dozen lists: name a field, an operator and a value, and join as many as you need. For people: https://cprima-resources.github.io/pages-template/#/filter-expression
+- [Dictionary](https://cprima-resources.github.io/pages-template/text/dictionary.md): Terms by letter, with their meaning and with what belongs to them. For people: https://cprima-resources.github.io/pages-template/#/dictionary
+- [Package catalogue](https://cprima-resources.github.io/pages-template/text/package-catalogue.md): Packages with a filter expression and an order; each one with its versions, what it needs, and what needs it. For people: https://cprima-resources.github.io/pages-template/#/package-catalogue
+- [Dependency graph](https://cprima-resources.github.io/pages-template/text/dependency-graph.md): What needs what, from left to right. Names that are too long keep their end, because it tells more than the beginning. For people: https://cprima-resources.github.io/pages-template/#/dependency-graph
+- [Git graph](https://cprima-resources.github.io/pages-template/text/git-graph.md): A history of commits with its branches: every branch has a lane, and the lines say what came from where. For people: https://cprima-resources.github.io/pages-template/#/git-graph
+- [Entries of a tracker](https://cprima-resources.github.io/pages-template/text/entries-of-a-tracker.md): Issues and pull requests with a filter expression, as a timeline or as a board. For people: https://cprima-resources.github.io/pages-template/#/entries-of-a-tracker
+- [Code explorer](https://cprima-resources.github.io/pages-template/text/code-explorer.md): The text of a file, the parts it consists of, and what was found in it. For people: https://cprima-resources.github.io/pages-template/#/code-explorer
+- [File changes](https://cprima-resources.github.io/pages-template/text/file-changes.md): Two states of the same files. What came has a plus, what went has a minus. For people: https://cprima-resources.github.io/pages-template/#/file-changes
+- [Step by step](https://cprima-resources.github.io/pages-template/text/step-by-step.md): A procedure, and what it does with real values. For people: https://cprima-resources.github.io/pages-template/#/step-by-step
+- [Process diagram](https://cprima-resources.github.io/pages-template/text/process-diagram.md): Shows a process that was drawn in another program and saved as a file of the kind BPMN 2.0. Every part stands where the file puts it. Nothing is executed, and a file that you open stays in your browser. For people: https://cprima-resources.github.io/pages-template/#/process-diagram
+- [Decision table](https://cprima-resources.github.io/pages-template/text/decision-table.md): Shows rules that were written in another program and saved as a file of the kind DMN. The tables are real tables, and the way a rule is chosen is said in words. Nothing is worked out here. For people: https://cprima-resources.github.io/pages-template/#/decision-table
+- [Assessment](https://cprima-resources.github.io/pages-template/text/assessment.md): Questions with points, answers to choose from or to write, and the reason for each answer. It is the same quiz as the one of the newspaper. For people: https://cprima-resources.github.io/pages-template/#/assessment
+
+## Panels in other programs
+
+- [Native windows](https://cprima-resources.github.io/pages-template/text/native-windows.md): Two layouts for panels that live inside another program. One carries the brand, the other one deliberately does not. For people: https://cprima-resources.github.io/pages-template/#/native-windows
+- [Panel in UiPath Studio](https://cprima-resources.github.io/pages-template/text/panel-in-uipath-studio.md): A narrow column as high as the window: bar, content, messages, status line. Only the middle scrolls. For people: https://cprima-resources.github.io/pages-template/#/panel-in-uipath-studio
+
+## Visual journalism
+
+- [All visualizations](https://cprima-resources.github.io/pages-template/text/all-visualizations.md): Three groups, as newspapers sort them, and one for engineers. Each entry says what it is good for, and what not. For people: https://cprima-resources.github.io/pages-template/#/all-visualizations
+- [Photograph](https://cprima-resources.github.io/pages-template/text/photograph.md): A picture, what it shows, and who made it. The proportions are fixed, so that nothing moves while it loads. For people: https://cprima-resources.github.io/pages-template/#/photograph
+- [Photo essay](https://cprima-resources.github.io/pages-template/text/photo-essay.md): Several pictures that tell one story, in an order that is numbered. Large and small ones change; it is not a gallery to choose from. For people: https://cprima-resources.github.io/pages-template/#/photo-essay
+- [Infographic](https://cprima-resources.github.io/pages-template/text/infographic.md): Words, numbers and drawings that explain one thing together. Use it for a single question; for many values use a chart or a table. For people: https://cprima-resources.github.io/pages-template/#/infographic
+- [Statistical chart](https://cprima-resources.github.io/pages-template/text/statistical-chart.md): Lines for what changes, bars for what is compared, points for how two things belong together. Each has labels, axes and a source. For people: https://cprima-resources.github.io/pages-template/#/statistical-chart
+- [Data table](https://cprima-resources.github.io/pages-template/text/data-table.md): Exact values to look up. Numbers stand at the right, and their points stand below each other. For an order from large to small, use the ranked table. For people: https://cprima-resources.github.io/pages-template/#/data-table
+- [Event timeline](https://cprima-resources.github.io/pages-template/text/event-timeline.md): Events in their order, beside each other or below each other. The distances are equal; where they have to be true, use the incident timeline. For people: https://cprima-resources.github.io/pages-template/#/event-timeline
+- [Fact box](https://cprima-resources.github.io/pages-template/text/fact-box.md): The few facts a reader needs beside a story, in a box of their own. Not for what the story itself has to say. For people: https://cprima-resources.github.io/pages-template/#/fact-box
+- [Pull quote](https://cprima-resources.github.io/pages-template/text/pull-quote.md): One sentence of the text, set large, for readers who only look at the page. It stands in the text as well, so screen readers pass it by. For people: https://cprima-resources.github.io/pages-template/#/pull-quote
+- [Diagram](https://cprima-resources.github.io/pages-template/text/diagram.md): Parts and how they are connected. For steps in an order use the process; this is for things that work at the same time. For people: https://cprima-resources.github.io/pages-template/#/diagram
+- [Stacked bars](https://cprima-resources.github.io/pages-template/text/stacked-bars.md): How a whole changes, and its parts with it. Each part has a pattern of its own, so that the bars can be read without their colours. For people: https://cprima-resources.github.io/pages-template/#/stacked-bars
+- [Scorecard](https://cprima-resources.github.io/pages-template/text/scorecard.md): A few numbers that stand for themselves. Each says what it counts. For people: https://cprima-resources.github.io/pages-template/#/scorecard
+- [Ranked table](https://cprima-resources.github.io/pages-template/text/ranked-table.md): The largest first. It is a table, and stays one: it can be read, copied and heard. For people: https://cprima-resources.github.io/pages-template/#/ranked-table
+- [Process](https://cprima-resources.github.io/pages-template/text/process.md): Steps in their order, and the way back. In a small place they stand below each other. For people: https://cprima-resources.github.io/pages-template/#/process
+- [Layers](https://cprima-resources.github.io/pages-template/text/layers.md): What was added in which year, like layers in the ground. The newest lies on top. For people: https://cprima-resources.github.io/pages-template/#/layers
+- [Incident timeline](https://cprima-resources.github.io/pages-template/text/incident-timeline.md): What happened when, and how long it took from one thing to the next. For people: https://cprima-resources.github.io/pages-template/#/incident-timeline
+- [Checklist](https://cprima-resources.github.io/pages-template/text/checklist.md): Two kinds of cards: one person asks and another answers, or one person reads, does and ticks. For people: https://cprima-resources.github.io/pages-template/#/checklist
+- [Generated picture](https://cprima-resources.github.io/pages-template/text/generated-picture.md): A picture from a word: the same word always draws the same picture. The colours come from the theme. For people: https://cprima-resources.github.io/pages-template/#/generated-picture
+
+## Engineering records
+
+- [Genealogy](https://cprima-resources.github.io/pages-template/text/genealogy.md): Who descends from whom: one origin, its children, and their children. For people: https://cprima-resources.github.io/pages-template/#/genealogy
+- [Topology map](https://cprima-resources.github.io/pages-template/text/topology-map.md): What stands where, and what is connected with what. For people: https://cprima-resources.github.io/pages-template/#/topology-map
+- [Market report](https://cprima-resources.github.io/pages-template/text/market-report.md): Many values that change, each with its course, and one of them large. For people: https://cprima-resources.github.io/pages-template/#/market-report
+- [Certificate](https://cprima-resources.github.io/pages-template/text/certificate.md): What was tried, by whom, when, and for what it does not hold. For people: https://cprima-resources.github.io/pages-template/#/certificate
+- [Transcript](https://cprima-resources.github.io/pages-template/text/transcript.md): Who said what, and when. For people: https://cprima-resources.github.io/pages-template/#/transcript
+
+## Words
+
+- [Word cloud](https://cprima-resources.github.io/pages-template/text/word-cloud.md): What a text or a talk is about, at one glance: the more often a word is there, the larger it stands. For exact values it is the wrong form. For people: https://cprima-resources.github.io/pages-template/#/word-cloud
+
+## Classifieds and advertising
+
+- [Classified listing](https://cprima-resources.github.io/pages-template/text/classified-listing.md): One small advertisement: what it is, a few words, a price, and how to answer. For people: https://cprima-resources.github.io/pages-template/#/classified-listing
+- [Classified group](https://cprima-resources.github.io/pages-template/text/classified-group.md): Many small advertisements, sorted into groups, in as many columns as fit. For people: https://cprima-resources.github.io/pages-template/#/classified-group
+- [Display advertisement](https://cprima-resources.github.io/pages-template/text/display-advertisement.md): A designed advertisement in a frame of fixed size. It is always called an advertisement. For people: https://cprima-resources.github.io/pages-template/#/display-advertisement
+- [Public notice](https://cprima-resources.github.io/pages-template/text/public-notice.md): A formal announcement: dense, complete, and with the day from which it counts. For people: https://cprima-resources.github.io/pages-template/#/public-notice
+- [Directory](https://cprima-resources.github.io/pages-template/text/directory.md): Names, what they do, and how to reach them, in the order of the alphabet. For people: https://cprima-resources.github.io/pages-template/#/directory
+- [House advertisement](https://cprima-resources.github.io/pages-template/text/house-advertisement.md): The paper advertises itself. It looks different from an advertisement that somebody paid for, and says so. For people: https://cprima-resources.github.io/pages-template/#/house-advertisement
+
+## Games and entertainment
+
+- [Crossword](https://cprima-resources.github.io/pages-template/text/crossword.md): Words that cross, with clues across and down. The arrow keys go from cell to cell; a clue leads to its first cell. For people: https://cprima-resources.github.io/pages-template/#/crossword
+- [Crossword solution](https://cprima-resources.github.io/pages-template/text/crossword-solution.md): The filled grid, in exactly the shape of the puzzle. It comes from the same file. For people: https://cprima-resources.github.io/pages-template/#/crossword-solution
+- [Sudoku](https://cprima-resources.github.io/pages-template/text/sudoku.md): Nine by nine cells. A sudoku with more than one solution is refused. For people: https://cprima-resources.github.io/pages-template/#/sudoku
+- [Word search](https://cprima-resources.github.io/pages-template/text/word-search.md): Words hidden among letters. Choose the first and the last letter of a word, by pointing or with the arrow keys and Enter. For people: https://cprima-resources.github.io/pages-template/#/word-search
+- [Comic strip](https://cprima-resources.github.io/pages-template/text/comic-strip.md): A short story in frames of equal size. What is said is text, not part of the drawing. For people: https://cprima-resources.github.io/pages-template/#/comic-strip
+- [Cartoon](https://cprima-resources.github.io/pages-template/text/cartoon.md): One drawing and one sentence below it. For people: https://cprima-resources.github.io/pages-template/#/cartoon
+- [Quiz](https://cprima-resources.github.io/pages-template/text/quiz.md): Questions with answers to choose from. Every answer says why it is right. For people: https://cprima-resources.github.io/pages-template/#/quiz
+- [Horoscope](https://cprima-resources.github.io/pages-template/text/horoscope.md): Twelve short entries in a grid that repeats. For people: https://cprima-resources.github.io/pages-template/#/horoscope
+
+## Slides
+
+- [Slide deck](https://cprima-resources.github.io/pages-template/text/slide-deck.md): A deck with the themes of the website, an address for every slide, speaker notes and printing. It uses a copy of Reveal.js that web-assets serves itself. For people: https://cprima-resources.github.io/pages-template/#/slide-deck
+- [Definition slide](https://cprima-resources.github.io/pages-template/text/definition-slide.md): One term, what it means, and who said so. For a talk in which everybody has to mean the same thing. For people: https://cprima-resources.github.io/pages-template/#/definition-slide
+
+## Screenshots
+
+- [Picture metadata](https://cprima-resources.github.io/pages-template/text/picture-metadata.md): Reads what a PNG says about itself, and calculates the checksum of its pixels again. The format is a draft. The page with screenshots uses it. For people: https://cprima-resources.github.io/pages-template/#/picture-metadata
+- [Picture with marks](https://cprima-resources.github.io/pages-template/text/picture-with-marks.md): Dimming, rectangles and highlights that lie over a picture. They are data; the pixels stay as they are. For people: https://cprima-resources.github.io/pages-template/#/picture-with-marks
+
+## Sales
+
+- [Price tiers](https://cprima-resources.github.io/pages-template/text/price-tiers.md): What it costs, side by side. The price says currency, period and tax, and monthly or yearly changes all of it together. For people: https://cprima-resources.github.io/pages-template/#/price-tiers
+- [Feature comparison](https://cprima-resources.github.io/pages-template/text/feature-comparison.md): A table that compares the tiers. On a phone every feature becomes a block of its own, so nothing has to be scrolled sideways. For people: https://cprima-resources.github.io/pages-template/#/feature-comparison
+- [Hero](https://cprima-resources.github.io/pages-template/text/hero.md): The first thing on a product page: what it is, for whom, and one main action. For people: https://cprima-resources.github.io/pages-template/#/hero
+- [Feature grid](https://cprima-resources.github.io/pages-template/text/feature-grid.md): What the product does, in short pieces of equal weight. For people: https://cprima-resources.github.io/pages-template/#/feature-grid
+- [Customer quote](https://cprima-resources.github.io/pages-template/text/customer-quote.md): The words of a customer. Use real ones only, with permission; these are placeholders. For people: https://cprima-resources.github.io/pages-template/#/customer-quote
+- [Logo row](https://cprima-resources.github.io/pages-template/text/logo-row.md): Who uses it. Show a logo only when its owner agrees; these are placeholders. For people: https://cprima-resources.github.io/pages-template/#/logo-row
+- [Questions and answers](https://cprima-resources.github.io/pages-template/text/questions-and-answers.md): What people ask before they buy. The answers also name what is inconvenient. For people: https://cprima-resources.github.io/pages-template/#/questions-and-answers
+- [Call-to-action band](https://cprima-resources.github.io/pages-template/text/call-to-action-band.md): Repeats the main action at the end of a page. For people: https://cprima-resources.github.io/pages-template/#/call-to-action-band
+- [Announcement bar](https://cprima-resources.github.io/pages-template/text/announcement-bar.md): One line above everything else, for something that is true today. No countdowns. For people: https://cprima-resources.github.io/pages-template/#/announcement-bar
+
+## Native elements
+
+- [Buttons and links](https://cprima-resources.github.io/pages-template/text/buttons-and-links.md): A button does something on this page; a link goes somewhere. For people: https://cprima-resources.github.io/pages-template/#/buttons-and-links
+- [Form fields](https://cprima-resources.github.io/pages-template/text/form-fields.md): Fields for text, numbers and dates, each inside its label. For people: https://cprima-resources.github.io/pages-template/#/form-fields
+- [Choices](https://cprima-resources.github.io/pages-template/text/choices.md): Choose several things, one of a few, or a place on a scale. For people: https://cprima-resources.github.io/pages-template/#/choices
+- [Tables](https://cprima-resources.github.io/pages-template/text/tables.md): Rows and columns with real heading cells, so that screen readers can say where a value belongs. For people: https://cprima-resources.github.io/pages-template/#/tables
+- [Lists](https://cprima-resources.github.io/pages-template/text/lists.md): Lists for things without an order, for steps, and for terms with their meaning. For people: https://cprima-resources.github.io/pages-template/#/lists
+- [Code](https://cprima-resources.github.io/pages-template/text/code.md): Code, keys and output, in a font with letters of equal width. For people: https://cprima-resources.github.io/pages-template/#/code
+- [Quotes](https://cprima-resources.github.io/pages-template/text/quotes.md): What somebody else said or wrote, with its source. For people: https://cprima-resources.github.io/pages-template/#/quotes
+- [Details and dialog](https://cprima-resources.github.io/pages-template/text/details-and-dialog.md): Fold something away, or ask a question on top of the page, without a component. For people: https://cprima-resources.github.io/pages-template/#/details-and-dialog
+- [Figures](https://cprima-resources.github.io/pages-template/text/figures.md): A picture with a description for those who cannot see it, and a caption for everyone. For people: https://cprima-resources.github.io/pages-template/#/figures
+- [Progress and meter](https://cprima-resources.github.io/pages-template/text/progress-and-meter.md): How far something has come, and how full something is. For people: https://cprima-resources.github.io/pages-template/#/progress-and-meter
+
+## Actions
+
+- [Button](https://cprima-resources.github.io/pages-template/text/button.md): Starts an action, or leads somewhere when it has an address. For people: https://cprima-resources.github.io/pages-template/#/button
+- [Button group](https://cprima-resources.github.io/pages-template/text/button-group.md): Joins buttons that belong together. For people: https://cprima-resources.github.io/pages-template/#/button-group
+- [Dropdown](https://cprima-resources.github.io/pages-template/text/dropdown.md): A menu that opens from a button. For people: https://cprima-resources.github.io/pages-template/#/dropdown
+- [Copy button](https://cprima-resources.github.io/pages-template/text/copy-button.md): Copies a text and shows that it worked. For people: https://cprima-resources.github.io/pages-template/#/copy-button
+
+## Forms
+
+- [Input](https://cprima-resources.github.io/pages-template/text/input.md): One line of text, in all its kinds. For people: https://cprima-resources.github.io/pages-template/#/input
+- [Number input](https://cprima-resources.github.io/pages-template/text/number-input.md): A number, typed or changed step by step. For people: https://cprima-resources.github.io/pages-template/#/number-input
+- [Textarea](https://cprima-resources.github.io/pages-template/text/textarea.md): Text over several lines. For people: https://cprima-resources.github.io/pages-template/#/textarea
+- [Select](https://cprima-resources.github.io/pages-template/text/select.md): One or several entries from a list that opens. For people: https://cprima-resources.github.io/pages-template/#/select
+- [Checkbox](https://cprima-resources.github.io/pages-template/text/checkbox.md): One thing that is so or not so. For people: https://cprima-resources.github.io/pages-template/#/checkbox
+- [Checkbox group](https://cprima-resources.github.io/pages-template/text/checkbox-group.md): Checkboxes with a common label. For people: https://cprima-resources.github.io/pages-template/#/checkbox-group
+- [Radio group](https://cprima-resources.github.io/pages-template/text/radio-group.md): Exactly one of a few entries, all of them visible. For people: https://cprima-resources.github.io/pages-template/#/radio-group
+- [Switch](https://cprima-resources.github.io/pages-template/text/switch.md): Turns something on or off at once. For people: https://cprima-resources.github.io/pages-template/#/switch
+- [Slider](https://cprima-resources.github.io/pages-template/text/slider.md): A value, or a span between two values, on a scale. For people: https://cprima-resources.github.io/pages-template/#/slider
+- [Rating](https://cprima-resources.github.io/pages-template/text/rating.md): A judgement in stars. For people: https://cprima-resources.github.io/pages-template/#/rating
+- [Colour picker](https://cprima-resources.github.io/pages-template/text/colour-picker.md): Choose a colour by eye, from samples, or by its value. For people: https://cprima-resources.github.io/pages-template/#/colour-picker
+- [Known date](https://cprima-resources.github.io/pages-template/text/known-date.md): A date people know by heart, such as a birthday, typed in three fields. For people: https://cprima-resources.github.io/pages-template/#/known-date
+- [Time input](https://cprima-resources.github.io/pages-template/text/time-input.md): A time of day, typed or chosen from a list. For people: https://cprima-resources.github.io/pages-template/#/time-input
+- [One-time code](https://cprima-resources.github.io/pages-template/text/one-time-code.md): A short code from a message, one field per sign. For people: https://cprima-resources.github.io/pages-template/#/one-time-code
+- [Tag input](https://cprima-resources.github.io/pages-template/text/tag-input.md): Several short entries in one field; Enter or a comma ends each of them. For people: https://cprima-resources.github.io/pages-template/#/tag-input
+
+## Feedback
+
+- [Badge](https://cprima-resources.github.io/pages-template/text/badge.md): A small mark for a state or a number. For people: https://cprima-resources.github.io/pages-template/#/badge
+- [Tag](https://cprima-resources.github.io/pages-template/text/tag.md): A keyword or a chosen filter, which can be taken away again. For people: https://cprima-resources.github.io/pages-template/#/tag
+- [Callout](https://cprima-resources.github.io/pages-template/text/callout.md): A note inside the page that should not be missed. For people: https://cprima-resources.github.io/pages-template/#/callout
+- [Toast](https://cprima-resources.github.io/pages-template/text/toast.md): A short message at the edge of the window that leaves by itself. For people: https://cprima-resources.github.io/pages-template/#/toast
+- [Tooltip](https://cprima-resources.github.io/pages-template/text/tooltip.md): A short explanation when the pointer or the keyboard reaches an element. For people: https://cprima-resources.github.io/pages-template/#/tooltip
+- [Spinner](https://cprima-resources.github.io/pages-template/text/spinner.md): Something is happening, and nobody knows for how long. For people: https://cprima-resources.github.io/pages-template/#/spinner
+- [Progress bar](https://cprima-resources.github.io/pages-template/text/progress-bar.md): How far something has come, as a bar. For people: https://cprima-resources.github.io/pages-template/#/progress-bar
+- [Progress ring](https://cprima-resources.github.io/pages-template/text/progress-ring.md): How far something has come, as a ring. For people: https://cprima-resources.github.io/pages-template/#/progress-ring
+- [Skeleton](https://cprima-resources.github.io/pages-template/text/skeleton.md): Holds the place of content that is still on its way. For people: https://cprima-resources.github.io/pages-template/#/skeleton
+
+## Navigation
+
+- [Breadcrumb](https://cprima-resources.github.io/pages-template/text/breadcrumb.md): The way from the start page to this one. For people: https://cprima-resources.github.io/pages-template/#/breadcrumb
+- [Pagination](https://cprima-resources.github.io/pages-template/text/pagination.md): Moves through a long list, page by page. For people: https://cprima-resources.github.io/pages-template/#/pagination
+- [Tab group](https://cprima-resources.github.io/pages-template/text/tab-group.md): Several contents in one place, one visible at a time. For people: https://cprima-resources.github.io/pages-template/#/tab-group
+- [Stepper](https://cprima-resources.github.io/pages-template/text/stepper.md): Shows the steps of a task and which one is next. For people: https://cprima-resources.github.io/pages-template/#/stepper
+- [Tree](https://cprima-resources.github.io/pages-template/text/tree.md): Things inside other things, to open and to choose. For people: https://cprima-resources.github.io/pages-template/#/tree
+
+## Arrangement
+
+- [Card](https://cprima-resources.github.io/pages-template/text/card.md): Keeps together what belongs to one thing. For people: https://cprima-resources.github.io/pages-template/#/card
+- [Details](https://cprima-resources.github.io/pages-template/text/details.md): Folds away what not everybody needs. For people: https://cprima-resources.github.io/pages-template/#/details
+- [Accordion](https://cprima-resources.github.io/pages-template/text/accordion.md): Several folded parts that form one list. For people: https://cprima-resources.github.io/pages-template/#/accordion
+- [Dialog](https://cprima-resources.github.io/pages-template/text/dialog.md): Asks for something before the page goes on. For people: https://cprima-resources.github.io/pages-template/#/dialog
+- [Drawer](https://cprima-resources.github.io/pages-template/text/drawer.md): Slides in from an edge, for filters, menus or further details. For people: https://cprima-resources.github.io/pages-template/#/drawer
+- [Popover](https://cprima-resources.github.io/pages-template/text/popover.md): A small area beside a button, which may hold buttons and fields of its own. For people: https://cprima-resources.github.io/pages-template/#/popover
+- [Divider](https://cprima-resources.github.io/pages-template/text/divider.md): A line between two parts. For people: https://cprima-resources.github.io/pages-template/#/divider
+- [Split panel](https://cprima-resources.github.io/pages-template/text/split-panel.md): Two areas with a border that can be moved. For people: https://cprima-resources.github.io/pages-template/#/split-panel
+- [Scroller](https://cprima-resources.github.io/pages-template/text/scroller.md): Lets wide or tall content move inside its frame, and shows that there is more. For people: https://cprima-resources.github.io/pages-template/#/scroller
+- [Page](https://cprima-resources.github.io/pages-template/text/page.md): The frame of a whole website: header, navigation, content and footer, also on a phone. For people: https://cprima-resources.github.io/pages-template/#/page
+
+## Images and media
+
+- [Icon](https://cprima-resources.github.io/pages-template/text/icon.md): A single icon, loaded on its own instead of a whole font. For people: https://cprima-resources.github.io/pages-template/#/icon
+- [Avatar](https://cprima-resources.github.io/pages-template/text/avatar.md): Stands for a person: a picture, letters, or an icon. For people: https://cprima-resources.github.io/pages-template/#/avatar
+- [Carousel](https://cprima-resources.github.io/pages-template/text/carousel.md): Several pictures or cards in one place, one after the other. For people: https://cprima-resources.github.io/pages-template/#/carousel
+- [Lightbox](https://cprima-resources.github.io/pages-template/text/lightbox.md): Small pictures that open large, with arrows to the next one. For people: https://cprima-resources.github.io/pages-template/#/lightbox
+- [Comparison](https://cprima-resources.github.io/pages-template/text/comparison.md): Two pictures on top of each other, with a border to move: before and after. For people: https://cprima-resources.github.io/pages-template/#/comparison
+- [Animated image](https://cprima-resources.github.io/pages-template/text/animated-image.md): A moving picture that can be stopped. For people: https://cprima-resources.github.io/pages-template/#/animated-image
+- [Zoomable frame](https://cprima-resources.github.io/pages-template/text/zoomable-frame.md): Another page inside this one, which can be made larger and smaller. For people: https://cprima-resources.github.io/pages-template/#/zoomable-frame
+- [QR code](https://cprima-resources.github.io/pages-template/text/qr-code.md): An address or a text for the camera of a phone. For people: https://cprima-resources.github.io/pages-template/#/qr-code
+
+## Text and data
+
+- [Timeline](https://cprima-resources.github.io/pages-template/text/timeline.md): What happened, in order. For people: https://cprima-resources.github.io/pages-template/#/timeline
+- [Format number](https://cprima-resources.github.io/pages-template/text/format-number.md): Writes a number the way the reader's language does. For people: https://cprima-resources.github.io/pages-template/#/format-number
+- [Format date](https://cprima-resources.github.io/pages-template/text/format-date.md): Writes a date and a time the way the reader's language does. For people: https://cprima-resources.github.io/pages-template/#/format-date
+- [Format bytes](https://cprima-resources.github.io/pages-template/text/format-bytes.md): Turns a number of bytes into a size people can read. For people: https://cprima-resources.github.io/pages-template/#/format-bytes
+- [Relative time](https://cprima-resources.github.io/pages-template/text/relative-time.md): Says how long ago or how far ahead something is. For people: https://cprima-resources.github.io/pages-template/#/relative-time
+- [Counter](https://cprima-resources.github.io/pages-template/text/counter.md): Counts down to a moment, or up from one. For people: https://cprima-resources.github.io/pages-template/#/counter
+- [Number ticker](https://cprima-resources.github.io/pages-template/text/number-ticker.md): A number that rolls to its value when it comes into view. For people: https://cprima-resources.github.io/pages-template/#/number-ticker
+- [Code highlighter](https://cprima-resources.github.io/pages-template/text/code-highlighter.md): Shows code in colours, with a button to copy it. For people: https://cprima-resources.github.io/pages-template/#/code-highlighter
+- [Markdown](https://cprima-resources.github.io/pages-template/text/markdown.md): Turns simple marked-up text into a formatted one. Only for text you trust: it is not cleaned. For people: https://cprima-resources.github.io/pages-template/#/markdown
+- [Include](https://cprima-resources.github.io/pages-template/text/include.md): Puts the content of another file into the page. For people: https://cprima-resources.github.io/pages-template/#/include
+- [Random content](https://cprima-resources.github.io/pages-template/text/random-content.md): Shows one or some of several contents, by chance or in turn. For people: https://cprima-resources.github.io/pages-template/#/random-content
+
+## Effects and helpers
+
+- [Animation](https://cprima-resources.github.io/pages-template/text/animation.md): Moves an element, once or again and again. For people: https://cprima-resources.github.io/pages-template/#/animation
+- [Ambiance](https://cprima-resources.github.io/pages-template/text/ambiance.md): Takes the main colours out of a picture, so that what stands around it can match. For people: https://cprima-resources.github.io/pages-template/#/ambiance
+- [Popup](https://cprima-resources.github.io/pages-template/text/popup.md): Keeps one element beside another. Tooltip, popover and dropdown are built on it. For people: https://cprima-resources.github.io/pages-template/#/popup
+- [Intersection observer](https://cprima-resources.github.io/pages-template/text/intersection-observer.md): Notices when an element comes into view. For people: https://cprima-resources.github.io/pages-template/#/intersection-observer
+- [Mutation observer](https://cprima-resources.github.io/pages-template/text/mutation-observer.md): Notices when the elements inside it change. For people: https://cprima-resources.github.io/pages-template/#/mutation-observer
+- [Resize observer](https://cprima-resources.github.io/pages-template/text/resize-observer.md): Notices when an element changes its size. For people: https://cprima-resources.github.io/pages-template/#/resize-observer
+
+## Example pictures
+
+- [List of the screenshots](https://cprima-resources.github.io/pages-template/fixtures/screenshots/index.json): made-up screens with address, checksums, and two versions each: of the metadata format and of the pictured thing. For people: https://cprima-resources.github.io/pages-template/screenshots.html
+- [Schema of their metadata](https://cprima-resources.github.io/pages-template/fixtures/screenshots/artifact-metadata-0.1.1-draft.schema.json): a proposal, not approved
+
+## Shared by all websites
+
+Every page ends with `<footer data-region="footer"><site-footer></site-footer></footer>`, and nothing is typed into it. Its content comes from the default, [footer.json](https://assets.cprima.net/site/footer.json); a website changes it with a file of its own, named in the site object as `footer: "footer.json"`. In a change, left out means inherited, a value replaces, `null` removes, and a new id adds. Repository (public or private) and licence have to stand in the file of the website. [How it works, with examples](https://cprima-resources.github.io/pages-template/text/footer.md), [schema of a change](https://assets.cprima.net/site/footer-override.schema.json).
+
+The default has these links:
+
+- [cprima](https://cprima.net/)
+- [Shared assets](https://assets.cprima.net/)
+- [Brand guide](https://cprima-resources.github.io/pages-template/brand.md)
+- [For language models](https://cprima-resources.github.io/pages-template/llms.txt)
+- [Design tokens](https://cprima-resources.github.io/pages-template/tokens.json)
+
+## Optional
+
+- [attributes.json](https://cprima-resources.github.io/pages-template/attributes.json): the attributes of every component

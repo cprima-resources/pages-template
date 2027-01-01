@@ -1,0 +1,238 @@
+<page-content id="card" tags="wa-card">
+<p class="ui-lead">Keeps together what belongs to one thing.</p>
+<live-example title="Picture, text and actions">
+<wa-card style="max-width: 20rem">
+  <img slot="media" src="images/hills.svg" width="800" height="450" alt="Green hills in the morning">
+  <strong>A day in the hills</strong><br>
+  Six hours on foot, with a rest at the lake.
+  <wa-button slot="footer" variant="brand">Join</wa-button>
+  <wa-rating slot="footer-actions" label="Rating" value="4" readonly></wa-rating>
+</wa-card>
+</live-example>
+<live-example title="Header">
+<wa-card style="max-width: 20rem">
+  <strong slot="header">Order 1042</strong>
+  <wa-button slot="header-actions" appearance="plain"><wa-icon name="ellipsis" label="More"></wa-icon></wa-button>
+  Chair, new seat. Ready on Friday.
+</wa-card>
+</live-example>
+<live-example title="Looks">
+<wa-card appearance="outlined">Outlined</wa-card>
+<wa-card appearance="filled">Filled</wa-card>
+<wa-card appearance="filled-outlined">Filled, outlined</wa-card>
+<wa-card appearance="accent">Accent</wa-card>
+<wa-card appearance="plain">Plain</wa-card>
+</live-example>
+<live-example title="Lying" layout="block">
+<wa-card orientation="horizontal">
+  <img slot="media" src="images/sea.svg" width="800" height="450" alt="The sea in the evening" style="width: 9rem; height: 100%; object-fit: cover">
+  <div><strong>At the sea</strong><br>The picture stands beside the text.</div>
+</wa-card>
+</live-example>
+</page-content>
+
+<page-content id="details" tags="wa-details">
+<p class="ui-lead">Folds away what not everybody needs.</p>
+<live-example title="Open and closed" layout="stack">
+<wa-details summary="What is in the box?" open>The chair, four screws and a cloth.</wa-details>
+<wa-details summary="How do I send it back?">In the same box, within 30 days.</wa-details>
+<wa-details summary="Not available" disabled>Nobody sees this.</wa-details>
+</live-example>
+<live-example title="Looks and arrow" layout="stack">
+<wa-details summary="Filled" appearance="filled">With a ground of its own.</wa-details>
+<wa-details summary="Plain, arrow in front" appearance="plain" icon-placement="start">Without a frame.</wa-details>
+</live-example>
+<live-example title="Only one open" text="The same name makes them a group." layout="stack">
+<wa-details name="questions" summary="First question" open>First answer</wa-details>
+<wa-details name="questions" summary="Second question">Second answer</wa-details>
+</live-example>
+</page-content>
+
+<page-content id="accordion" tags="wa-accordion wa-accordion-item">
+<p class="ui-lead">Several folded parts that form one list.</p>
+<live-example title="One open at a time" layout="block">
+<wa-accordion mode="single-collapsible">
+  <wa-accordion-item label="Delivery" expanded>Three working days.</wa-accordion-item>
+  <wa-accordion-item label="Payment">By bill, after delivery.</wa-accordion-item>
+  <wa-accordion-item label="Guarantee">Two years.</wa-accordion-item>
+</wa-accordion>
+</live-example>
+<live-example title="Several open" layout="block">
+<wa-accordion mode="multiple" appearance="filled" icon-placement="start">
+  <wa-accordion-item label="Wood" expanded>Oak, oiled.</wa-accordion-item>
+  <wa-accordion-item label="Size" expanded>45 by 50 by 90 cm.</wa-accordion-item>
+  <wa-accordion-item label="Weight" disabled>Not known yet.</wa-accordion-item>
+</wa-accordion>
+</live-example>
+</page-content>
+
+<page-content id="dialog" tags="wa-dialog">
+<p class="ui-lead">Asks for something before the page goes on.</p>
+<live-example title="Question" text="Buttons can open and close it without a script.">
+<wa-button variant="danger" data-dialog="open delete-dialog">Delete the draft</wa-button>
+<wa-dialog id="delete-dialog" label="Delete the draft?">
+  It cannot be brought back.
+  <wa-button slot="footer" appearance="outlined" data-dialog="close">Keep</wa-button>
+  <wa-button slot="footer" variant="danger" data-dialog="close">Delete</wa-button>
+</wa-dialog>
+</live-example>
+<live-example title="Width, and closing by a click beside it">
+<wa-button data-dialog="open wide-dialog">Show the picture</wa-button>
+<wa-dialog id="wide-dialog" label="Hills" light-dismiss style="--width: 50rem">
+  <img class="picture" src="images/hills.svg" width="800" height="450" alt="Green hills in the morning">
+</wa-dialog>
+</live-example>
+<live-example title="Form" text="The first field has the focus at once.">
+<wa-button id="name-open">Change the name</wa-button>
+<output id="name-shown">Workshop</output>
+<wa-dialog id="name-dialog" label="Change the name">
+  <form id="name-form"><wa-input name="name" label="New name" value="Workshop" autofocus required></wa-input></form>
+  <wa-button slot="footer" type="submit" form="name-form" variant="brand">Save</wa-button>
+</wa-dialog>
+<script type="module">
+  const dialog = document.getElementById("name-dialog");
+  document.getElementById("name-open").addEventListener("click", () => { dialog.open = true; });
+  document.getElementById("name-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    document.getElementById("name-shown").textContent = new FormData(event.target).get("name");
+    dialog.open = false;
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="drawer" tags="wa-drawer">
+<p class="ui-lead">Slides in from an edge, for filters, menus or further details.</p>
+<live-example title="Places">
+<wa-button data-drawer="open drawer-end">From the end</wa-button>
+<wa-button data-drawer="open drawer-start">From the start</wa-button>
+<wa-button data-drawer="open drawer-bottom">From below</wa-button>
+<wa-drawer id="drawer-end" label="Details">Order 1042, chair with a new seat.<wa-button slot="footer" variant="brand" data-drawer="close">Close</wa-button></wa-drawer>
+<wa-drawer id="drawer-start" label="Menu" placement="start" light-dismiss>A click beside it closes this one.</wa-drawer>
+<wa-drawer id="drawer-bottom" label="Sharing" placement="bottom">It is as wide as the window.</wa-drawer>
+</live-example>
+<live-example title="Filter" text="Wider than usual, with fields.">
+<wa-button data-drawer="open drawer-filter" appearance="outlined"><wa-icon slot="start" name="filter"></wa-icon>Filter</wa-button>
+<wa-drawer id="drawer-filter" label="Filter" style="--size: min(30rem, 90vw)">
+  <wa-checkbox-group label="Wood"><wa-checkbox checked>Oak</wa-checkbox><wa-checkbox>Beech</wa-checkbox></wa-checkbox-group>
+  <wa-button slot="footer" variant="brand" data-drawer="close">Show</wa-button>
+</wa-drawer>
+</live-example>
+</page-content>
+
+<page-content id="popover" tags="wa-popover">
+<p class="ui-lead">A small area beside a button, which may hold buttons and fields of its own.</p>
+<live-example title="Places">
+<wa-button id="pop-below">Below</wa-button>
+<wa-popover for="pop-below" placement="bottom">Opens below the button.</wa-popover>
+<wa-button id="pop-right">Right</wa-button>
+<wa-popover for="pop-right" placement="right">Opens to the right, if there is room.</wa-popover>
+</live-example>
+<live-example title="With a field" text="A button inside can close it.">
+<wa-button id="pop-form" appearance="outlined"><wa-icon slot="start" name="comment"></wa-icon>Remark</wa-button>
+<wa-popover for="pop-form" style="--max-width: 20rem">
+  <div class="wa-stack">
+    <wa-textarea label="Your remark" rows="2"></wa-textarea>
+    <wa-button size="s" variant="brand" data-popover="close">Done</wa-button>
+  </div>
+</wa-popover>
+</live-example>
+</page-content>
+
+<page-content id="divider" tags="wa-divider">
+<p class="ui-lead">A line between two parts.</p>
+<live-example title="Lying, with and without words" layout="block">
+<p>Sign in with a code</p>
+<wa-divider>or</wa-divider>
+<p>with a password</p>
+<wa-divider></wa-divider>
+<p>Help</p>
+</live-example>
+<live-example title="Upright" layout="block">
+<div style="display: flex; align-items: center; height: 2rem">
+  Edit <wa-divider orientation="vertical"></wa-divider> Copy <wa-divider orientation="vertical"></wa-divider> Delete
+</div>
+</live-example>
+<live-example title="Width and colour" layout="block">
+<wa-divider style="--width: 4px; --color: var(--theme-accent)"></wa-divider>
+<wa-divider label-placement="start">At the start</wa-divider>
+</live-example>
+</page-content>
+
+<page-content id="split-panel" tags="wa-split-panel">
+<p class="ui-lead">Two areas with a border that can be moved.</p>
+<live-example title="Side by side" layout="block">
+<wa-split-panel position="35">
+  <div slot="start" class="half">List</div>
+  <div slot="end" class="half">Details</div>
+</wa-split-panel>
+<style>.half { display: grid; place-items: center; height: 9rem; background: var(--theme-surface); }</style>
+</live-example>
+<live-example title="One above the other" layout="block">
+<wa-split-panel orientation="vertical" style="height: 14rem">
+  <div slot="start" class="full">Above</div>
+  <div slot="end" class="full">Below</div>
+</wa-split-panel>
+<style>.full { display: grid; place-items: center; height: 100%; background: var(--theme-surface); }</style>
+</live-example>
+<live-example title="Resting places and handle" text="The border likes to stop at a quarter, half and three quarters." layout="block">
+<wa-split-panel snap="25% 50% 75%" style="--divider-width: 1rem">
+  <wa-icon slot="divider" name="grip-lines-vertical"></wa-icon>
+  <div slot="start" class="snap">Start</div>
+  <div slot="end" class="snap">End</div>
+</wa-split-panel>
+<style>.snap { display: grid; place-items: center; height: 7rem; background: var(--theme-surface); }</style>
+</live-example>
+</page-content>
+
+<page-content id="scroller" tags="wa-scroller">
+<p class="ui-lead">Lets wide or tall content move inside its frame, and shows that there is more.</p>
+<live-example title="Sideways" layout="block">
+<wa-scroller>
+  <div style="display: flex; gap: 1rem; width: max-content">
+    <div class="day">Monday</div><div class="day">Tuesday</div><div class="day">Wednesday</div><div class="day">Thursday</div>
+    <div class="day">Friday</div><div class="day">Saturday</div><div class="day">Sunday</div>
+  </div>
+</wa-scroller>
+<style>.day { width: 9rem; padding: 1.5rem 0; text-align: center; background: var(--theme-surface); border: 1px solid var(--theme-border); }</style>
+</live-example>
+<live-example title="Up and down" layout="block">
+<wa-scroller orientation="vertical" style="max-height: 9rem">
+  <p>Measure the seat and cut the board a little larger.</p>
+  <p>Mark the holes, drill them, and smooth the edges.</p>
+  <p>Put on the first coat of oil and wait for a day.</p>
+  <p>Rub it down, put on the second coat, and wait again.</p>
+  <p>Screw the seat to the frame.</p>
+</wa-scroller>
+</live-example>
+</page-content>
+
+<page-content id="page" tags="wa-page">
+<p class="ui-lead">The frame of a whole website: header, navigation, content and footer, also on a phone.</p>
+<live-example title="A whole page, made smaller" text="It fills a window of its own, so it is shown here in a frame. The code of the page is below." layout="block">
+<wa-zoomable-frame src="examples/page.html" zoom="0.5" title="Example of a page" style="aspect-ratio: 4 / 3"></wa-zoomable-frame>
+</live-example>
+<live-example title="The same page on a phone" text="When there is little room the navigation moves behind a button.">
+<iframe src="examples/page.html" title="Example of a page on a phone" style="width: 100%; max-width: 22rem; height: 28rem; border: 1px solid var(--theme-border)"></iframe>
+</live-example>
+<section id="section-code">
+  <h2>The code of the page</h2>
+<code-block label="Code of the page">
+<wa-page mobile-breakpoint="700">
+  <header slot="header">
+    <wa-button data-toggle-nav appearance="plain"><wa-icon name="bars" label="Menu"></wa-icon></wa-button>
+    <strong>Workshop</strong>
+  </header>
+  <nav slot="navigation" aria-label="Main">
+    <a href="#orders">Orders</a>
+    <a href="#customers">Customers</a>
+  </nav>
+  <main>
+    <h1>Orders</h1>
+  </main>
+  <footer slot="footer"><site-footer variant="minimal"></site-footer></footer>
+</wa-page>
+</code-block>
+  <p>The frame of this website is the <a href="#/application-shell">application shell</a> of web-assets.</p>
+</section>
+</page-content>

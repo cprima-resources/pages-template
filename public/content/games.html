@@ -1,0 +1,72 @@
+<page-content id="crossword">
+<p class="ui-lead">Words that cross, with clues across and down. The arrow keys go from cell to cell; a clue leads to its first cell.</p>
+<live-example title="In the workshop" text="Check says how many cells are wrong, and crosses them out." layout="stack">
+<ui-crossword src="fixtures/games/crossword.json" id="cross"></ui-crossword>
+</live-example>
+<live-example title="Words that do not fit" text="Where two words need different letters, nothing is drawn." layout="stack">
+<ui-crossword id="cross-wrong"></ui-crossword>
+<script type="module">
+  import "ui";
+  document.getElementById("cross-wrong").data = {
+    title: "Two words", summary: "They cross in a cell that cannot hold both letters.",
+    words: [{ answer: "CAT", clue: "It purrs", row: 0, col: 0, direction: "across" }, { answer: "DOG", clue: "It barks", row: 0, col: 0, direction: "down" }],
+  };
+</script>
+</live-example>
+</page-content>
+
+<page-content id="crossword-solution">
+<p class="ui-lead">The filled grid, in exactly the shape of the puzzle. It comes from the same file.</p>
+<live-example title="The solution" text="For the next issue, or the end of the page." layout="stack">
+<ui-crossword src="fixtures/games/crossword.json" id="cross-solution" solution></ui-crossword>
+</live-example>
+</page-content>
+
+<page-content id="sudoku">
+<p class="ui-lead">Nine by nine cells. A sudoku with more than one solution is refused.</p>
+<live-example title="One solution" text="Given numbers are bold, your own are not." layout="stack">
+<ui-sudoku src="fixtures/games/sudoku.json" id="sudoku-first"></ui-sudoku>
+</live-example>
+<live-example title="Not enough numbers" text="This one has many solutions, so it is none." layout="stack">
+<ui-sudoku id="sudoku-wrong"></ui-sudoku>
+<script type="module">
+  import "ui";
+  document.getElementById("sudoku-wrong").data = { title: "Nearly empty", summary: "One number is not enough.", puzzle: "1" + ".".repeat(80) };
+</script>
+</live-example>
+</page-content>
+
+<page-content id="word-search">
+<p class="ui-lead">Words hidden among letters. Choose the first and the last letter of a word, by pointing or with the arrow keys and Enter.</p>
+<live-example title="Eight things" text="Found words are marked in the letters and in the list." layout="stack">
+<ui-word-search src="fixtures/games/word-search.json" id="letters"></ui-word-search>
+</live-example>
+</page-content>
+
+<page-content id="comic-strip">
+<p class="ui-lead">A short story in frames of equal size. What is said is text, not part of the drawing.</p>
+<live-example title="Circle and Square build a shelf" text="Each drawing has a description." layout="stack">
+<ui-comic src="fixtures/articles/comic-strip.json" id="comic"></ui-comic>
+</live-example>
+</page-content>
+
+<page-content id="cartoon">
+<p class="ui-lead">One drawing and one sentence below it.</p>
+<live-example title="The meeting" text="The same file format as a comic strip, with one frame." layout="stack">
+<ui-comic src="fixtures/articles/cartoon.json" id="cartoon-one"></ui-comic>
+</live-example>
+</page-content>
+
+<page-content id="quiz">
+<p class="ui-lead">Questions with answers to choose from. Every answer says why it is right.</p>
+<live-example title="Three questions" text="Right and wrong are said in words." layout="stack">
+<ui-quiz src="fixtures/articles/quiz.json" id="quiz-charts"></ui-quiz>
+</live-example>
+</page-content>
+
+<page-content id="horoscope">
+<p class="ui-lead">Twelve short entries in a grid that repeats.</p>
+<live-example title="Twelve signs" text="The texts are Latin filler." layout="stack">
+<ui-horoscope src="fixtures/articles/horoscope.json" id="stars"></ui-horoscope>
+</live-example>
+</page-content>

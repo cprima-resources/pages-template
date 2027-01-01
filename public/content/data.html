@@ -1,0 +1,209 @@
+<page-content id="timeline" tags="wa-timeline wa-timeline-item">
+<p class="ui-lead">What happened, in order.</p>
+<live-example title="Upright" layout="block">
+<wa-timeline>
+  <wa-timeline-item variant="success"><wa-icon slot="icon" name="check"></wa-icon><strong>Ordered</strong><br>Monday, 9:12</wa-timeline-item>
+  <wa-timeline-item variant="success"><wa-icon slot="icon" name="hammer"></wa-icon><strong>Repaired</strong><br>Wednesday, 16:40</wa-timeline-item>
+  <wa-timeline-item variant="brand"><wa-icon slot="icon" name="truck"></wa-icon><strong>On its way</strong><br>Today</wa-timeline-item>
+</wa-timeline>
+</live-example>
+<live-example title="Both sides" layout="block">
+<wa-timeline marker-placement="alternate">
+  <wa-timeline-item><span slot="opposite">2019</span>First workshop</wa-timeline-item>
+  <wa-timeline-item variant="brand"><span slot="opposite">2023</span>Moved to the mill</wa-timeline-item>
+  <wa-timeline-item variant="success"><span slot="opposite">2027</span>Ten people</wa-timeline-item>
+</wa-timeline>
+</live-example>
+<live-example title="Lying" layout="block">
+<wa-scroller>
+  <wa-timeline orientation="horizontal" style="min-width: 30rem">
+    <wa-timeline-item variant="success">Plan</wa-timeline-item>
+    <wa-timeline-item variant="success">Build</wa-timeline-item>
+    <wa-timeline-item>Deliver</wa-timeline-item>
+  </wa-timeline>
+</wa-scroller>
+</live-example>
+</page-content>
+
+<page-content id="format-number" tags="wa-format-number">
+<p class="ui-lead">Writes a number the way the reader's language does.</p>
+<live-example title="Languages" layout="stack">
+<span>English: <wa-format-number value="1234567.891" lang="en"></wa-format-number></span>
+<span>German: <wa-format-number value="1234567.891" lang="de"></wa-format-number></span>
+<span>French: <wa-format-number value="1234567.891" lang="fr"></wa-format-number></span>
+</live-example>
+<live-example title="Money and share" layout="stack">
+<span><wa-format-number type="currency" currency="EUR" value="1299.5" lang="de"></wa-format-number></span>
+<span><wa-format-number type="currency" currency="CHF" value="1299.5" currency-display="code" lang="en"></wa-format-number></span>
+<span><wa-format-number type="percent" value="0.375" maximum-fraction-digits="1" lang="en"></wa-format-number></span>
+</live-example>
+</page-content>
+
+<page-content id="format-date" tags="wa-format-date">
+<p class="ui-lead">Writes a date and a time the way the reader's language does.</p>
+<live-example title="Lengths" layout="stack">
+<span>Short: <wa-format-date date="2027-03-27T14:30:00" lang="en-GB"></wa-format-date></span>
+<span>Long: <wa-format-date date="2027-03-27T14:30:00" weekday="long" day="numeric" month="long" year="numeric" lang="en-GB"></wa-format-date></span>
+<span>With time: <wa-format-date date="2027-03-27T14:30:00" day="numeric" month="short" hour="numeric" minute="2-digit" hour-format="24" lang="en-GB"></wa-format-date></span>
+</live-example>
+<live-example title="Languages" layout="stack">
+<span>German: <wa-format-date date="2027-03-27T14:30:00" day="numeric" month="long" year="numeric" lang="de"></wa-format-date></span>
+<span>French: <wa-format-date date="2027-03-27T14:30:00" day="numeric" month="long" year="numeric" lang="fr"></wa-format-date></span>
+</live-example>
+</page-content>
+
+<page-content id="format-bytes" tags="wa-format-bytes">
+<p class="ui-lead">Turns a number of bytes into a size people can read.</p>
+<live-example title="Sizes" layout="stack">
+<span><wa-format-bytes value="12" lang="en"></wa-format-bytes></span>
+<span><wa-format-bytes value="24800" lang="en"></wa-format-bytes></span>
+<span><wa-format-bytes value="3400000" lang="en"></wa-format-bytes></span>
+<span><wa-format-bytes value="5200000000" lang="en"></wa-format-bytes></span>
+</live-example>
+<live-example title="Words and bits" layout="stack">
+<span><wa-format-bytes value="3400000" display="long" lang="en"></wa-format-bytes></span>
+<span><wa-format-bytes value="100000000" unit="bit" lang="en"></wa-format-bytes> per second</span>
+</live-example>
+</page-content>
+
+<page-content id="relative-time" tags="wa-relative-time">
+<p class="ui-lead">Says how long ago or how far ahead something is.</p>
+<live-example title="Past and future" layout="stack">
+<span>The first day of 2027: <wa-relative-time date="2027-01-01T00:00:00" lang="en"></wa-relative-time></span>
+<span>The year 2050 begins <wa-relative-time date="2050-01-01T00:00:00" lang="en"></wa-relative-time></span>
+</live-example>
+<live-example title="Short, and with words" text="Words such as “yesterday” where the language has them." layout="stack">
+<span>Short: <wa-relative-time id="time-short" format="short" lang="en"></wa-relative-time></span>
+<span>With words: <wa-relative-time id="time-words" numeric="auto" lang="en"></wa-relative-time></span>
+<span>Keeps counting: <wa-relative-time id="time-sync" sync lang="en"></wa-relative-time></span>
+<script type="module">
+  const ago = (hours) => new Date(Date.now() - hours * 3600000).toISOString();
+  document.getElementById("time-short").setAttribute("date", ago(3));
+  document.getElementById("time-words").setAttribute("date", ago(24));
+  document.getElementById("time-sync").setAttribute("date", ago(0));
+</script>
+</live-example>
+</page-content>
+
+<page-content id="counter" tags="wa-counter">
+<p class="ui-lead">Counts down to a moment, or up from one.</p>
+<live-example title="Until a date" layout="block">
+<wa-counter date="2050-01-01T00:00:00" label="Until 2050" lang="en"></wa-counter>
+</live-example>
+<live-example title="For a while" text="The duration is in milliseconds: this one runs for two minutes." layout="block">
+<wa-counter duration="120000" largest-unit="minutes" label="Two minutes" lang="en"><span slot="finished">The tea is ready.</span></wa-counter>
+</live-example>
+<live-example title="Short, without words" layout="block">
+<wa-counter date="2027-01-01T00:00:00" direction="up" without-labels delimiter=":" largest-unit="days" label="Since the beginning of 2027" lang="en"></wa-counter>
+</live-example>
+</page-content>
+
+<page-content id="number-ticker" tags="wa-number-ticker">
+<p class="ui-lead">A number that rolls to its value when it comes into view.</p>
+<live-example title="Up, down and again">
+<strong style="font-size: 2.5rem"><wa-number-ticker id="ticker-up" value="1250" lang="en"></wa-number-ticker></strong>
+<strong style="font-size: 2.5rem"><wa-number-ticker id="ticker-down" start-value="100" value="12" lang="en"></wa-number-ticker></strong>
+<wa-button id="ticker-again" appearance="outlined">Again</wa-button>
+<script type="module">
+  document.getElementById("ticker-again").addEventListener("click", () => {
+    for (const id of ["ticker-up", "ticker-down"]) document.getElementById(id).restart();
+  });
+</script>
+</live-example>
+<live-example title="Money and share">
+<strong style="font-size: 2rem"><wa-number-ticker value="7420" type="currency" currency="EUR" maximum-fraction-digits="0" lang="en"></wa-number-ticker></strong>
+<strong style="font-size: 2rem"><wa-number-ticker value="0.74" type="percent" duration="3000" lang="en"></wa-number-ticker></strong>
+</live-example>
+</page-content>
+
+<page-content id="code-highlighter" tags="wa-code-highlighter">
+<p class="ui-lead">Shows code in colours, with a button to copy it.</p>
+<live-example title="HTML" layout="block">
+<wa-code-highlighter language="html">
+  &lt;label&gt;
+    Name &lt;input type="text" name="name"&gt;
+  &lt;/label&gt;
+</wa-code-highlighter>
+</live-example>
+<live-example title="Style and script" layout="stack">
+<wa-code-highlighter language="css">
+  .note { color: var(--theme-accent); padding: 1rem; }
+</wa-code-highlighter>
+<wa-code-highlighter language="js" without-copy>
+  const sum = (a, b) => a + b; // adds two numbers
+</wa-code-highlighter>
+</live-example>
+<live-example title="Long lines" text="They break instead of moving sideways." layout="block">
+<wa-code-highlighter language="js" wrap>
+  const sentence = "A long line that would not fit into the frame on a phone or in a narrow column, and therefore goes on below.";
+</wa-code-highlighter>
+</live-example>
+</page-content>
+
+<page-content id="markdown" tags="wa-markdown">
+<p class="ui-lead">Turns simple marked-up text into a formatted one. Only for text you trust: it is not cleaned.</p>
+<live-example title="Headings, lists and links" layout="block">
+<wa-markdown>
+  <script type="text/markdown">
+    ### Packing list
+
+    Needed **before** Friday:
+
+    - screws, 4 mm
+    - oil, *not* varnish
+    - see [all lists](#/lists)
+  </script>
+</wa-markdown>
+</live-example>
+<live-example title="Table and quote" layout="block">
+<wa-markdown>
+  <script type="text/markdown">
+    | Wood  | Price |
+    | ----- | ----: |
+    | Oak   |    24 |
+    | Beech |    17 |
+
+    > Measure twice, cut once.
+  </script>
+</wa-markdown>
+</live-example>
+</page-content>
+
+<page-content id="include" tags="wa-include">
+<p class="ui-lead">Puts the content of another file into the page.</p>
+<live-example title="A file" text="The same file can be used on many pages and is loaded once." layout="block">
+<wa-include src="examples/note.html"></wa-include>
+</live-example>
+<live-example title="Say when it is there" layout="stack">
+<wa-include id="my-include" src="examples/note.html"></wa-include>
+<output id="my-include-state">Loading</output>
+<script type="module">
+  const include = document.getElementById("my-include");
+  const ready = () => { document.getElementById("my-include-state").textContent = "The file is there."; };
+  include.addEventListener("wa-load", ready);
+  if (include.querySelector("*")) ready();
+</script>
+</live-example>
+</page-content>
+
+<page-content id="random-content" tags="wa-random-content">
+<p class="ui-lead">Shows one or some of several contents, by chance or in turn.</p>
+<live-example title="One of several" text="Another one each time the page is opened." layout="stack">
+<wa-random-content id="tip-of-day">
+  <wa-callout>Oil the hinges once a year.</wa-callout>
+  <wa-callout>Keep wood away from the radiator.</wa-callout>
+  <wa-callout>Store glue without frost.</wa-callout>
+</wa-random-content>
+<div><wa-button id="tip-next" size="s" appearance="outlined">Another one</wa-button></div>
+<script type="module">
+  document.getElementById("tip-next").addEventListener("click", () => document.getElementById("tip-of-day").randomize());
+</script>
+</live-example>
+<live-example title="In turn" text="Every three seconds, with a soft change." layout="block">
+<wa-random-content mode="sequence" autoplay autoplay-interval="3000" animation="fade-up">
+  <p>Measure</p>
+  <p>Mark</p>
+  <p>Saw</p>
+</wa-random-content>
+</live-example>
+</page-content>

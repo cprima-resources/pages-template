@@ -1,0 +1,58 @@
+{
+  "title": "Where the readers come from",
+  "summary": "One small script of 2019 has nine descendants, and two lines have ended.",
+  "source": "invented project",
+  "origin": {
+    "name": "count-lines",
+    "years": "2019",
+    "note": "A script of twelve lines.",
+    "children": [
+      {
+        "name": "table-reader",
+        "years": "2020",
+        "note": "Reads columns, not only lines.",
+        "children": [
+          {
+            "name": "stock-reader",
+            "years": "2022",
+            "children": [
+              {
+                "name": "mill",
+                "years": "since 2024",
+                "note": "The library of today."
+              },
+              {
+                "name": "stock-page",
+                "years": "since 2025"
+              }
+            ]
+          },
+          {
+            "name": "label-reader",
+            "years": "2022 to 2023",
+            "ended": true
+          }
+        ]
+      },
+      {
+        "name": "log-reader",
+        "years": "2021",
+        "children": [
+          {
+            "name": "timeline-maker",
+            "years": "since 2023"
+          },
+          {
+            "name": "log-colours",
+            "years": "2021",
+            "ended": true
+          },
+          {
+            "name": "incident-card",
+            "years": "since 2026"
+          }
+        ]
+      }
+    ]
+  }
+}

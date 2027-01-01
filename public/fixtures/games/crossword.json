@@ -1,0 +1,70 @@
+{
+ "title": "In the workshop",
+ "summary": "All answers are things from a workshop or a house.",
+ "source": "made for this example",
+ "words": [
+  {
+   "answer": "BRUSH",
+   "clue": "It carries paint",
+   "row": 0,
+   "col": 2,
+   "direction": "across"
+  },
+  {
+   "answer": "RULER",
+   "clue": "It measures",
+   "row": 0,
+   "col": 3,
+   "direction": "down"
+  },
+  {
+   "answer": "HAMMER",
+   "clue": "It drives nails",
+   "row": 0,
+   "col": 6,
+   "direction": "down"
+  },
+  {
+   "answer": "LADDER",
+   "clue": "The way up, one step at a time",
+   "row": 1,
+   "col": 1,
+   "direction": "down"
+  },
+  {
+   "answer": "TABLE",
+   "clue": "People sit around it",
+   "row": 2,
+   "col": 0,
+   "direction": "across"
+  },
+  {
+   "answer": "MAP",
+   "clue": "The world, folded",
+   "row": 2,
+   "col": 6,
+   "direction": "across"
+  },
+  {
+   "answer": "PAPER",
+   "clue": "It is patient",
+   "row": 2,
+   "col": 8,
+   "direction": "down"
+  },
+  {
+   "answer": "KEY",
+   "clue": "Small thing that opens large ones",
+   "row": 5,
+   "col": 4,
+   "direction": "down"
+  },
+  {
+   "answer": "ROPE",
+   "clue": "Long, and only useful when it is tied",
+   "row": 6,
+   "col": 1,
+   "direction": "across"
+  }
+ ]
+}

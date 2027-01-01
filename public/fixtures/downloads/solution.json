@@ -1,0 +1,205 @@
+{
+  "contract": "solution/1",
+  "title": "List with two places",
+  "summary": "Shows how a thing moves from one drawer to another, and why two lists have to change together.",
+  "day": "2026-12-03",
+  "license": "Apache-2.0",
+  "tools": [
+    {
+      "name": "Example program",
+      "versions": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    {
+      "name": "Any text editor",
+      "versions": []
+    }
+  ],
+  "included": [
+    {
+      "name": "Text",
+      "count": 1
+    },
+    {
+      "name": "Data",
+      "count": 3
+    }
+  ],
+  "pictures": [
+    {
+      "src": "fixtures/screenshots/table-2.0.0.png",
+      "alt": "The list after the move: the plane stands in drawer B.",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "src": "fixtures/screenshots/form-1.0.0.png",
+      "alt": "The form in which a thing gets another drawer.",
+      "width": 960,
+      "height": 500
+    }
+  ],
+  "deliverables": [
+    {
+      "version": "1.1.0",
+      "day": "2026-12-03",
+      "note": "Says what the result has to be.",
+      "newest": true,
+      "files": [
+        {
+          "name": "two-places-1.1.0.zip",
+          "href": "fixtures/downloads/two-places-1.1.0.zip",
+          "size": 1025,
+          "sha256": "eefd8c0395cbd02f80c894ffa1dec4fee459a8009940bfedaab3f69f3b660764"
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "day": "2026-11-12",
+      "note": "The first version.",
+      "newest": false,
+      "files": [
+        {
+          "name": "two-places-1.0.0.zip",
+          "href": "fixtures/downloads/two-places-1.0.0.zip",
+          "size": 709,
+          "sha256": "6045004e41a57d48f3b382948dccd3defae531a8a482421a2197de2fa3ef8ecc"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "drawers",
+      "title": "Drawers",
+      "text": "What lies in which drawer. The order is the order in which the things were put in.",
+      "pictures": [],
+      "inputs": [
+        {
+          "name": "drawer",
+          "type": "text",
+          "standard": "A",
+          "text": "The drawer the thing comes from."
+        },
+        {
+          "name": "thing",
+          "type": "text",
+          "text": "The name of the thing."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "drawers",
+          "type": "list",
+          "text": "All drawers, after the move."
+        }
+      ]
+    },
+    {
+      "id": "things",
+      "title": "Things",
+      "text": "Which thing belongs into which drawer. This list answers the question people really ask.",
+      "pictures": [
+        {
+          "src": "fixtures/screenshots/dialog-1.0.0.png",
+          "alt": "The question before a thing is moved.",
+          "width": 960,
+          "height": 540
+        }
+      ],
+      "inputs": [
+        {
+          "name": "thing",
+          "type": "text",
+          "text": "The name of the thing."
+        },
+        {
+          "name": "to",
+          "type": "text",
+          "standard": "B",
+          "text": "The drawer it goes to."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "things",
+          "type": "list",
+          "text": "All things with their drawers, after the move."
+        }
+      ]
+    },
+    {
+      "id": "expected",
+      "title": "Expected result",
+      "text": "Both lists as they have to be. Compare them with yours.",
+      "pictures": [],
+      "inputs": [],
+      "outputs": []
+    }
+  ],
+  "reading": [
+    {
+      "title": "Dictionary",
+      "href": "index.html#/dictionary",
+      "text": "The words that are used here."
+    },
+    {
+      "title": "From source to view",
+      "href": "index.html#/from-source-to-view",
+      "text": "Why data is checked before it is shown."
+    }
+  ],
+  "observations": [
+    {
+      "id": "On a desktop",
+      "day": "2026-12-04",
+      "environment": "Example program 1.1, desktop, version 1.1.0 of the files",
+      "result": "passed",
+      "context": "Both lists agree after the move.",
+      "findings": [
+        {
+          "severity": "low",
+          "message": "The drawers are not sorted by name."
+        }
+      ]
+    },
+    {
+      "id": "On a phone",
+      "day": "2026-12-05",
+      "environment": "Example program 1.1, phone, version 1.1.0 of the files",
+      "result": "failed",
+      "context": "The thing was moved in one list only.",
+      "findings": [
+        {
+          "severity": "high",
+          "message": "The plane lies in two drawers."
+        },
+        {
+          "severity": "medium",
+          "message": "No message says that something went wrong."
+        }
+      ]
+    },
+    {
+      "id": "With an old program",
+      "day": "2026-11-13",
+      "environment": "Example program 1.0, desktop, version 1.0.0 of the files",
+      "result": "error",
+      "context": "The program stopped while it read the files.",
+      "findings": [
+        {
+          "severity": "high",
+          "message": "An empty line at the end is not understood."
+        }
+      ]
+    }
+  ],
+  "use": [
+    "Download the newest version and unpack it into a folder of its own.",
+    "Read read-me.txt first.",
+    "Move the plane, and compare with expected.json."
+  ]
+}

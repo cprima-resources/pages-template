@@ -1,0 +1,91 @@
+{
+  "title": "Where the stock list travels",
+  "summary": "Only one way leads out of the workshop, and today it is weak.",
+  "source": "invented network",
+  "zones": [
+    {
+      "id": "workshop",
+      "label": "Workshop",
+      "nodes": [
+        {
+          "id": "scanner",
+          "label": "Scanner",
+          "note": "2 devices"
+        },
+        {
+          "id": "desk",
+          "label": "Desk computer",
+          "note": "by the door"
+        },
+        {
+          "id": "printer",
+          "label": "Label printer"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "label": "Office",
+      "nodes": [
+        {
+          "id": "server",
+          "label": "File server",
+          "note": "one copy each night"
+        },
+        {
+          "id": "mail",
+          "label": "Mail"
+        }
+      ]
+    },
+    {
+      "id": "outside",
+      "label": "Outside",
+      "nodes": [
+        {
+          "id": "supplier",
+          "label": "Supplier"
+        },
+        {
+          "id": "backup",
+          "label": "Second copy",
+          "note": "another town"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "scanner",
+      "to": "desk",
+      "label": "numbers of things"
+    },
+    {
+      "from": "desk",
+      "to": "server",
+      "label": "the stock list",
+      "state": "weak"
+    },
+    {
+      "from": "server",
+      "to": "printer",
+      "label": "labels",
+      "state": "broken"
+    },
+    {
+      "from": "server",
+      "to": "mail",
+      "label": "a letter for each late loan"
+    },
+    {
+      "from": "mail",
+      "to": "supplier",
+      "label": "orders"
+    },
+    {
+      "from": "server",
+      "to": "backup",
+      "label": "a copy each night"
+    }
+  ]
+}

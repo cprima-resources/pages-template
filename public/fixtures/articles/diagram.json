@@ -1,0 +1,79 @@
+{
+ "title": "How a loan is kept",
+ "summary": "Everything goes through the register; the board on the wall only shows what the register says.",
+ "source": "an invented system",
+ "parts": [
+  {
+   "id": "person",
+   "label": "Person",
+   "note": "takes and returns",
+   "col": 0,
+   "row": 0
+  },
+  {
+   "id": "desk",
+   "label": "Desk",
+   "col": 1,
+   "row": 0
+  },
+  {
+   "id": "shelf",
+   "label": "Shelf",
+   "note": "where the tools are",
+   "col": 2,
+   "row": 0
+  },
+  {
+   "id": "register",
+   "label": "Register",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "board",
+   "label": "Board",
+   "note": "shows what is out",
+   "col": 2,
+   "row": 1
+  },
+  {
+   "id": "letters",
+   "label": "Reminders",
+   "col": 0,
+   "row": 1
+  }
+ ],
+ "links": [
+  {
+   "from": "person",
+   "to": "desk",
+   "label": "asks",
+   "both": true
+  },
+  {
+   "from": "desk",
+   "to": "shelf",
+   "label": "fetches"
+  },
+  {
+   "from": "desk",
+   "to": "register",
+   "label": "writes"
+  },
+  {
+   "from": "register",
+   "to": "board",
+   "label": "daily"
+  },
+  {
+   "from": "register",
+   "to": "letters",
+   "label": "if late"
+  },
+  {
+   "from": "letters",
+   "to": "person",
+   "label": "reach"
+  }
+ ]
+}

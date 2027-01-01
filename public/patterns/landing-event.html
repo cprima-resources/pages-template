@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="landing-event">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event page – cprima styleguide</title>
+<meta name="description" content="The layout landing-event: says what happens, when and where, and leads to the programme. The event is invented.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+<ui-frames>
+<section class="ui-frame" id="start">
+  <div class="ui-hero">
+    <div>
+      <h1>Repair a chair in one day</h1>
+      <p>A course on Saturday, 17 April 2027, 9:30 to 16:00, in the old mill. For beginners and for people who have done it for years.</p>
+      <div class="ui-hero-actions"><wa-button variant="brand" size="l" href="#sign-up">Sign up for the course</wa-button><a href="#programme">View the programme</a></div>
+    </div>
+    <img src="../images/sea.svg" width="800" height="450" alt="The sea under an evening sky, a drawing">
+  </div>
+</section>
+<section class="ui-frame" id="learn">
+  <h2>What you learn</h2>
+  <ul class="ui-features">
+    <li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>See</h3><p>Find the joint that is loose, and say why it is.</p></li>
+    <li><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><h3>Repair</h3><p>Take a joint apart, clean it, glue it, and press it.</p></li>
+    <li><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><h3>Decide</h3><p>Know when a chair is worth the work, and when it is not.</p></li>
+  </ul>
+</section>
+<section class="ui-frame" id="programme">
+  <h2>Programme</h2>
+  <div class="ui-table ui-table-fit" tabindex="0" role="region" aria-label="Programme"><table>
+  <thead><tr><th scope="col">Time</th><th scope="col">What</th><th scope="col">Who and where</th></tr></thead>
+  <tbody>
+  <tr><th scope="row"><time>09:30</time></th><td>Doors open</td><td>Coffee in the workshop</td></tr>
+  <tr><th scope="row"><time>10:00</time></th><td>A chair in ten steps</td><td>Tansy Quill, main room</td></tr>
+  <tr><th scope="row"><time>11:15</time></th><td>Tools that come back</td><td>Orrin Vale, main room</td></tr>
+  <tr><th scope="row"><time>12:15</time></th><td>Lunch</td><td>Soup, with and without meat</td></tr>
+  <tr><th scope="row"><time>13:30</time></th><td>Try it yourself</td><td>Four tables, eight people each</td></tr>
+  <tr><th scope="row"><time>16:00</time></th><td>End</td><td>–</td></tr>
+  </tbody></table></div>
+</section>
+<section class="ui-frame" id="come">
+  <h2>How to get there</h2>
+  <p>Old mill, Brook Lane 4. Twelve minutes on foot from the station.</p>
+  <p>The main room has no steps. The door of the workshop is 82 cm wide.</p>
+</section>
+<section class="ui-frame" id="asked">
+  <h2>Questions</h2>
+  <div class="ui-questions">
+    <details><summary>What does it cost?</summary><p>Nothing. Lunch is 8 euros, paid there.</p></details>
+    <details><summary>May I bring a chair?</summary><p>Yes, one for each person. Say so when you sign up.</p></details>
+    <details><summary>What if it is cancelled?</summary><p>Then it says so at the top of this page, at least two days before.</p></details>
+  </div>
+</section>
+<section class="ui-frame" id="sign-up">
+  <h2>Sign up</h2>
+  <div class="ui-two">
+    <div>
+      <p>There are 32 places. The list closes on Thursday, 15 April 2027.</p>
+      <p><strong>This is an example.</strong> The course is made up, and the form sends nothing.</p>
+    </div>
+    <form class="ui-sign-up" id="list">
+      <label>Your name <input name="name" autocomplete="off" required></label>
+      <label>What you bring, if anything <input name="brings" autocomplete="off"></label>
+      <button type="submit">Try the form</button>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>
+</ui-frames>
+<script type="module">
+  document.querySelector("#list").addEventListener("submit", (event) => {
+    event.preventDefault();
+    event.target.querySelector("[role=status]").textContent = "Nothing was sent. In a real page your name would be on the list now.";
+  });
+</script>
+</main>
+
+<footer data-region="footer">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "An example page. The course, the people and the place are made up."
+}
+</script></site-footer>
+</footer>
+</body>
+</html>

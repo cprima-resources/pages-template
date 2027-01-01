@@ -1,0 +1,57 @@
+<page-content id="classified-listing">
+<p class="ui-lead">One small advertisement: what it is, a few words, a price, and how to answer.</p>
+<live-example title="One entry" text="The first word is the one people look for." layout="stack">
+<ui-classifieds src="fixtures/articles/classified-one.json" id="listing"></ui-classifieds>
+</live-example>
+</page-content>
+
+<page-content id="classified-group">
+<p class="ui-lead">Many small advertisements, sorted into groups, in as many columns as fit.</p>
+<live-example title="Three groups" text="No entry is broken across two columns." layout="stack">
+<ui-classifieds src="fixtures/articles/classifieds.json" id="classifieds"></ui-classifieds>
+</live-example>
+<p>As a page of a newspaper: <a href="patterns/newspaper.html#/article/notices">notices</a>.</p>
+</page-content>
+
+<page-content id="display-advertisement">
+<p class="ui-lead">A designed advertisement in a frame of fixed size. It is always called an advertisement.</p>
+<live-example title="In a frame" text="One thing, one sentence, one address." layout="stack">
+<section class="ui-display-ad" id="display-ad" aria-label="Advertisement">
+  <p class="ui-ad-mark">Advertisement</p>
+  <h3>Chairs that forgive</h3>
+  <p>Lean back. They have been sat on before.</p>
+  <p><a href="mailto:chairs@example.com">chairs@example.com</a></p>
+</section>
+</live-example>
+</page-content>
+
+<page-content id="public-notice">
+<p class="ui-lead">A formal announcement: dense, complete, and with the day from which it counts.</p>
+<live-example title="With numbered points" text="Who announces, what, and until when." layout="stack">
+<section class="ui-public-notice" id="notice" aria-labelledby="notice-title">
+  <h3 id="notice-title">Notice of a closed yard</h3>
+  <p>The yard behind the workshop is closed from <time datetime="2027-02-01">1 February 2027</time> to <time datetime="2027-02-12">12 February 2027</time> while the ground is made level.</p>
+  <ol><li>Tools can be returned at the front door during this time.</li><li>Wood that is stored in the yard has to be fetched before the first day.</li><li>Objections can be sent in writing until <time datetime="2027-01-20">20 January 2027</time>.</li></ol>
+  <footer>The invented council of an invented town, 4 January 2027</footer>
+</section>
+</live-example>
+</page-content>
+
+<page-content id="directory">
+<p class="ui-lead">Names, what they do, and how to reach them, in the order of the alphabet.</p>
+<live-example title="Who repairs what" text="On a phone the parts of an entry stand below each other." layout="stack">
+<ui-directory src="fixtures/articles/directory.json" id="directory-people"></ui-directory>
+</live-example>
+</page-content>
+
+<page-content id="house-advertisement">
+<p class="ui-lead">The paper advertises itself. It looks different from an advertisement that somebody paid for, and says so.</p>
+<live-example title="From the paper itself" text="A dashed frame, and its own words at the top." layout="stack">
+<section class="ui-display-ad" data-house id="house-ad" aria-label="From this paper">
+  <p class="ui-ad-mark">From this paper</p>
+  <h3>Read it slowly</h3>
+  <p>The long read has two parts and no hurry.</p>
+  <p><a href="patterns/newspaper.html#/section/reading">Open the long read</a></p>
+</section>
+</live-example>
+</page-content>

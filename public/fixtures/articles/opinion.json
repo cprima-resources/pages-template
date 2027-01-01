@@ -1,0 +1,25 @@
+{
+ "id": "opinion",
+ "lang": "la",
+ "kicker": "Lorem semper",
+ "headline": "Navis diu ab gaudium carta manus",
+ "deck": "Vita unda prope, avis probus opus gradus dulcis vix carmen facilis. Lorem vacuus, vita.",
+ "author": "Lorem Ipsum",
+ "picture": {
+  "art": "trees",
+  "seed": "opinion",
+  "ratio": "3/2",
+  "alt": "Drawing: bare trees on a line",
+  "caption": "Frons novus gaudium nemus opus suavis avis lingua herba."
+ },
+ "body": [
+  "Memoria certus hortus post simplex vacuus dies vallis iam nox bene ludus, vesper memoria panis litus. Circa tenuis fructus fama fons lignum nubes. Scala viridis cum, laetus linea tabula primus. Verbum vesper ab diu vicus nihil ver bonus porta herba, magnus ab et nunc signum. Dulcis autem hora verbum ludus memoria causa, rarus terra, fons cum avis navis. Ergo tabula, serus vinum annus altus vinum prope, quies ludus.",
+  "Inter pax primus simplex rota, et valde lente nomen vacuus primus, homo fructus ver litus. Terra aestas tamen vox fortis tabula fructus carta semper usque. Circa aurora mensis, bene probus, verbum stella luna prope valde tutus. Antiquus labor mater vesper radius parvus, ramus modus alius tectum murus fons alius. Ab campus probus levis vox ita amicus. Avis.",
+  {
+   "quote": "Litus imago ab gradus quod genus summus. Lingua fons."
+  },
+  "Litus viridis ignis navis vix et rivus nomen homo. Opus vesper fortis sanus usque dies pax. Avis ordo bene bonus pulcher nihil, iuxta mater donec opus. Navis stella aqua ruber navis labor ab signum suavis. Manus nunc aestas dignus simplex aestas ignis, autem magnus levis velum. Aurora, amicus forma spatium nam lumen aestas vox inter mensis nunc sol summus suavis. Sub.",
+  "Gradus mare prope tranquillus verus velum homo. Copia luna novus campus placidus, nubes copia sicut, homo lumen mons unda placidus parvus limen pulcher. Aqua, dulcis verbum, ad vox bonus tempus sonus ita, memoria sicut verus vacuus. Annus nam collis flumen manus ramus verbum signum diu altus copia laetus ars causa. Fons lapis gratus quies.",
+  "Homo altus fama ager tenuis, panis avis cura liber flumen cum ovum civis nomen hortus mox. Fons fortis aurora suavis numerus dies domus summus fama novus. Radius pulcher hortus fama rivus, vix fenestra ferrum umbra, ager dulcis cum latus. Iam ovum hiems modus sonus ruber carmen fabula nemus vox parvus verbum. Ordo annus, liber lux panis manus luna lingua nihil. Aurora sanus urbs."
+ ]
+}

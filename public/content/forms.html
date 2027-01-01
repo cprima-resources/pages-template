@@ -1,0 +1,318 @@
+<page-content id="input" tags="wa-input">
+<p class="ui-lead">One line of text, in all its kinds.</p>
+<live-example title="Label, hint and icons" layout="stack">
+<wa-input label="Name" hint="As it is written on the door bell." placeholder="First and last name"></wa-input>
+<wa-input label="E-mail" type="email" placeholder="name@example.org"><wa-icon slot="start" name="envelope"></wa-icon></wa-input>
+</live-example>
+<live-example title="Kinds" layout="stack">
+<wa-input label="Search" type="search" value="oak" with-clear></wa-input>
+<wa-input label="Password" type="password" value="not a real one" password-toggle autocomplete="off"></wa-input>
+<wa-input label="Date" type="date" value="2027-03-01"></wa-input>
+</live-example>
+<live-example title="Sizes and looks" layout="stack">
+<wa-input label="Small" size="s" value="Outlined" appearance="outlined"></wa-input>
+<wa-input label="Medium" size="m" value="Filled" appearance="filled"></wa-input>
+<wa-input label="Large, round ends" size="l" value="Filled and outlined" appearance="filled-outlined" pill></wa-input>
+</live-example>
+<live-example title="States" layout="stack">
+<wa-input label="Only to read" value="Order 1042" readonly></wa-input>
+<wa-input label="Switched off" value="Not available" disabled></wa-input>
+<form id="input-form">
+  <wa-input label="Postcode" name="postcode" pattern="[0-9]{5}" hint="Five digits" required></wa-input>
+  <wa-button type="submit" style="margin-top: 1rem">Check</wa-button>
+  <output></output>
+</form>
+<script type="module">
+  const form = document.getElementById("input-form");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    form.querySelector("output").textContent = ` ${new FormData(form).get("postcode")} fits.`;
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="number-input" tags="wa-number-input">
+<p class="ui-lead">A number, typed or changed step by step.</p>
+<live-example title="Limits and steps" layout="stack">
+<wa-number-input label="People" value="2" min="1" max="8" hint="1 to 8"></wa-number-input>
+<wa-number-input label="Weight" value="1.5" min="0" step="0.5"><span slot="end">kg</span></wa-number-input>
+</live-example>
+<live-example title="Without buttons, and states" layout="stack">
+<wa-number-input label="Year" value="2027" without-steppers></wa-number-input>
+<wa-number-input label="Switched off" value="5" disabled></wa-number-input>
+</live-example>
+<live-example title="Sizes" layout="stack">
+<wa-number-input label="Small" size="s" value="1"></wa-number-input>
+<wa-number-input label="Large" size="l" value="1" appearance="filled"></wa-number-input>
+</live-example>
+</page-content>
+
+<page-content id="textarea" tags="wa-textarea">
+<p class="ui-lead">Text over several lines.</p>
+<live-example title="Label and hint" layout="stack">
+<wa-textarea label="Message" hint="We answer within a day." placeholder="What is it about?" rows="3"></wa-textarea>
+</live-example>
+<live-example title="Counting and growing" text="It grows with the text and says how much room is left." layout="stack">
+<wa-textarea label="Short description" maxlength="120" with-count resize="auto" rows="2" value="A chair with a new seat."></wa-textarea>
+</live-example>
+<live-example title="Looks and states" layout="stack">
+<wa-textarea label="Filled" appearance="filled" rows="2" value="Without a frame"></wa-textarea>
+<wa-textarea label="Switched off" rows="2" value="Not available" disabled></wa-textarea>
+</live-example>
+</page-content>
+
+<page-content id="select" tags="wa-select wa-option">
+<p class="ui-lead">One or several entries from a list that opens.</p>
+<live-example title="One entry" layout="stack">
+<wa-select label="Wood" value="oak" hint="Ask for other kinds.">
+  <wa-option value="oak">Oak</wa-option>
+  <wa-option value="beech">Beech</wa-option>
+  <wa-option value="walnut">Walnut</wa-option>
+  <wa-option value="ebony" disabled>Ebony, sold out</wa-option>
+</wa-select>
+</live-example>
+<live-example title="Several entries" layout="stack">
+<wa-select label="Days" multiple with-clear placeholder="Choose days">
+  <wa-option value="mo" selected>Monday</wa-option>
+  <wa-option value="we" selected>Wednesday</wa-option>
+  <wa-option value="fr">Friday</wa-option>
+</wa-select>
+</live-example>
+<live-example title="Groups and icons" layout="stack">
+<wa-select label="Send by" value="truck">
+  <small>Quick</small>
+  <wa-option value="bicycle"><wa-icon slot="start" name="bicycle"></wa-icon>Bicycle</wa-option>
+  <wa-divider></wa-divider>
+  <small>Heavy</small>
+  <wa-option value="truck"><wa-icon slot="start" name="truck"></wa-icon>Truck</wa-option>
+</wa-select>
+</live-example>
+<live-example title="Sizes and states" layout="stack">
+<wa-select label="Small" size="s" placeholder="Choose"><wa-option value="a">First</wa-option><wa-option value="b">Second</wa-option></wa-select>
+<wa-select label="Switched off" value="a" disabled><wa-option value="a">First</wa-option></wa-select>
+</live-example>
+</page-content>
+
+<page-content id="checkbox" tags="wa-checkbox">
+<p class="ui-lead">One thing that is so or not so.</p>
+<live-example title="States">
+<wa-checkbox>Empty</wa-checkbox>
+<wa-checkbox checked>Ticked</wa-checkbox>
+<wa-checkbox indeterminate>Partly</wa-checkbox>
+<wa-checkbox disabled>Switched off</wa-checkbox>
+</live-example>
+<live-example title="Hint and sizes" layout="stack">
+<wa-checkbox size="s" hint="At most once a month.">Send me news</wa-checkbox>
+<wa-checkbox size="m">Medium</wa-checkbox>
+<wa-checkbox size="l">Large</wa-checkbox>
+</live-example>
+<live-example title="Required" text="The form can only be sent with the tick.">
+<form id="checkbox-form" class="wa-cluster">
+  <wa-checkbox name="rules" required>I have read the rules</wa-checkbox>
+  <wa-button type="submit" variant="brand">Continue</wa-button>
+  <output></output>
+</form>
+<script type="module">
+  document.getElementById("checkbox-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    event.target.querySelector("output").textContent = "Thank you.";
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="checkbox-group" tags="wa-checkbox-group">
+<p class="ui-lead">Checkboxes with a common label.</p>
+<live-example title="One below the other">
+<wa-checkbox-group label="Tools" hint="Choose as many as you like.">
+  <wa-checkbox name="saw" checked>Saw</wa-checkbox>
+  <wa-checkbox name="plane">Plane</wa-checkbox>
+  <wa-checkbox name="drill">Drill</wa-checkbox>
+</wa-checkbox-group>
+</live-example>
+<live-example title="Side by side">
+<wa-checkbox-group label="Days" orientation="horizontal">
+  <wa-checkbox name="sat">Saturday</wa-checkbox>
+  <wa-checkbox name="sun" checked>Sunday</wa-checkbox>
+</wa-checkbox-group>
+</live-example>
+<live-example title="Sizes">
+<wa-checkbox-group label="Small" size="s">
+  <wa-checkbox>First</wa-checkbox>
+  <wa-checkbox>Second</wa-checkbox>
+</wa-checkbox-group>
+<wa-checkbox-group label="Large" size="l">
+  <wa-checkbox>First</wa-checkbox>
+  <wa-checkbox>Second</wa-checkbox>
+</wa-checkbox-group>
+</live-example>
+</page-content>
+
+<page-content id="radio-group" tags="wa-radio-group wa-radio">
+<p class="ui-lead">Exactly one of a few entries, all of them visible.</p>
+<live-example title="One below the other">
+<wa-radio-group label="Delivery" value="post" hint="Collecting is free of charge.">
+  <wa-radio value="post">By post</wa-radio>
+  <wa-radio value="collect">I collect it</wa-radio>
+  <wa-radio value="courier" disabled>Courier, not today</wa-radio>
+</wa-radio-group>
+</live-example>
+<live-example title="As buttons">
+<wa-radio-group label="Time" value="week" orientation="horizontal">
+  <wa-radio value="day" appearance="button">Day</wa-radio>
+  <wa-radio value="week" appearance="button">Week</wa-radio>
+  <wa-radio value="month" appearance="button">Month</wa-radio>
+</wa-radio-group>
+</live-example>
+<live-example title="Sizes">
+<wa-radio-group label="Small" size="s" value="1" orientation="horizontal"><wa-radio value="1">One</wa-radio><wa-radio value="2">Two</wa-radio></wa-radio-group>
+<wa-radio-group label="Large" size="l" value="2" orientation="horizontal"><wa-radio value="1">One</wa-radio><wa-radio value="2">Two</wa-radio></wa-radio-group>
+</live-example>
+</page-content>
+
+<page-content id="switch" tags="wa-switch">
+<p class="ui-lead">Turns something on or off at once.</p>
+<live-example title="States">
+<wa-switch>Off</wa-switch>
+<wa-switch checked>On</wa-switch>
+<wa-switch disabled>Switched off</wa-switch>
+</live-example>
+<live-example title="Sizes and hint" layout="stack">
+<wa-switch size="s">Small</wa-switch>
+<wa-switch size="m" hint="Uses a little more power.">Keep the connection</wa-switch>
+<wa-switch size="l">Large</wa-switch>
+</live-example>
+<live-example title="With an effect">
+<wa-switch id="lamp-switch">Light</wa-switch>
+<wa-icon id="lamp" name="lightbulb" variant="regular" label="Lamp" style="font-size: 2rem"></wa-icon>
+<script type="module">
+  const lamp = document.getElementById("lamp");
+  document.getElementById("lamp-switch").addEventListener("change", (event) => {
+    lamp.variant = event.target.checked ? "solid" : "regular";
+    lamp.style.color = event.target.checked ? "var(--theme-warning)" : "";
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="slider" tags="wa-slider">
+<p class="ui-lead">A value, or a span between two values, on a scale.</p>
+<live-example title="One value" layout="stack">
+<wa-slider label="Volume" hint="0 is silent." min="0" max="100" value="40" with-tooltip></wa-slider>
+</live-example>
+<live-example title="A span" layout="stack">
+<wa-slider label="Price" range min="0" max="100" min-value="20" max-value="70" with-tooltip></wa-slider>
+</live-example>
+<live-example title="Marks and words" layout="stack">
+<wa-slider label="Speed" min="0" max="4" value="2" with-markers>
+  <span slot="reference">Slow</span>
+  <span slot="reference">Medium</span>
+  <span slot="reference">Fast</span>
+</wa-slider>
+</live-example>
+<live-example title="Upright, and states">
+<wa-slider label="Height" orientation="vertical" value="60" style="width: 5rem"></wa-slider>
+<wa-slider label="Switched off" value="30" disabled style="flex: 1 1 10rem"></wa-slider>
+</live-example>
+</page-content>
+
+<page-content id="rating" tags="wa-rating">
+<p class="ui-lead">A judgement in stars.</p>
+<live-example title="Values" text="Half stars are possible.">
+<wa-rating label="Whole stars" value="3"></wa-rating>
+<wa-rating label="Half stars" value="3.5" precision="0.5"></wa-rating>
+<wa-rating label="Out of ten" value="7" max="10"></wa-rating>
+</live-example>
+<live-example title="Sizes and states">
+<wa-rating label="Small" size="s" value="4"></wa-rating>
+<wa-rating label="Large" size="l" value="4"></wa-rating>
+<wa-rating label="Only to read" value="2" readonly></wa-rating>
+<wa-rating label="Switched off" value="2" disabled></wa-rating>
+</live-example>
+<live-example title="React to it">
+<wa-rating id="my-rating" label="Your judgement"></wa-rating>
+<output id="my-rating-text">Not rated yet</output>
+<script type="module">
+  document.getElementById("my-rating").addEventListener("change", (event) => {
+    document.getElementById("my-rating-text").textContent = `${event.target.value} of 5`;
+  });
+</script>
+</live-example>
+</page-content>
+
+<page-content id="colour-picker" tags="wa-color-picker">
+<p class="ui-lead">Choose a colour by eye, from samples, or by its value.</p>
+<live-example title="With samples">
+<wa-color-picker label="Colour of the line" value="#268bd2" swatches="#b58900; #cb4b16; #dc322f; #6c71c4; #268bd2; #2aa198; #859900"></wa-color-picker>
+</live-example>
+<live-example title="See-through colours and other notations">
+<wa-color-picker label="With opacity" value="rgba(42, 161, 152, 0.5)" opacity format="rgb"></wa-color-picker>
+<wa-color-picker label="As HSL" value="#859900" format="hsl" without-format-toggle></wa-color-picker>
+</live-example>
+<live-example title="Sizes and states">
+<wa-color-picker label="Small" size="s" value="#d33682"></wa-color-picker>
+<wa-color-picker label="Large" size="l" value="#d33682"></wa-color-picker>
+<wa-color-picker label="Switched off" value="#93a1a1" disabled></wa-color-picker>
+</live-example>
+</page-content>
+
+<page-content id="known-date" tags="wa-known-date">
+<p class="ui-lead">A date people know by heart, such as a birthday, typed in three fields.</p>
+<live-example title="Empty and filled" layout="stack">
+<wa-known-date label="Date of birth" hint="For example 27 3 1987" locale="en-GB"></wa-known-date>
+<wa-known-date label="Date of the contract" value="2027-03-27" locale="en-GB"></wa-known-date>
+</live-example>
+<live-example title="Order of the country" text="The order of the fields follows the language." layout="stack">
+<wa-known-date label="United States" value="2027-03-27" locale="en-US"></wa-known-date>
+<wa-known-date label="Deutschland" value="2027-03-27" locale="de-DE"></wa-known-date>
+</live-example>
+<live-example title="States" layout="stack">
+<wa-known-date label="Only to read" value="2027-01-01" readonly locale="en-GB"></wa-known-date>
+<wa-known-date label="Switched off" value="2027-01-01" disabled locale="en-GB"></wa-known-date>
+</live-example>
+</page-content>
+
+<page-content id="time-input" tags="wa-time-input">
+<p class="ui-lead">A time of day, typed or chosen from a list.</p>
+<live-example title="Clock with 24 or 12 hours" layout="stack">
+<wa-time-input label="Begin" value="14:30" hour-format="24"><wa-icon slot="start" name="clock"></wa-icon></wa-time-input>
+<wa-time-input label="Begin, 12 hours" value="14:30" hour-format="12"></wa-time-input>
+</live-example>
+<live-example title="Limits and quick choice" layout="stack">
+<wa-time-input label="Appointment" min="09:00" max="17:00" step="900" value="10:15" hour-format="24" hint="Every quarter of an hour, 9:00 to 17:00" with-clear with-now></wa-time-input>
+</live-example>
+<live-example title="Sizes and states" layout="stack">
+<wa-time-input label="Small" size="s" value="08:00" hour-format="24"></wa-time-input>
+<wa-time-input label="Switched off" value="08:00" hour-format="24" disabled></wa-time-input>
+</live-example>
+</page-content>
+
+<page-content id="one-time-code" tags="wa-otp-input">
+<p class="ui-lead">A short code from a message, one field per sign.</p>
+<live-example title="Six digits">
+<wa-otp-input label="Code" hint="It is in the message we sent you." autocomplete="off"></wa-otp-input>
+</live-example>
+<live-example title="Letters, groups and length">
+<wa-otp-input label="Key" type="alphanumeric" case="upper" length="6" format="###-###" value="AB12CD" autocomplete="off"></wa-otp-input>
+<wa-otp-input label="Four digits, hidden" length="4" value="1234" mask autocomplete="off"></wa-otp-input>
+</live-example>
+<live-example title="Looks and states">
+<wa-otp-input label="Filled" appearance="filled" length="4" value="12" autocomplete="off"></wa-otp-input>
+<wa-otp-input label="Switched off" length="4" value="1234" disabled autocomplete="off"></wa-otp-input>
+</live-example>
+</page-content>
+
+<page-content id="tag-input" tags="wa-tag-input">
+<p class="ui-lead">Several short entries in one field; Enter or a comma ends each of them.</p>
+<live-example title="Entries" layout="stack">
+<wa-tag-input label="Keywords" value="oak, chair, repair" hint="Separate them with a comma." with-clear></wa-tag-input>
+</live-example>
+<live-example title="Limited number" layout="stack">
+<wa-tag-input label="At most three" max-tags="3" value="one, two" placeholder="Add one"></wa-tag-input>
+</live-example>
+<live-example title="Looks and states" layout="stack">
+<wa-tag-input label="Filled, round" appearance="filled" pill value="light, dark"></wa-tag-input>
+<wa-tag-input label="Switched off" value="fixed" disabled></wa-tag-input>
+</live-example>
+</page-content>

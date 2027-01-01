@@ -1,0 +1,71 @@
+{
+ "title": "Heavy tools are lent out for longer",
+ "summary": "From about six kilograms on, people keep a tool for more than a week; the ladder is the exception.",
+ "source": "invented figures, made for this example",
+ "kind": "scatter",
+ "x": {
+  "label": "Weight",
+  "unit": "kg"
+ },
+ "y": {
+  "label": "Loan",
+  "unit": "days"
+ },
+ "series": [
+  {
+   "label": "Tools",
+   "points": [
+    {
+     "x": 0.6,
+     "y": 2,
+     "label": "Hand saw"
+    },
+    {
+     "x": 0.8,
+     "y": 1,
+     "label": "Level"
+    },
+    {
+     "x": 2.1,
+     "y": 3,
+     "label": "Drill"
+    },
+    {
+     "x": 2.8,
+     "y": 4,
+     "label": "Sander"
+    },
+    {
+     "x": 2.4,
+     "y": 5,
+     "label": "Jigsaw"
+    },
+    {
+     "x": 4.2,
+     "y": 6,
+     "label": "Planer"
+    },
+    {
+     "x": 5.1,
+     "y": 6,
+     "label": "Router"
+    },
+    {
+     "x": 9.5,
+     "y": 12,
+     "label": "Bench saw"
+    },
+    {
+     "x": 7.8,
+     "y": 9,
+     "label": "Mixer"
+    },
+    {
+     "x": 11,
+     "y": 2,
+     "label": "Ladder"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="explorer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer – cprima styleguide</title>
+<meta name="description" content="The layout explorer: search, filter and inspect records. The records are examples.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<wa-split-panel class="ui-split" primary="start" position-in-pixels="288" style="--min: 13rem; --max: 26rem">
+  <nav slot="start" data-region="sidebar" aria-label="Rules">
+    <ui-search label="Search the rules"></ui-search>
+    <ui-tree></ui-tree>
+    <hr>
+    <ui-filters></ui-filters>
+  </nav>
+  <div slot="end" class="ui-center">
+    <ui-toolbar data-region="toolbar" label="Rules">
+      <ui-breadcrumbs></ui-breadcrumbs>
+      <span class="ui-gap"></span>
+      <label>Sort by
+        <select data-ui-sort>
+          <option value="title">Title</option>
+          <option value="category">Category</option>
+          <option value="weight">Weight</option>
+        </select>
+      </label>
+      <button type="button" class="ui-button" data-ui-previous aria-label="Previous rule"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+      <button type="button" class="ui-button" data-ui-next aria-label="Next rule"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+      <button type="button" class="ui-button" data-ui-link><i class="fa-solid fa-link" aria-hidden="true"></i> Copy the address</button>
+    </ui-toolbar>
+    <wa-split-panel class="ui-split" orientation="vertical" primary="end" position-in-pixels="150" style="--min: 5rem; --max: 60%">
+      <wa-split-panel slot="start" class="ui-split" primary="end" position-in-pixels="280" style="--min: 10rem; --max: 50%">
+        <main slot="start" id="main" data-region="main"></main>
+        <aside slot="end" data-region="aside" aria-label="Inspector"></aside>
+      </wa-split-panel>
+      <ui-console slot="end" data-region="panel" label="What happened"></ui-console>
+    </wa-split-panel>
+  </div>
+</wa-split-panel>
+
+<footer data-region="status"><ui-status live></ui-status></footer>
+<ui-palette></ui-palette>
+
+<script type="module">
+  import { startExplorer } from "ui";
+  const records = fetch("rules.json").then((answer) => {
+    if (!answer.ok) throw new Error(`rules.json: ${answer.status}`);
+    return answer.json();
+  });
+  startExplorer({ noun: ["rule", "rules"], records: () => records, filters: { weight: "Weight", concerns: "Concerns" } });
+  records.then((list) => {
+    document.querySelector("ui-palette").commands = [
+      ...list.map((rule) => ({ title: rule.title, group: rule.category, words: rule.id, href: `#/record/${rule.id}` })),
+      ...themes.list.map((theme) => ({ title: `Theme: ${theme.label}`, group: "Command", run: () => themes.choose(theme.id) })),
+    ];
+  }, () => {}); // the explorer itself says that loading failed
+</script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+[
+ {
+  "id": "TXT-01",
+  "title": "A link says where it leads",
+  "summary": "“Here” and “more” say nothing when read alone.",
+  "category": "Text",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "reading",
+    "screen readers"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Many people jump from link to link and hear only the words of the link."
+   },
+   {
+    "title": "How",
+    "text": "Name the target in the link itself.",
+    "code": "<a href=\"prices.html\">Prices for 2027</a>"
+   }
+  ]
+ },
+ {
+  "id": "TXT-02",
+  "title": "One thought per sentence",
+  "summary": "Short sentences are understood at the first reading.",
+  "category": "Text",
+  "properties": {
+   "weight": "should",
+   "concerns": [
+    "reading"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "A reader who has to go back to the beginning loses the thread."
+   },
+   {
+    "title": "How",
+    "text": "Split a sentence that holds two statements."
+   }
+  ]
+ },
+ {
+  "id": "TXT-03",
+  "title": "Say what the reader can do",
+  "summary": "An error message ends with the next step.",
+  "category": "Text",
+  "properties": {
+   "weight": "should",
+   "concerns": [
+    "reading",
+    "errors"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "“Invalid input” leaves people alone with the problem."
+   },
+   {
+    "title": "How",
+    "text": "Name the field, what is wrong, and what would be right.",
+    "code": "Enter the date as day, month and year, for example 24.12.2027."
+   }
+  ]
+ },
+ {
+  "id": "TXT-04",
+  "title": "Explain a short form once",
+  "summary": "Write the full name at the first mention.",
+  "category": "Text",
+  "properties": {
+   "weight": "should",
+   "concerns": [
+    "reading"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Not every reader shares the words of the trade."
+   },
+   {
+    "title": "How",
+    "text": "Use the full name first, and the short form afterwards."
+   }
+  ]
+ },
+ {
+  "id": "COL-01",
+  "title": "Colour is never the only sign",
+  "summary": "A red field also needs a word or a symbol.",
+  "category": "Colour",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "seeing",
+    "printing"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Some people do not see the difference, and a print may be black and white."
+   },
+   {
+    "title": "How",
+    "text": "Add a word, an icon or a pattern.",
+    "code": "<strong>Late:</strong> Table, new varnish"
+   }
+  ]
+ },
+ {
+  "id": "COL-02",
+  "title": "Use names, not values",
+  "summary": "A page names a role; the theme decides the colour.",
+  "category": "Colour",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "themes"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "A fixed value stays light when the page turns dark."
+   },
+   {
+    "title": "How",
+    "text": "Use the names of the theme everywhere.",
+    "code": "color: var(--theme-text);"
+   }
+  ]
+ },
+ {
+  "id": "COL-03",
+  "title": "Check text against its ground",
+  "summary": "At least 4.5 to 1, and 3 to 1 for large text.",
+  "category": "Colour",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "seeing"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Faint text is lost in sunlight and with tired eyes."
+   },
+   {
+    "title": "How",
+    "text": "Measure every pair of text and ground, in every theme."
+   }
+  ]
+ },
+ {
+  "id": "COL-04",
+  "title": "One loud thing per view",
+  "summary": "Only the main action has the strong colour.",
+  "category": "Colour",
+  "properties": {
+   "weight": "should",
+   "concerns": [
+    "reading"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "When everything is loud, nothing stands out."
+   },
+   {
+    "title": "How",
+    "text": "Give all other actions an outline or no frame."
+   }
+  ]
+ },
+ {
+  "id": "KEY-01",
+  "title": "Everything works with the keyboard",
+  "summary": "What can be clicked can also be reached and pressed.",
+  "category": "Keyboard",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "keyboard"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Not everyone can hold a mouse steady."
+   },
+   {
+    "title": "How",
+    "text": "Use real buttons and links; they bring this along.",
+    "code": "<button type=\"button\">Save</button>"
+   }
+  ]
+ },
+ {
+  "id": "KEY-02",
+  "title": "Show where the focus is",
+  "summary": "A clear frame around the element that gets the keys.",
+  "category": "Keyboard",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "keyboard",
+    "seeing"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Without it, working with the keyboard is guessing."
+   },
+   {
+    "title": "How",
+    "text": "Never remove the frame without a better one.",
+    "code": ":focus-visible { outline: 3px solid var(--theme-accent); }"
+   }
+  ]
+ },
+ {
+  "id": "KEY-03",
+  "title": "Escape closes what is on top",
+  "summary": "And the focus goes back to where it was.",
+  "category": "Keyboard",
+  "properties": {
+   "weight": "should",
+   "concerns": [
+    "keyboard"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "People try Escape first."
+   },
+   {
+    "title": "How",
+    "text": "Use the dialog element; it does both."
+   }
+  ]
+ },
+ {
+  "id": "FRM-01",
+  "title": "Every field has a visible label",
+  "summary": "A hint inside the field is not a label.",
+  "category": "Forms",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "screen readers",
+    "reading"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "The hint disappears with the first letter."
+   },
+   {
+    "title": "How",
+    "text": "Put the label above the field and connect the two.",
+    "code": "<label>Name <input name=\"name\"></label>"
+   }
+  ]
+ },
+ {
+  "id": "FRM-02",
+  "title": "Ask only for what is needed",
+  "summary": "Every field costs answers.",
+  "category": "Forms",
+  "properties": {
+   "weight": "should",
+   "concerns": [
+    "privacy"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "What is not stored cannot be lost."
+   },
+   {
+    "title": "How",
+    "text": "Leave out each field nobody will look at."
+   }
+  ]
+ },
+ {
+  "id": "FRM-03",
+  "title": "Keep what was typed",
+  "summary": "A mistake in one field does not empty the others.",
+  "category": "Forms",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "errors"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Nobody fills in the same form twice with pleasure."
+   },
+   {
+    "title": "How",
+    "text": "Show the form again with all its values."
+   }
+  ]
+ },
+ {
+  "id": "PIC-01",
+  "title": "Describe a picture that says something",
+  "summary": "And mark the ones that only decorate.",
+  "category": "Pictures",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "screen readers"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Without a description the content is missing for some readers."
+   },
+   {
+    "title": "How",
+    "text": "Write what the picture tells, not that it is a picture.",
+    "code": "<img src=\"hills.svg\" alt=\"Green hills in the morning\">"
+   }
+  ]
+ },
+ {
+  "id": "PIC-02",
+  "title": "Give a picture its size",
+  "summary": "Width and height reserve the place.",
+  "category": "Pictures",
+  "properties": {
+   "weight": "should",
+   "concerns": [
+    "speed"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Otherwise the text jumps when the picture arrives."
+   },
+   {
+    "title": "How",
+    "text": "State both numbers in the element.",
+    "code": "<img src=\"sea.svg\" width=\"800\" height=\"450\" alt=\"The sea in the evening\">"
+   }
+  ]
+ },
+ {
+  "id": "PAG-01",
+  "title": "One main heading per page",
+  "summary": "It says what the page is about.",
+  "category": "Pages",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "screen readers",
+    "reading"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "It is the first thing a screen reader looks for."
+   },
+   {
+    "title": "How",
+    "text": "Use h1 once, then h2 and h3 without leaving one out."
+   }
+  ]
+ },
+ {
+  "id": "PAG-02",
+  "title": "Nothing scrolls sideways",
+  "summary": "Not even on a phone.",
+  "category": "Pages",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "phones"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Reading line by line with a finger is tiring."
+   },
+   {
+    "title": "How",
+    "text": "Let wide tables scroll inside their own frame."
+   }
+  ]
+ },
+ {
+  "id": "PAG-03",
+  "title": "Load nothing from strangers",
+  "summary": "Fonts, icons and scripts come from known addresses.",
+  "category": "Pages",
+  "properties": {
+   "weight": "must",
+   "concerns": [
+    "privacy",
+    "speed"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Every other address learns who reads the page."
+   },
+   {
+    "title": "How",
+    "text": "Keep the files yourself, in a fixed version."
+   }
+  ]
+ },
+ {
+  "id": "PAG-04",
+  "title": "Move only for those who like it",
+  "summary": "Respect the setting for less movement.",
+  "category": "Pages",
+  "properties": {
+   "weight": "should",
+   "concerns": [
+    "seeing"
+   ]
+  },
+  "sections": [
+   {
+    "title": "Why",
+    "text": "Movement makes some people ill."
+   },
+   {
+    "title": "How",
+    "text": "Ask for the setting before anything moves.",
+    "code": "@media (prefers-reduced-motion: no-preference) { ... }"
+   }
+  ]
+ }
+]

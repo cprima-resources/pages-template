@@ -1,0 +1,217 @@
+<!-- Each <page-content> is one page. The product "Tidy Shelf", its prices and all quotes are invented. -->
+
+<page-content id="price-tiers">
+<p class="ui-lead">What it costs, side by side. The price says currency, period and tax, and monthly or yearly changes all of it together.</p>
+<live-example title="Three tiers" text="The suggested one is marked in words and in the brand colour. Product and prices are invented." layout="stack">
+<ui-prices currency="EUR" tax="including 19 % tax">
+  <ul class="ui-tiers">
+    <li class="ui-tier">
+      <h3>Single</h3>
+      <p>For one person.</p>
+      <p class="ui-price" data-month="0" data-year="0">0 € per month, including 19 % tax</p>
+      <ul><li>50 entries</li><li>One list</li></ul>
+      <wa-button appearance="outlined" variant="neutral">Start with Single</wa-button>
+    </li>
+    <li class="ui-tier" data-highlight>
+      <p class="ui-tier-mark">Our suggestion for teams</p>
+      <h3>Team</h3>
+      <p>For up to ten people.</p>
+      <p class="ui-price" data-month="12" data-year="120">12 € per month, including 19 % tax</p>
+      <ul><li>Any number of entries</li><li>Shared lists</li><li>Reminders</li></ul>
+      <wa-button variant="brand">Choose Team</wa-button>
+    </li>
+    <li class="ui-tier">
+      <h3>House</h3>
+      <p>For more than ten people.</p>
+      <p class="ui-price" data-month="39" data-year="390">39 € per month, including 19 % tax</p>
+      <ul><li>Everything in Team</li><li>Several places</li><li>Help by telephone</li></ul>
+      <wa-button appearance="outlined" variant="neutral">Choose House</wa-button>
+    </li>
+  </ul>
+</ui-prices>
+</live-example>
+<live-example title="Yearly from the start" text="Set the period by script. Say in the text when something other than the monthly price is shown first." layout="stack">
+<ui-prices id="prices-year" currency="EUR" tax="including 19 % tax" label="Shown first: yearly">
+  <ul class="ui-tiers">
+    <li class="ui-tier"><h3>Team</h3><p class="ui-price" data-month="12.5" data-year="125">12.50 € per month</p></li>
+    <li class="ui-tier"><h3>House</h3><p class="ui-price" data-month="39" data-year="390">39 € per month</p></li>
+  </ul>
+</ui-prices>
+<script type="module">
+  import "ui";
+  document.getElementById("prices-year").period = "year";
+</script>
+</live-example>
+<h2>On a slide</h2>
+<p>Three tiers fit on one slide, the suggested one marked in words. More than four go on two slides, and both say which one they are. The switch shows the same content as slides.</p>
+<ui-frames embedded>
+<section class="ui-frame" id="tiers-three">
+<h3>Three tiers</h3>
+<ui-prices currency="EUR" tax="including 19 % tax">
+  <ul class="ui-tiers">
+    <li class="ui-tier"><h4>Single</h4><p>For one person.</p><p class="ui-price" data-month="0" data-year="0">0 € per month</p><ul><li>50 entries</li><li>One list</li></ul></li>
+    <li class="ui-tier" data-highlight><p class="ui-tier-mark">Our suggestion for teams</p><h4>Team</h4><p>For up to ten people.</p><p class="ui-price" data-month="12" data-year="120">12 € per month</p><ul><li>Any number of entries</li><li>Shared lists</li></ul></li>
+    <li class="ui-tier"><h4>House</h4><p>For more than ten.</p><p class="ui-price" data-month="39" data-year="390">39 € per month</p><ul><li>Everything in Team</li><li>Several places</li></ul></li>
+  </ul>
+</ui-prices>
+</section>
+<section class="ui-frame" id="tiers-six">
+<h3>Six tiers</h3>
+<ui-prices currency="EUR" tax="including 19 % tax">
+  <ul class="ui-tiers">
+    <li class="ui-tier"><h4>Single</h4><p>For one person.</p><p class="ui-price" data-month="0" data-year="0">0 € per month</p></li>
+    <li class="ui-tier"><h4>Pair</h4><p>For two people.</p><p class="ui-price" data-month="5" data-year="50">5 € per month</p></li>
+    <li class="ui-tier" data-highlight><p class="ui-tier-mark">Our suggestion for teams</p><h4>Team</h4><p>For up to ten people.</p><p class="ui-price" data-month="12" data-year="120">12 € per month</p></li>
+    <li class="ui-tier"><h4>Floor</h4><p>For up to thirty.</p><p class="ui-price" data-month="25" data-year="250">25 € per month</p></li>
+    <li class="ui-tier"><h4>House</h4><p>For up to a hundred.</p><p class="ui-price" data-month="39" data-year="390">39 € per month</p></li>
+    <li class="ui-tier"><h4>Street</h4><p>For more than that.</p><p class="ui-price" data-month="90" data-year="900">90 € per month</p></li>
+  </ul>
+</ui-prices>
+</section>
+</ui-frames>
+</page-content>
+
+<page-content id="feature-comparison">
+<p class="ui-lead">A table that compares the tiers. On a phone every feature becomes a block of its own, so nothing has to be scrolled sideways.</p>
+<live-example title="Three tiers compared" text="Words instead of ticks alone." layout="stack">
+<ui-compare><table>
+  <thead><tr><th scope="col">Feature</th><th scope="col">Single</th><th scope="col">Team</th><th scope="col">House</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Entries</th><td>50</td><td>any number</td><td>any number</td></tr>
+    <tr><th scope="row">Shared lists</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Places</th><td>1</td><td>1</td><td>up to 20</td></tr>
+  </tbody>
+</table></ui-compare>
+</live-example>
+<live-example title="Two columns" layout="stack">
+<ui-compare><table>
+  <thead><tr><th scope="col">Question</th><th scope="col">With a list</th><th scope="col">Without</th></tr></thead>
+  <tbody><tr><th scope="row">Where is the saw?</th><td>Shelf 3</td><td>Somewhere</td></tr></tbody>
+</table></ui-compare>
+</live-example>
+<h2>On a slide</h2>
+<p>Eight rows fit on one slide. These thirteen go on two: the head is repeated, and nothing is made smaller. The switch shows the same content as slides.</p>
+<ui-frames embedded>
+<section class="ui-frame" id="compare-long">
+<h3>Everything in the three tiers</h3>
+<ui-compare><table>
+  <thead><tr><th scope="col">Feature</th><th scope="col">Single</th><th scope="col">Team</th><th scope="col">House</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Entries</th><td>50</td><td>any number</td><td>any number</td></tr>
+    <tr><th scope="row">Shared lists</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Places</th><td>1</td><td>1</td><td>up to 20</td></tr>
+    <tr><th scope="row">People</th><td>1</td><td>up to 10</td><td>any number</td></tr>
+    <tr><th scope="row">Pictures</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Reminders</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Search</th><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Labels to print</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Export as a table</th><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Roles</th><td>no</td><td>no</td><td>yes</td></tr>
+    <tr><th scope="row">History of changes</th><td>7 days</td><td>1 year</td><td>without end</td></tr>
+    <tr><th scope="row">Help by e-mail</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Help by telephone</th><td>no</td><td>no</td><td>yes</td></tr>
+  </tbody>
+</table></ui-compare>
+</section>
+</ui-frames>
+</page-content>
+
+<page-content id="hero">
+<p class="ui-lead">The first thing on a product page: what it is, for whom, and one main action.</p>
+<live-example title="With a picture" layout="stack">
+<section class="ui-hero">
+  <div>
+    <h2>Know where everything is</h2>
+    <p>Tidy Shelf is a list of the things in your workshop, and of the place where each one belongs.</p>
+    <div class="ui-hero-actions"><wa-button variant="brand" size="l">Try it</wa-button><a href="#/price-tiers">See the prices</a></div>
+  </div>
+  <img src="images/hills.svg" width="800" height="450" alt="Green hills in the morning">
+</section>
+</live-example>
+<live-example title="Words only" layout="stack">
+<section class="ui-hero"><div>
+  <h2>One list for the whole workshop</h2>
+  <p>Write a thing down once, and find it every time.</p>
+  <wa-button variant="brand" size="l">Try it</wa-button>
+</div></section>
+</live-example>
+</page-content>
+
+<page-content id="feature-grid">
+<p class="ui-lead">What the product does, in short pieces of equal weight.</p>
+<live-example title="With icons" layout="stack">
+<ul class="ui-features">
+  <li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>Find</h3><p>Type two letters, and the place appears.</p></li>
+  <li><i class="fa-solid fa-users" aria-hidden="true"></i><h3>Share</h3><p>Everyone works with the same list.</p></li>
+  <li><i class="fa-solid fa-bell" aria-hidden="true"></i><h3>Remember</h3><p>A note when something was not brought back.</p></li>
+</ul>
+</live-example>
+<live-example title="Words only" layout="stack">
+<ul class="ui-features">
+  <li><h3>No account</h3><p>The list stays on your computer.</p></li>
+  <li><h3>Plain files</h3><p>Take your data along at any time.</p></li>
+</ul>
+</live-example>
+</page-content>
+
+<page-content id="customer-quote">
+<p class="ui-lead">The words of a customer. Use real ones only, with permission; these are placeholders.</p>
+<live-example title="One quote" layout="stack">
+<figure class="ui-quote">
+  <blockquote>“Placeholder: one or two sentences a real customer has said.”</blockquote>
+  <figcaption>Placeholder for name and workshop</figcaption>
+</figure>
+</live-example>
+<live-example title="A short one" layout="stack">
+<figure class="ui-quote">
+  <blockquote>“Placeholder for a short quote.”</blockquote>
+  <figcaption>Placeholder for a name</figcaption>
+</figure>
+</live-example>
+</page-content>
+
+<page-content id="logo-row">
+<p class="ui-lead">Who uses it. Show a logo only when its owner agrees; these are placeholders.</p>
+<live-example title="Four places" layout="stack">
+<ul class="ui-logos" aria-label="Placeholders for logos">
+  <li>Logo 1 (placeholder)</li><li>Logo 2 (placeholder)</li><li>Logo 3 (placeholder)</li><li>Logo 4 (placeholder)</li>
+</ul>
+</live-example>
+<live-example title="With an introduction" layout="stack">
+<p>Placeholder: “Used by”, followed by real names.</p>
+<ul class="ui-logos" aria-label="Placeholders for two logos"><li>Logo 1 (placeholder)</li><li>Logo 2 (placeholder)</li></ul>
+</live-example>
+</page-content>
+
+<page-content id="questions-and-answers">
+<p class="ui-lead">What people ask before they buy. The answers also name what is inconvenient.</p>
+<live-example title="Before buying" layout="stack">
+<div class="ui-questions">
+  <details open><summary>Can I stop at any time?</summary><p>Yes. A monthly tier ends with the month, a yearly one with the year. Money for a year that has begun is not paid back.</p></details>
+  <details><summary>What happens to my list then?</summary><p>You can save it as a file before and after the end.</p></details>
+</div>
+</live-example>
+<live-example title="One question" layout="stack">
+<div class="ui-questions"><details><summary>Is there a discount for schools?</summary><p>No.</p></details></div>
+</live-example>
+</page-content>
+
+<page-content id="call-to-action-band">
+<p class="ui-lead">Repeats the main action at the end of a page.</p>
+<live-example title="One action" layout="stack">
+<section class="ui-band"><div><h2>Start with fifty entries</h2><p>Single costs nothing and has no end date.</p></div><wa-button variant="brand" size="l">Try it</wa-button></section>
+</live-example>
+<live-example title="A quieter one" layout="stack">
+<section class="ui-band"><p>Not sure which tier fits?</p><wa-button variant="neutral" appearance="outlined">Compare them</wa-button></section>
+</live-example>
+</page-content>
+
+<page-content id="announcement-bar">
+<p class="ui-lead">One line above everything else, for something that is true today. No countdowns.</p>
+<live-example title="With a link" layout="stack">
+<p class="ui-announcement">Example: version 2 can read old lists. <a href="#/announcement-bar">What is new</a></p>
+</live-example>
+<live-example title="Words only" layout="stack">
+<p class="ui-announcement">Example: on Friday the help line closes at noon.</p>
+</live-example>
+</page-content>

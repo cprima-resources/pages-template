@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="webpage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the labels stopped – cprima styleguide</title>
+<meta name="description" content="An investigation: a question, its answer, and everything the answer rests on. The case is invented.">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<script src="../assets.js"></script>
+<script>themes.add({ id: "own", label: "Example of an own theme", scheme: "light" });</script>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to the content</a>
+<site-header></site-header><noscript><a href="../index.html">cprima styleguide</a></noscript>
+
+<main id="main" data-region="main">
+<h1>Why the labels stopped</h1>
+<p class="ui-lead">For twenty minutes in the night of 4 December 2026 the printer in the workshop was silent. The cable was loose. But nobody would have noticed, and that is the real fault.</p>
+
+<h2>What is known</h2>
+<dl class="ui-solution-facts">
+  <div><dt>Began</dt><dd>03:11</dd></div>
+  <div><dt>Noticed</dt><dd>03:17, by chance</dd></div>
+  <div><dt>Ended</dt><dd>03:31</dd></div>
+  <div><dt>Effect</dt><dd>40 labels were late; none was lost</dd></div>
+</dl>
+
+<h2>What happened when</h2>
+<ui-incident id="course"></ui-incident>
+
+<h2>Where it happened</h2>
+<ui-topology src="../fixtures/data/topology.json"></ui-topology>
+
+<h2>What was said</h2>
+<ol class="ui-transcript" aria-label="Talk in the workshop">
+  <li><p><time>03:17</time> <strong>Orrin Vale</strong></p><p>The labels have stopped. The printer says nothing.</p></li>
+  <li><p><time>03:19</time> <strong>Linnet Marsh</strong></p><p>The server still sends. I see forty labels waiting.</p></li>
+  <li data-kind="machine"><p><time>03:20</time> <strong>File server</strong> <small>program</small></p><p><code>queue: 40 waiting, last answer 03:11</code></p></li>
+  <li data-kind="gap"><p><time>03:20</time> to <time>03:31</time>: nothing was written down.</p></li>
+  <li><p><time>03:31</time> <strong>Orrin Vale</strong></p><p>The cable was loose. It prints again.</p></li>
+</ol>
+
+<h2>What does not fit</h2>
+<p>The file server wrote down its last answer at 03:11, and called nobody. It counts labels that wait, but has no number from which on that is too many. A second loose cable would be found by chance as well.</p>
+
+<h2>What follows</h2>
+<ol>
+  <li>The server writes a letter when more than ten labels wait longer than five minutes.</li>
+  <li>The cable has a clip.</li>
+  <li>Not decided: whether a second printer is worth its price.</li>
+</ol>
+<script type="module">
+  import "ui";
+  document.getElementById("course").data = {
+    title: "Twenty minutes", summary: "Six minutes passed before anybody knew.", source: "the talk below and the record of the server; both invented",
+    events: [{ time: "03:11", title: "The last answer of the printer" }, { time: "03:17", title: "It is noticed" }, { time: "03:20", title: "40 labels are waiting" }, { time: "03:31", title: "It prints again" }],
+  };
+</script>
+</main>
+
+<footer data-region="footer">
+<site-footer><script type="application/json">
+{
+  "schemaVersion": 1,
+  "note": "An example page. The case, the people and the machines are made up."
+}
+</script></site-footer>
+</footer>
+</body>
+</html>
