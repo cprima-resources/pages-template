@@ -366,6 +366,9 @@ The default has these links:
 - [Brand guide](https://cprima-resources.github.io/pages-template/brand.md)
 - [For language models](https://cprima-resources.github.io/pages-template/llms.txt)
 - [Design tokens](https://cprima-resources.github.io/pages-template/tokens.json)
+- [Contact](https://www.cprima.net/contact)
+- [Impressum](https://www.cprima.net/impressum)
+- [Privacy](https://www.cprima.net/privacy)
 
 ## Optional
 

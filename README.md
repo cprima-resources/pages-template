@@ -89,7 +89,8 @@ version of the components also write the attribute tables again; the command is 
 
 1. Every page ends with an empty `<site-footer>`. Its kind follows from the layout. The page "Footer" shows how it works.
 2. `public/footer.json` says what this website has different. **Change repository and licence there first** in a new website.
-3. Contact, Impressum and privacy have no address in the default yet. Set them there, for all websites, or in this file.
+3. Contact, Impressum and privacy have their addresses in the default, for all websites. This file can change them. The test
+   knows that contact and privacy do not exist yet; see `PAGES_TO_COME` in `tests/check.py`.
 4. The workflow runs `tools/footer.mjs`, which writes the finished footer into the pages it uploads. Do not commit its result.
    It fails while an address is not set.
 5. `tools/build.py` writes `public/build.json` in the workflow. Do not commit it; on localhost the footer says "local preview".
